@@ -121,6 +121,8 @@
       Temario_General_C1: 'Temario General C-1',
       Examenes_y_guia: 'Exámenes y guía',
       BOLSA_DonostiaTIK_2023: 'Bolsa DonostiaTIK 2023',
+      TG_C1_DonostiaTIK_2027: 'Temario General C-1 DTIK 2027',
+      ADM_DonostiaTIK_2027: 'Administrativo/a DTIK 2027',
     };
     // Tema de referencia: su info.json es {"id": "T3", "ref": "<ruta del original>"}.
     // Se navega con la ruta nueva, pero el contenido, las preguntas y el
@@ -633,9 +635,18 @@
         // Cargar contenido de cada hijo en su panel (paralelo)
         await Promise.all(info.hijos.map(async (h) => {
           const panel = tabsWrap.querySelector(`[data-panel="${h.id}"]`);
-          const rutaHijo = `${info.rutaDatos || rutaOpe}/${h.id}`;
+          let rutaHijo = `${info.rutaDatos || rutaOpe}/${h.id}`;
           try {
-            const r = await fetch(`data/${rutaHijo}/info.json`, { cache: 'no-store' });
+            let r = await fetch(`data/${rutaHijo}/info.json`, { cache: 'no-store' });
+            // Pestaña de referencia: {"id": "Xtra", "ref": "<ruta de la pestaña original>"}.
+            // Comparte el contenido de otra oposición sin copiarlo (el resto del tema es propio).
+            if (r.ok) {
+              const refPestana = rutaDeRef(await r.clone().json());
+              if (refPestana) {
+                rutaHijo = refPestana;
+                r = await fetch(`data/${rutaHijo}/info.json`, { cache: 'no-store' });
+              }
+            }
             if (!r.ok) {
               panel.innerHTML = `<div class="tarjeta" style="text-align:center;padding:2rem">
                 <div style="font-size:1.5rem">🚧</div>
@@ -877,7 +888,8 @@
         }
         const esAdmin = await AuthSession.esAdmin();
         info.hijos.filter(h => !h.soloAdmin || esAdmin).forEach((hijo, i) => {
-          const rutaHijo = `${rutaOpe}/${hijo.id}`;
+          // "ruta": la tarjeta lleva a una sección de otra oposición (p. ej. un temario común)
+          const rutaHijo = hijo.ruta || `${rutaOpe}/${hijo.id}`;
           if (hijo.estado === 'proximamente') {
             const caja = document.createElement('div');
             caja.className = 'tarjeta tarjeta--proxima tarjeta--aparecer';
