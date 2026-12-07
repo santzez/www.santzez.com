@@ -152,7 +152,7 @@
 <li><strong>Comunes a todo:</strong> Ctrl+C copiar · Ctrl+X cortar · Ctrl+V pegar · Ctrl+Z deshacer · Ctrl+Y rehacer · Ctrl+P imprimir.</li>
 <li><strong>Referencias:</strong> A1 relativa (se mueve al copiar) · $A$1 absoluta (fija) · $A1 fija la columna · A$1 fija la fila.</li>
 <li><strong>Funciones clave:</strong> SUMA, PROMEDIO, MAX, MIN · CONTAR (números) vs CONTARA (no vacías) · SI(prueba; verdadero; falso) · SUMAR.SI y CONTAR.SI · BUSCARV(valor; matriz; columna; FALSO para exacta) · HOY y AHORA · DIAS.LAB · CONCAT y UNIRCADENAS · SI.ERROR.</li>
-<li><strong>Errores:</strong> #¡DIV/0! división por cero · #N/A no encontrado · #¿NOMBRE? función desconocida · #¡REF! referencia borrada · #¡VALOR! tipo de dato · ##### columna estrecha.</li>
+<li><strong>Errores:</strong> #¡DIV/0! división por cero · #N/A no encontrado · #¿NOMBRE? función desconocida · #¡REF! referencia borrada · #¡VALOR! tipo de dato · ##### columna estrecha (o fecha/hora negativa).</li>
 <li><strong>Combinar correspondencia:</strong> documento principal + origen de datos (filas = registros, columnas = campos) → insertar campos → vista previa → finalizar (documento, impresora o correo).</li>
 </ul>
 <h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
@@ -200,7 +200,7 @@
 <tr>
 <td>BUSCARV</td>
 <td>BUSCARX</td>
-<td>BUSCARV busca en la primera columna y devuelve a la derecha; BUSCARX busca en cualquier dirección (Microsoft 365)</td>
+<td>BUSCARV busca en la primera columna y devuelve a la derecha, y si se omite el cuarto argumento busca coincidencia <strong>aproximada</strong>; BUSCARX busca en cualquier dirección y por defecto con coincidencia <strong>exacta</strong> (Microsoft 365 y Excel 2021)</td>
 </tr>
 <tr>
 <td>Autofiltro</td>
@@ -225,17 +225,20 @@
 </table></div>
 <h2 id="5-posibles-trampas-de-examen" class="tema-h2">5. Posibles trampas de examen</h2>
 <ul class="tema-lista">
-<li>Toda fórmula empieza por <strong>=</strong>; en Excel en castellano los argumentos se separan con <strong>punto y coma</strong> y los decimales con coma.</li>
-<li>La <strong>precedencia</strong>: paréntesis, porcentaje, potencia, multiplicación y división, suma y resta.</li>
+<li>Toda fórmula empieza por <strong>=</strong>; con la configuración regional española, los argumentos se separan con <strong>punto y coma</strong> y los decimales con coma (depende de la configuración regional).</li>
+<li>La <strong>precedencia</strong> en Excel (los paréntesis la alteran): referencias, negación, porcentaje, potencia, multiplicación y división, suma y resta, concatenación (&) y comparación; a igual nivel, de izquierda a derecha.</li>
 <li>Las fechas son <strong>números de serie</strong>: por eso se pueden restar o sumar días.</li>
 <li>Por defecto los <strong>números se alinean a la derecha</strong> y el texto a la izquierda.</li>
 <li><strong>Inmovilizar paneles</strong> fija filas o columnas de títulos en pantalla; <strong>imprimir títulos</strong> las repite en cada página impresa.</li>
 <li>La <strong>tabla de contenido</strong> no se actualiza sola: hay que actualizarla (F9 o «Actualizar tabla»).</li>
-<li>Antes de difundir un documento, <strong>Inspeccionar documento</strong> elimina metadatos, comentarios y revisiones.</li>
+<li>Antes de difundir un documento, <strong>Inspeccionar documento</strong> detecta metadatos, comentarios y revisiones y permite quitar los que se elijan.</li>
 <li>En combinar correspondencia, el <strong>origen de datos</strong> puede ser una hoja de cálculo, una base de datos, los contactos de Outlook o una tabla de Word.</li>
 <li>La <strong>validación de datos</strong> limita lo que se puede escribir en una celda (por ejemplo, con una lista desplegable).</li>
 <li>Un <strong>rango</strong> se escribe con dos puntos (A1:C10).</li>
-<li>Los ficheros <strong>.csv</strong> son texto plano con valores separados por comas o punto y coma: no guardan fórmulas ni formato.</li>
+<li>Los ficheros <strong>.csv</strong> son texto plano con valores separados por comas o punto y coma: no guardan fórmulas ni formato; al guardar desde Excel solo se guarda la <strong>hoja activa</strong>.</li>
+<li><strong>SUBTOTALES(9; rango)</strong> suma sin las filas filtradas; con <strong>109</strong> excluye también las ocultas a mano.</li>
+<li>Proteger una hoja o un libro <strong>no es cifrar</strong> el archivo: el cifrado (contraseña de apertura) es otra opción.</li>
+<li>Una <strong>tabla dinámica</strong> no se actualiza sola al cambiar el origen: hay que actualizarla.</li>
 <li><strong>PDF/A</strong> es el formato de PDF para archivo a largo plazo.</li>
 </ul>
 <h2 id="6-resumen-final-si-manana-fuera-el-examen" class="tema-h2">6. Resumen final: si mañana fuera el examen</h2>
