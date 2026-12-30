@@ -1,0 +1,925 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">II.2</div>
+    <h1 class="tema-cabecera__titulo">Periféricos y videoconferencia</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-conceptos-de-perifericos">1 · Conceptos de periféricos</a></li>
+<li><a href="#2-usb-thunderbolt-y-otras-conexiones">2 · USB, Thunderbolt y otras conexiones</a></li>
+<li><a href="#3-administrar-los-dispositivos">3 · Administrar los dispositivos</a></li>
+<li><a href="#4-impresion">4 · Impresión</a></li>
+<li><a href="#5-discos-duros-y-ssd">5 · Discos duros y SSD</a></li>
+<li><a href="#6-raid">6 · RAID</a></li>
+<li><a href="#7-otros-soportes">7 · Otros soportes</a></li>
+<li><a href="#8-visualizacion">8 · Visualización</a></li>
+<li><a href="#9-digitalizacion">9 · Digitalización</a></li>
+<li><a href="#10-videoconferencia">10 · Videoconferencia</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-conceptos-de-perifericos" class="tema-h2">1 · Conceptos de periféricos</h2>
+<p>Un <strong>periférico</strong> es un dispositivo conectado a la unidad central para comunicarse con el exterior o guardar datos.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td><strong>Entrada</strong></td>
+<td>Teclado, ratón, escáner, micrófono, cámara web, lector de códigos</td>
+</tr>
+<tr>
+<td><strong>Salida</strong></td>
+<td>Monitor, impresora, altavoces, proyector</td>
+</tr>
+<tr>
+<td><strong>Entrada y salida</strong></td>
+<td><strong>Pantalla táctil</strong>, impresora multifunción</td>
+</tr>
+<tr>
+<td><strong>Almacenamiento</strong></td>
+<td>Disco duro, SSD, memoria USB, cinta</td>
+</tr>
+<tr>
+<td><strong>Comunicación</strong></td>
+<td>Tarjeta de red, módem</td>
+</tr>
+</table></div>
+<p><strong>Partes:</strong></p>
+<ul class="tema-lista">
+<li><strong>Mecánica:</strong> el propio dispositivo.</li>
+<li><strong>Electrónica:</strong> la <strong>controladora</strong> o adaptador, que se comunica con el bus.</li>
+<li><strong><em>Driver</em> o controlador:</strong> el <strong>programa</strong> que permite al sistema operativo usar el dispositivo. No confundir con la controladora, que es hardware.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Forma de hacer la entrada/salida</th>
+<th>Quién mueve los datos</th>
+</tr>
+<tr>
+<td><strong>Programada</strong> (sondeo)</td>
+<td>La CPU, que pregunta sin parar</td>
+</tr>
+<tr>
+<td><strong>Por interrupciones</strong></td>
+<td>La CPU, cuando el dispositivo <strong>avisa</strong></td>
+</tr>
+<tr>
+<td><strong>DMA</strong></td>
+<td>La controladora DMA, <strong>sin ocupar a la CPU</strong> durante la transferencia</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong><em>Plug and Play</em>:</strong> el sistema detecta y configura el dispositivo solo.</li>
+<li><strong><em>Hot plug</em>:</strong> se conecta con el equipo encendido (USB, SATA con AHCI).</li>
+</ul>
+<h2 id="2-usb-thunderbolt-y-otras-conexiones" class="tema-h2">2 · USB, Thunderbolt y otras conexiones</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Versión de USB</th>
+<th>Velocidad máxima</th>
+<th>Otros nombres</th>
+</tr>
+<tr>
+<td>USB 1.1</td>
+<td>12 Mbps</td>
+<td><em>Full Speed</em></td>
+</tr>
+<tr>
+<td><strong>USB 2.0</strong></td>
+<td><strong>480 Mbps</strong></td>
+<td><em>High Speed</em></td>
+</tr>
+<tr>
+<td><strong>USB 3.0</strong></td>
+<td><strong>5 Gbps</strong></td>
+<td>USB 3.1 Gen 1 · USB 3.2 Gen 1</td>
+</tr>
+<tr>
+<td><strong>USB 3.1 Gen 2</strong></td>
+<td><strong>10 Gbps</strong></td>
+<td>USB 3.2 Gen 2</td>
+</tr>
+<tr>
+<td><strong>USB 3.2 Gen 2x2</strong></td>
+<td><strong>20 Gbps</strong></td>
+<td>Solo con USB-C</td>
+</tr>
+<tr>
+<td><strong>USB4</strong></td>
+<td><strong>40 Gbps</strong></td>
+<td>Solo con USB-C</td>
+</tr>
+<tr>
+<td><strong>USB4 versión 2.0</strong></td>
+<td><strong>80 Gbps</strong>; opcional, 120 en un sentido y 40 en el otro</td>
+<td>Solo con USB-C</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Tipo de conector y versión son cosas distintas:</strong> un <strong>USB-C</strong> puede ser solo USB 2.0.</li>
+<li><strong>USB-C:</strong> reversible, 24 contactos. Con <strong><em>Alternate Mode</strong></em> puede llevar también vídeo (DisplayPort), si los equipos lo admiten.</li>
+<li><strong>USB Power Delivery:</strong> hasta <strong>240 W</strong> (versión 3.1).</li>
+<li>Topología: <strong>estrella en niveles</strong>, hasta <strong>127 dispositivos</strong> por controlador.</li>
+<li><strong>USB OTG:</strong> un móvil actúa como equipo principal y acepta, por ejemplo, una memoria USB.</li>
+<li>En la UE, el <strong>USB-C</strong> es obligatorio en los móviles nuevos que se cargan por cable desde el 28 de diciembre de 2024 y en los portátiles desde el 28 de abril de 2026.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Conexión</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Thunderbolt 3 y 4</strong></td>
+<td>De Intel. <strong>40 Gbps</strong>, con conector <strong>USB-C</strong>. Lleva PCIe y DisplayPort</td>
+</tr>
+<tr>
+<td><strong>Thunderbolt 5</strong></td>
+<td>80 Gbps; hasta 120 en un sentido, para vídeo</td>
+</tr>
+<tr>
+<td><strong>Lightning</strong></td>
+<td>Conector de <strong>Apple</strong>, para carga y datos. Sustituido por USB-C desde 2023</td>
+</tr>
+<tr>
+<td><strong>FireWire</strong> (IEEE 1394)</td>
+<td>400 y 800 Mbps. En desuso</td>
+</tr>
+<tr>
+<td><strong>PS/2</strong></td>
+<td>Teclado (morado) y ratón (verde)</td>
+</tr>
+<tr>
+<td><strong>RS-232</strong> (DB-9)</td>
+<td>Puerto <strong>serie</strong>. Consolas de switches y equipos industriales</td>
+</tr>
+<tr>
+<td>Paralelo (IEEE 1284)</td>
+<td>Impresoras antiguas</td>
+</tr>
+<tr>
+<td><strong>Bluetooth</strong></td>
+<td>Inalámbrico, 2,4 GHz. Teclados, ratones, auriculares</td>
+</tr>
+</table></div>
+<p><strong>KVM:</strong> conmutador para manejar <strong>varios equipos</strong> con un solo teclado, monitor y ratón.</p>
+<h2 id="3-administrar-los-dispositivos" class="tema-h2">3 · Administrar los dispositivos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Windows</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong><code>devmgmt.msc</code></strong></td>
+<td><strong>Administrador de dispositivos</strong></td>
+</tr>
+<tr>
+<td><code>diskmgmt.msc</code></td>
+<td>Administración de discos</td>
+</tr>
+<tr>
+<td><code>pnputil /add-driver x.inf /install</code></td>
+<td>Añadir un controlador al almacén e instalarlo en los dispositivos compatibles</td>
+</tr>
+<tr>
+<td><code>pnputil /enum-drivers</code></td>
+<td>Ver los controladores de terceros</td>
+</tr>
+<tr>
+<td><code>driverquery</code></td>
+<td>Lista de controladores instalados</td>
+</tr>
+<tr>
+<td><code>Get-PnpDevice</code></td>
+<td>Dispositivos (PowerShell)</td>
+</tr>
+</table></div>
+<p>En el Administrador de dispositivos, el <strong>triángulo amarillo</strong> avisa de un problema y la <strong>flecha hacia abajo</strong>, de un dispositivo <strong>deshabilitado</strong>. Si un controlador nuevo falla, use <strong>Revertir al controlador anterior</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Linux</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong><code>lsusb</code></strong> · <strong><code>lspci</code></strong> · <strong><code>lsblk</code></strong></td>
+<td>Dispositivos USB · PCI · de bloques</td>
+</tr>
+<tr>
+<td><strong><code>lsmod</code></strong></td>
+<td>Módulos del núcleo cargados</td>
+</tr>
+<tr>
+<td><strong><code>modprobe</code></strong> · <code>rmmod</code></td>
+<td>Cargar un módulo y sus dependencias · quitarlo</td>
+</tr>
+<tr>
+<td><code>modinfo</code></td>
+<td>Datos de un módulo</td>
+</tr>
+<tr>
+<td><strong><code>dmesg</code></strong></td>
+<td>Mensajes del núcleo: útil al conectar un dispositivo</td>
+</tr>
+<tr>
+<td><code>udevadm</code></td>
+<td>Gestor <strong>udev</strong>, que crea los ficheros de <code>/dev</code></td>
+</tr>
+</table></div>
+<h2 id="4-impresion" class="tema-h2">4 · Impresión</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tecnología</th>
+<th>Cómo funciona</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>Láser</strong></td>
+<td>Un láser dibuja en un <strong>tambor</strong>; el <strong>tóner</strong> (polvo) se pega y se <strong>fija con calor</strong></td>
+<td>Oficina: rápida y barata por página</td>
+</tr>
+<tr>
+<td><strong>LED</strong></td>
+<td>Como la láser, con una fila de diodos</td>
+<td>Oficina</td>
+</tr>
+<tr>
+<td><strong>Inyección de tinta</strong></td>
+<td>Lanza gotas de tinta líquida, por calor o por presión (<strong>piezoeléctrica</strong>)</td>
+<td>Fotos y poco volumen</td>
+</tr>
+<tr>
+<td><strong>Matricial</strong></td>
+<td>Agujas que golpean una cinta. <strong>De impacto</strong></td>
+<td><strong>Papel autocopiativo</strong></td>
+</tr>
+<tr>
+<td><strong>Térmica directa</strong></td>
+<td>Calor sobre <strong>papel especial</strong>, sin tinta</td>
+<td><strong>Tiques</strong></td>
+</tr>
+<tr>
+<td><strong>Transferencia térmica</strong></td>
+<td>Calor sobre una cinta</td>
+<td>Etiquetas duraderas</td>
+</tr>
+<tr>
+<td><strong>Sublimación</strong></td>
+<td>El tinte pasa a gas</td>
+<td>Fotos y tarjetas</td>
+</tr>
+<tr>
+<td><strong>Plóter</strong></td>
+<td>Gran formato</td>
+<td>Planos</td>
+</tr>
+<tr>
+<td><strong>3D</strong></td>
+<td>Capas de material (<strong>FDM</strong>, con filamento) o resina (<strong>SLA</strong>)</td>
+<td>Piezas</td>
+</tr>
+</table></div>
+<p><strong>Fases de la láser:</strong> <strong>carga</strong> del tambor → <strong>exposición</strong> al láser → <strong>revelado</strong> con tóner → <strong>transferencia</strong> al papel → <strong>fijación</strong> (fusor) → <strong>limpieza</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Medida</th>
+<th>Qué indica</th>
+</tr>
+<tr>
+<td><strong>ppp</strong> (<em>dpi</em>)</td>
+<td>Resolución: puntos por pulgada</td>
+</tr>
+<tr>
+<td><strong>ppm</strong></td>
+<td>Velocidad: páginas por minuto</td>
+</tr>
+<tr>
+<td>Ciclo de trabajo</td>
+<td>Páginas al mes que soporta</td>
+</tr>
+</table></div>
+<p><strong>Lenguajes:</strong> <strong>PCL</strong> (de HP), <strong>PostScript</strong> (de Adobe) y <strong>ESC/P</strong> (de Epson). Una impresora <strong>GDI</strong> deja el trabajo al ordenador.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Protocolo de red</th>
+<th>Puerto</th>
+<th>Nota</th>
+</tr>
+<tr>
+<td><strong>IPP</strong></td>
+<td><strong>631</strong></td>
+<td><strong>Protocolo de impresión en red</strong>, sobre <strong>HTTP</strong>. Admite cifrado y autenticación</td>
+</tr>
+<tr>
+<td><strong>RAW</strong> (JetDirect)</td>
+<td><strong>9100</strong></td>
+<td>Envía el trabajo directo a la impresora</td>
+</tr>
+<tr>
+<td><strong>LPD/LPR</strong></td>
+<td><strong>515</strong></td>
+<td>Antiguo, de Unix</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td>445</td>
+<td>Impresoras compartidas de Windows</td>
+</tr>
+</table></div>
+<p><strong>IPP Everywhere</strong> y <strong>AirPrint</strong> (Apple) imprimen <strong>sin instalar controlador</strong>. <strong><em>Pull printing</em>:</strong> el trabajo no sale hasta que el usuario se identifica en la impresora.</p>
+<p><strong>Cola de impresión (<em>spooler</em>):</strong> guarda los trabajos en disco y los envía por turno.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong><code>lp</code></strong> · <code>lpr</code></td>
+<td>Imprimir (Linux, con <strong>CUPS</strong>)</td>
+</tr>
+<tr>
+<td><strong><code>lpstat -p</code></strong> · <code>lpq</code></td>
+<td>Estado de las impresoras · de la cola</td>
+</tr>
+<tr>
+<td><strong><code>cancel</code></strong> · <code>lprm</code></td>
+<td>Cancelar un trabajo</td>
+</tr>
+<tr>
+<td><code>lpadmin</code></td>
+<td>Añadir, cambiar o quitar impresoras</td>
+</tr>
+<tr>
+<td><code>http://localhost:631</code></td>
+<td>Página de administración de CUPS</td>
+</tr>
+<tr>
+<td><code>printmanagement.msc</code></td>
+<td>Administración de impresión (Windows)</td>
+</tr>
+<tr>
+<td><code>net stop spooler</code> y <code>net start spooler</code></td>
+<td><strong>Reiniciar la cola</strong> atascada (Windows)</td>
+</tr>
+<tr>
+<td><code>Get-Printer</code> · <code>Add-Printer</code> · <code>Get-PrintJob</code></td>
+<td>PowerShell</td>
+</tr>
+</table></div>
+<p><strong>Cola atascada en Windows:</strong> detener el servicio, vaciar <code>C:\Windows\System32\spool\PRINTERS</code> e iniciarlo. Se pierden los trabajos en cola.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Avería de la láser</th>
+<th>Causa probable</th>
+</tr>
+<tr>
+<td>Se borra al pasar el dedo</td>
+<td><strong>Fusor</strong></td>
+</tr>
+<tr>
+<td>Páginas en blanco</td>
+<td>Tóner agotado o precinto sin quitar</td>
+</tr>
+<tr>
+<td>Marca que se repite a igual distancia</td>
+<td><strong>Tambor</strong> o un rodillo</td>
+</tr>
+<tr>
+<td>Copias claras</td>
+<td>Poco tóner</td>
+</tr>
+<tr>
+<td>Atascos</td>
+<td>Rodillos o papel húmedo</td>
+</tr>
+</table></div>
+<h2 id="5-discos-duros-y-ssd" class="tema-h2">5 · Discos duros y SSD</h2>
+<p><strong>Disco duro (HDD):</strong> platos <strong>magnéticos</strong> que giran y cabezales que se mueven.</p>
+<ul class="tema-lista">
+<li><strong>Pista:</strong> cada círculo. <strong>Sector:</strong> trozo de pista; 512 bytes o <strong>4 KB</strong> (512e: 4 KB físicos que se presentan como 512 bytes). <strong>Cilindro:</strong> la misma pista en todos los platos.</li>
+<li><strong>LBA:</strong> numera los sectores uno tras otro. Sustituye a CHS (cilindro, cabezal y sector).</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tiempo</th>
+<th>Qué mide</th>
+</tr>
+<tr>
+<td><strong>Búsqueda</strong> (<em>seek</em>)</td>
+<td>Mover el cabezal <strong>a la pista</strong></td>
+</tr>
+<tr>
+<td><strong>Latencia rotacional</strong></td>
+<td>Esperar a que <strong>el sector</strong> gire hasta el cabezal. De media, <strong>media vuelta</strong></td>
+</tr>
+<tr>
+<td><strong>Transferencia</strong></td>
+<td>Leer o escribir los datos</td>
+</tr>
+</table></div>
+<p><strong>Tiempo de acceso</strong> = búsqueda + latencia. <strong>Latencia media (ms) = 30 000 / rpm:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>rpm</th>
+<th>Latencia media</th>
+</tr>
+<tr>
+<td>5400</td>
+<td>5,56 ms</td>
+</tr>
+<tr>
+<td><strong>7200</strong></td>
+<td><strong>4,17 ms</strong></td>
+</tr>
+<tr>
+<td>10 000</td>
+<td>3 ms</td>
+</tr>
+<tr>
+<td><strong>15 000</strong></td>
+<td><strong>2 ms</strong></td>
+</tr>
+</table></div>
+<p><strong>SSD</strong> (<em>Solid State Drive</em>): guarda los datos en <strong>memoria no volátil (flash NAND), sin partes móviles</strong>. Es más rápido, silencioso y resistente a golpes.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Celda</th>
+<th>Bits</th>
+<th>Duración</th>
+</tr>
+<tr>
+<td><strong>SLC</strong></td>
+<td>1</td>
+<td>La mayor</td>
+</tr>
+<tr>
+<td>MLC</td>
+<td>2</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>TLC</strong></td>
+<td>3</td>
+<td>Media. La más común</td>
+</tr>
+<tr>
+<td><strong>QLC</strong></td>
+<td>4</td>
+<td>La menor</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong><em>Wear leveling</em>:</strong> reparte las escrituras para que las celdas se gasten por igual.</li>
+<li><strong>TRIM:</strong> el sistema avisa de los bloques borrados. <strong>No conviene desfragmentar un SSD a mano</strong>: Windows ya lo optimiza solo.</li>
+<li><strong>TBW:</strong> terabytes escritos que garantiza el fabricante. No falla justo al llegar.</li>
+<li><strong>SMART:</strong> el disco vigila su estado y avisa de fallos. En Linux, <code>smartctl -a /dev/sda</code>.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Interfaz</th>
+<th>Tipo</th>
+<th>Velocidad</th>
+</tr>
+<tr>
+<td>PATA (<strong>ATA</strong>, IDE)</td>
+<td>Paralela</td>
+<td>Hasta 133 MB/s</td>
+</tr>
+<tr>
+<td><strong>SATA</strong></td>
+<td><strong>Serie</strong></td>
+<td>I: 1,5 · II: 3 · <strong>III: 6 Gbps</strong></td>
+</tr>
+<tr>
+<td>SCSI</td>
+<td>Paralela</td>
+<td>Servidores antiguos</td>
+</tr>
+<tr>
+<td><strong>SAS</strong></td>
+<td>Serie</td>
+<td>12 y 24 Gbps. <strong>Admite discos SATA</strong>, no al revés</td>
+</tr>
+<tr>
+<td><strong>NVMe</strong></td>
+<td>Sobre <strong>PCIe</strong></td>
+<td>Unos 7000 MB/s con PCIe 4.0 x4</td>
+</tr>
+</table></div>
+<p><strong>M.2</strong> es un <strong>formato de tarjeta y conector</strong> para SSD, con protocolo SATA o NVMe. <strong>U.2</strong> es el de 2,5 pulgadas para servidores con NVMe.</p>
+<h2 id="6-raid" class="tema-h2">6 · RAID</h2>
+<p><strong>RAID:</strong> varios discos que trabajan como uno. Las cuentas suponen discos iguales. <strong>No sustituye a la copia de seguridad.</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nivel</th>
+<th>Cómo</th>
+<th>Discos mínimos</th>
+<th>Fallos que tolera</th>
+<th>Capacidad útil</th>
+</tr>
+<tr>
+<td><strong>0</strong></td>
+<td>Reparto (<em>striping</em>)</td>
+<td>2</td>
+<td><strong>Ninguno</strong></td>
+<td>n</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>Espejo</strong></td>
+<td>2</td>
+<td>Todos menos uno</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Reparto con <strong>un disco de paridad</strong> dedicado</td>
+<td>3</td>
+<td>1</td>
+<td>n − 1</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Paridad <strong>repartida</strong></td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><strong>n − 1</strong></td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td><strong>Doble</strong> paridad repartida</td>
+<td><strong>4</strong></td>
+<td><strong>2</strong></td>
+<td><strong>n − 2</strong></td>
+</tr>
+<tr>
+<td><strong>10 (1+0)</strong></td>
+<td>Reparto <strong>sobre espejos</strong></td>
+<td><strong>4</strong></td>
+<td>1 por espejo</td>
+<td>n / 2</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Ejemplo:</strong> 5 discos de 4 TB dan 16 TB en RAID 5 y 12 TB en RAID 6.</li>
+<li><strong>JBOD:</strong> discos sueltos o sumados, sin protección. <strong><em>Hot spare</em>:</strong> disco de reserva que entra solo.</li>
+</ul>
+<p><strong>DAS, NAS, SAN, copias y cálculos de RAID:</strong> en el tema IV.2.</p>
+<h2 id="7-otros-soportes" class="tema-h2">7 · Otros soportes</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Soporte</th>
+<th>Capacidad</th>
+</tr>
+<tr>
+<td>CD</td>
+<td>700 MB</td>
+</tr>
+<tr>
+<td><strong>DVD</strong></td>
+<td><strong>4,7 GB</strong> (una capa) · 8,5 GB (doble capa)</td>
+</tr>
+<tr>
+<td><strong>Blu-ray</strong></td>
+<td><strong>25 GB</strong> por capa · 50 (doble) · 100 y 128 (BDXL)</td>
+</tr>
+<tr>
+<td><strong>Cinta LTO-9</strong></td>
+<td><strong>18 TB</strong> · 45 TB comprimidos</td>
+</tr>
+<tr>
+<td>Cinta LTO-10</td>
+<td>30 o 40 TB, según el cartucho · 75 o 100 comprimidos</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>-ROM:</strong> solo lectura. <strong>-R:</strong> se graba <strong>una vez</strong>. <strong>-RW</strong> o <strong>-RE:</strong> regrabable.</li>
+<li>El láser es infrarrojo en el CD, rojo en el DVD y <strong>azul violeta</strong> en el Blu-ray.</li>
+<li><strong>WORM:</strong> se escribe una vez y no se puede cambiar. <strong>La cinta</strong> es de acceso <strong>secuencial</strong>, barata y se puede guardar desconectada.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tarjeta SD</th>
+<th>Capacidad</th>
+</tr>
+<tr>
+<td>SD</td>
+<td>Hasta 2 GB</td>
+</tr>
+<tr>
+<td><strong>SDHC</strong></td>
+<td>Hasta <strong>32 GB</strong></td>
+</tr>
+<tr>
+<td><strong>SDXC</strong></td>
+<td>Hasta <strong>2 TB</strong></td>
+</tr>
+<tr>
+<td>SDUC</td>
+<td>Hasta 128 TB</td>
+</tr>
+</table></div>
+<h2 id="8-visualizacion" class="tema-h2">8 · Visualización</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Panel</th>
+<th>Características</th>
+</tr>
+<tr>
+<td><strong>TN</strong></td>
+<td>Rápido y barato; malos ángulos de visión</td>
+</tr>
+<tr>
+<td><strong>IPS</strong></td>
+<td>Buenos colores y <strong>ángulos</strong></td>
+</tr>
+<tr>
+<td><strong>VA</strong></td>
+<td>Buen contraste</td>
+</tr>
+<tr>
+<td><strong>OLED</strong></td>
+<td>Cada píxel <strong>emite su propia luz</strong>. Negro puro. Riesgo de quemado</td>
+</tr>
+<tr>
+<td><strong>Mini-LED</strong></td>
+<td>LCD con muchas zonas de retroiluminación</td>
+</tr>
+</table></div>
+<p>El <strong>LCD</strong> necesita <strong>retroiluminación</strong>, hoy con LED.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Resolución</th>
+<th>Píxeles</th>
+</tr>
+<tr>
+<td>HD</td>
+<td>1280 × 720</td>
+</tr>
+<tr>
+<td><strong>Full HD</strong></td>
+<td><strong>1920 × 1080</strong></td>
+</tr>
+<tr>
+<td>QHD (2K)</td>
+<td>2560 × 1440</td>
+</tr>
+<tr>
+<td><strong>UHD (4K)</strong></td>
+<td><strong>3840 × 2160</strong></td>
+</tr>
+<tr>
+<td>8K</td>
+<td>7680 × 4320</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Concepto</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Tamaño</strong></td>
+<td>La diagonal, en pulgadas (1 pulgada = 2,54 cm)</td>
+</tr>
+<tr>
+<td><strong>Frecuencia de refresco</strong></td>
+<td>Imágenes por segundo, en <strong>Hz</strong></td>
+</tr>
+<tr>
+<td><strong>Tiempo de respuesta</strong></td>
+<td>Lo que tarda un píxel en cambiar (ms)</td>
+</tr>
+<tr>
+<td><strong>Brillo</strong></td>
+<td>En <strong>cd/m² (nits)</strong>; en proyectores, en <strong>lúmenes</strong></td>
+</tr>
+<tr>
+<td><strong>Profundidad de color</strong></td>
+<td>8 bits por canal: 16,7 millones de colores</td>
+</tr>
+<tr>
+<td><strong>HDR</strong></td>
+<td>Más brillo, contraste y color</td>
+</tr>
+<tr>
+<td><em>Dot pitch</em></td>
+<td>Distancia entre píxeles</td>
+</tr>
+</table></div>
+<p><strong>Memoria de una imagen sin comprimir</strong> = ancho × alto × bits por píxel / 8. En Full HD con 24 bits: unos 6,2 MB.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Conexión de vídeo</th>
+<th>Señal</th>
+<th>Máximo</th>
+</tr>
+<tr>
+<td><strong>VGA</strong> (DB-15)</td>
+<td><strong>Analógica</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>DVI</strong></td>
+<td>DVI-D digital, DVI-A analógica, DVI-I las dos</td>
+<td>Sin audio</td>
+</tr>
+<tr>
+<td>HDMI 2.0</td>
+<td>Digital, con audio</td>
+<td>18 Gbps</td>
+</tr>
+<tr>
+<td><strong>HDMI 2.1</strong></td>
+<td>Digital, con audio</td>
+<td><strong>48 Gbps</strong></td>
+</tr>
+<tr>
+<td><strong>HDMI 2.2</strong> (2025)</td>
+<td>Digital, con audio</td>
+<td><strong>96 Gbps</strong></td>
+</tr>
+<tr>
+<td>DisplayPort 1.4</td>
+<td>Digital, con audio</td>
+<td>32,4 Gbps</td>
+</tr>
+<tr>
+<td><strong>DisplayPort 2.1</strong></td>
+<td>Digital, con audio</td>
+<td><strong>80 Gbps</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>DisplayPort</strong> permite <strong>encadenar monitores</strong> (MST).</li>
+<li><strong>HDCP:</strong> protección contra copia. <strong>EDID:</strong> datos con los que el monitor informa de sus resoluciones.</li>
+<li><strong>Miracast</strong> y <strong>AirPlay:</strong> envían la imagen sin cable.</li>
+</ul>
+<h2 id="9-digitalizacion" class="tema-h2">9 · Digitalización</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dispositivo</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>Escáner plano</strong></td>
+<td>Libros y fotos</td>
+</tr>
+<tr>
+<td><strong>Con alimentador (ADF)</strong></td>
+<td>Muchas hojas</td>
+</tr>
+<tr>
+<td><strong>Cenital</strong></td>
+<td>Documentos delicados, sin contacto</td>
+</tr>
+<tr>
+<td>Lector de códigos de barras y <strong>QR</strong></td>
+<td>Inventario, registro</td>
+</tr>
+<tr>
+<td>Lector de tarjetas y <strong>DNIe</strong></td>
+<td>Identificación. El DNIe tiene chip de contacto y <strong>NFC</strong></td>
+</tr>
+<tr>
+<td>Lector biométrico</td>
+<td>Huella, cara</td>
+</tr>
+<tr>
+<td><strong>Tableta digitalizadora</strong></td>
+<td>Dibujo y firma manuscrita</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Sensor:</strong> <strong>CCD</strong> (más calidad y profundidad) o <strong>CIS</strong> (más fino y barato).</li>
+<li><strong>Resolución óptica:</strong> la real. La <strong>interpolada</strong> la calcula el programa.</li>
+<li><strong>OCR:</strong> convierte la imagen en <strong>texto</strong> editable. ICR: letra manuscrita. OMR: casillas marcadas.</li>
+<li><strong>TWAIN</strong>, <strong>WIA</strong> (Windows) y <strong>SANE</strong> (Linux): interfaces entre el programa y el escáner.</li>
+</ul>
+<p><strong>Digitalización segura en la Administración:</strong> la NTI de Digitalización de Documentos pide <strong>200 ppp como mínimo</strong>, también en color, y formatos admitidos, como <strong>PDF/A</strong>, con sus metadatos.</p>
+<p><strong>Código QR:</strong> de <strong>dos dimensiones</strong>, con corrección de errores. Uno de barras <strong>EAN-13</strong> tiene 13 cifras.</p>
+<h2 id="10-videoconferencia" class="tema-h2">10 · Videoconferencia</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Elemento</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>Cámara</strong></td>
+<td>Fija o <strong>PTZ</strong> (gira, se inclina y hace zum)</td>
+</tr>
+<tr>
+<td><strong>Micrófonos</strong></td>
+<td>De mesa, de techo o de solapa. Con <strong>cancelación de eco</strong></td>
+</tr>
+<tr>
+<td><strong>Altavoces</strong> y pantalla</td>
+<td>Sonido e imagen</td>
+</tr>
+<tr>
+<td><strong>Códec</strong></td>
+<td><strong>Comprime y descomprime</strong> audio y vídeo</td>
+</tr>
+<tr>
+<td><strong>MCU</strong></td>
+<td><strong>Une a varios participantes</strong> y mezcla sus señales</td>
+</tr>
+<tr>
+<td><strong><em>Gatekeeper</strong></em></td>
+<td>En <strong>H.323</strong>: traduce direcciones y controla el acceso</td>
+</tr>
+<tr>
+<td><strong><em>Gateway</strong></em></td>
+<td>Une redes distintas (H.323, SIP, telefonía)</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Punto a punto:</strong> dos sedes. <strong>Multipunto:</strong> tres o más, normalmente con MCU o SFU.</li>
+<li><strong>SFU:</strong> el servidor <strong>reenvía</strong> cada vídeo sin mezclarlo. Carga menos al servidor que una MCU.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Protocolo</th>
+<th>De quién</th>
+<th>Nota</th>
+</tr>
+<tr>
+<td><strong>H.323</strong></td>
+<td><strong>UIT-T</strong></td>
+<td>Vídeo sobre redes de paquetes. TCP 1720</td>
+</tr>
+<tr>
+<td><strong>SIP</strong></td>
+<td><strong>IETF</strong> (RFC 3261)</td>
+<td>Texto, parecido a HTTP. <strong>5060</strong> y 5061 con TLS</td>
+</tr>
+<tr>
+<td><strong>RTP</strong> · <strong>RTCP</strong></td>
+<td>IETF</td>
+<td><strong>Lleva</strong> el audio y el vídeo · <strong>informa</strong> de la calidad (pérdidas, <em>jitter</em>)</td>
+</tr>
+<tr>
+<td><strong>WebRTC</strong></td>
+<td>W3C e IETF</td>
+<td>Videollamada <strong>en el navegador</strong>, sin instalar nada. Cifrada con DTLS-SRTP</td>
+</tr>
+<tr>
+<td>H.320</td>
+<td>UIT-T</td>
+<td>Sobre RDSI. En desuso</td>
+</tr>
+<tr>
+<td><strong>T.120</strong> · H.239</td>
+<td>UIT-T</td>
+<td>Compartir datos · segunda imagen (presentación)</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Códec de vídeo</th>
+<th>Códec de audio</th>
+</tr>
+<tr>
+<td><strong>H.264</strong> (AVC): el más compatible</td>
+<td><strong>G.711</strong>: 64 kbps, calidad telefónica</td>
+</tr>
+<tr>
+<td><strong>H.265</strong> (HEVC): ahorra cerca de la mitad</td>
+<td>G.722: voz de alta definición</td>
+</tr>
+<tr>
+<td>VP8, VP9 y <strong>AV1</strong>: sin pago de licencias</td>
+<td>G.729: 8 kbps</td>
+</tr>
+<tr>
+<td>H.266 (VVC): el más nuevo de la UIT</td>
+<td><strong>Opus</strong>: obligatorio en WebRTC, junto con G.711</td>
+</tr>
+</table></div>
+<p><strong>Calidad de la llamada:</strong> <strong>latencia</strong> (mejor por debajo de <strong>150 ms</strong>), <strong><em>jitter</strong></em> (variación de la latencia) y <strong>pérdida de paquetes</strong>. Se cuida con <strong>QoS</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Problema</th>
+<th>Qué revisar</th>
+</tr>
+<tr>
+<td>Se oye eco</td>
+<td>Altavoces cerca del micrófono; usar auriculares</td>
+</tr>
+<tr>
+<td>Vídeo a saltos</td>
+<td>Ancho de banda, Wi-Fi, <em>jitter</em></td>
+</tr>
+<tr>
+<td>Hay llamada, pero no audio ni vídeo</td>
+<td><strong>Cortafuegos o NAT</strong>: puertos UDP de RTP. WebRTC usa STUN y TURN</td>
+</tr>
+<tr>
+<td>No se ve la cámara</td>
+<td>Permisos del navegador, controlador, otro programa usándola</td>
+</tr>
+</table></div>
+<p>La Administración General del Estado ofrece <strong>Reúnete</strong>, su servicio común de videoconferencia. SIP, H.323 y RTP se detallan en el tema IV.6.</p>
+  </div>
+</article>
