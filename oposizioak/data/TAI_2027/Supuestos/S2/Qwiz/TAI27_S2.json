@@ -1,0 +1,709 @@
+{
+  "id": "TAI27_S2",
+  "opeNombre": "TAI 2027",
+  "titulo": "Supuesto 2 · Un archivo digital con dos sedes",
+  "descripcion": "25 preguntas con explicación: 20 del supuesto y 5 de reserva.",
+  "fuente": "Elaboración propia, con el formato de los supuestos del INAP.",
+  "preguntas": [
+    {
+      "id": "TAI27_S2_001",
+      "opciones": [
+        {
+          "texto": "256",
+          "correcta": false
+        },
+        {
+          "texto": "4096",
+          "correcta": false
+        },
+        {
+          "texto": "16 384",
+          "correcta": false
+        },
+        {
+          "texto": "65 536",
+          "correcta": true
+        }
+      ],
+      "pregunta": "¿Cuántas subredes /64 se pueden crear con el prefijo IPv6 del organismo?",
+      "razonamiento": "Entre /48 y /64 hay 16 bits: 2¹⁶ = 65 536 subredes.",
+      "origen": "Supuesto 2, pregunta 1 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Cálculo",
+      "concepto": "Tema IV.7",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_002",
+      "opciones": [
+        {
+          "texto": "2001:db8:40:10::a05",
+          "correcta": true
+        },
+        {
+          "texto": "2001:db8:4:1::a05",
+          "correcta": false
+        },
+        {
+          "texto": "2001:db8:40:10::a5",
+          "correcta": false
+        },
+        {
+          "texto": "2001:db8::40:10::a05",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Cuál es la forma abreviada de 2001:0db8:0040:0010:0000:0000:0000:0a05?",
+      "razonamiento": "Se quitan los ceros a la izquierda de cada grupo, nunca los del final. «::» sustituye a los grupos de ceros y solo puede aparecer una vez.",
+      "origen": "Supuesto 2, pregunta 2 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.7",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_003",
+      "opciones": [
+        {
+          "texto": "172.22.16.0/21",
+          "correcta": false
+        },
+        {
+          "texto": "172.22.16.0/23",
+          "correcta": false
+        },
+        {
+          "texto": "172.22.0.0/22",
+          "correcta": false
+        },
+        {
+          "texto": "172.22.16.0/22",
+          "correcta": true
+        }
+      ],
+      "pregunta": "¿Qué ruta única resume exactamente las cuatro redes de la sede A?",
+      "razonamiento": "Cuatro redes /24 seguidas forman una /22: de 172.22.16.0 a 172.22.19.255. La /21 incluiría también la sede B.",
+      "origen": "Supuesto 2, pregunta 3 (elaboración propia)",
+      "dificultad": "Difícil",
+      "tipo": "Cálculo",
+      "concepto": "Tema IV.7",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_S2_004",
+      "opciones": [
+        {
+          "texto": "172.22.23.254",
+          "correcta": true
+        },
+        {
+          "texto": "172.22.19.254",
+          "correcta": false
+        },
+        {
+          "texto": "172.22.24.1",
+          "correcta": false
+        },
+        {
+          "texto": "172.22.23.255",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Un equipo de la sede B tiene la dirección 172.22.21.200/22. ¿Cuál de estas puede ser su puerta de enlace?",
+      "razonamiento": "Su red va de 172.22.20.0 a 172.22.23.255, y esta última es la de difusión. La puerta de enlace debe estar en la misma red.",
+      "origen": "Supuesto 2, pregunta 4 (elaboración propia)",
+      "dificultad": "Difícil",
+      "tipo": "Cálculo",
+      "concepto": "Tema IV.7",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_S2_005",
+      "opciones": [
+        {
+          "texto": "Spanning Tree bloquea un enlace para evitar un bucle.",
+          "correcta": true
+        },
+        {
+          "texto": "Los dos cables están en la misma VLAN nativa, la número 1.",
+          "correcta": false
+        },
+        {
+          "texto": "El protocolo ARP ha descartado el segundo cable.",
+          "correcta": false
+        },
+        {
+          "texto": "El conmutador reserva el segundo cable para la voz.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Los dos cables entre sw01 y sw02 están bien y no forman un enlace agregado, pero solo uno reenvía tráfico. ¿Por qué?",
+      "razonamiento": "Dos caminos entre los mismos conmutadores forman un bucle. STP deja uno bloqueado como reserva.",
+      "origen": "Supuesto 2, pregunta 5 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Diagnóstico",
+      "concepto": "Tema IV.4",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_006",
+      "opciones": [
+        {
+          "texto": "spanning-tree portfast",
+          "correcta": false
+        },
+        {
+          "texto": "channel-group 1 mode on",
+          "correcta": false
+        },
+        {
+          "texto": "channel-group 1 mode desirable",
+          "correcta": false
+        },
+        {
+          "texto": "channel-group 1 mode active",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Quiere usar los dos cables a la vez, como un solo enlace lógico, con LACP. ¿Qué orden se aplica a los puertos?",
+      "razonamiento": "«active» activa LACP. «desirable» es de PAgP y «on» agrupa los puertos sin ningún protocolo.",
+      "origen": "Supuesto 2, pregunta 6 (elaboración propia)",
+      "dificultad": "Difícil",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.4",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_S2_007",
+      "opciones": [
+        {
+          "texto": "switchport trunk allowed vlan 30",
+          "correcta": false
+        },
+        {
+          "texto": "switchport trunk native vlan 10,20,30",
+          "correcta": false
+        },
+        {
+          "texto": "switchport trunk allowed vlan add 30",
+          "correcta": true
+        },
+        {
+          "texto": "switchport access vlan add 30",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Un enlace troncal ya permite las VLAN 10 y 20. ¿Qué orden añade la VLAN 30 sin quitar las otras?",
+      "razonamiento": "Sin la palabra «add», la lista se sustituye y el enlace solo permitiría la VLAN 30.",
+      "origen": "Supuesto 2, pregunta 7 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.4",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_008",
+      "opciones": [
+        {
+          "texto": "AllowRoot no",
+          "correcta": false
+        },
+        {
+          "texto": "DenyRootLogin yes",
+          "correcta": false
+        },
+        {
+          "texto": "RootAuthentication no",
+          "correcta": false
+        },
+        {
+          "texto": "PermitRootLogin no",
+          "correcta": true
+        }
+      ],
+      "pregunta": "¿Qué línea de /etc/ssh/sshd_config impide que root inicie sesión por SSH?",
+      "razonamiento": "Es la directiva «PermitRootLogin». Después hay que recargar el servicio SSH.",
+      "origen": "Supuesto 2, pregunta 8 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_009",
+      "opciones": [
+        {
+          "texto": "systemctl list-units --since \"1 hour ago\"",
+          "correcta": false
+        },
+        {
+          "texto": "journalctl -u apache2 --since \"1 hour ago\"",
+          "correcta": true
+        },
+        {
+          "texto": "dmesg -u apache2 --last 1h",
+          "correcta": false
+        },
+        {
+          "texto": "tail -u apache2 -n 60 /var/log/syslog",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Apache falla desde hace unos minutos en el servidor portal. ¿Qué orden muestra sus mensajes de la última hora?",
+      "razonamiento": "En journalctl, «-u» elige la unidad y «--since» la fecha de inicio. En Debian, el servicio se llama apache2.",
+      "origen": "Supuesto 2, pregunta 9 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_010",
+      "opciones": [
+        {
+          "texto": "grep -r -size +100M /var",
+          "correcta": false
+        },
+        {
+          "texto": "find /var -type f -size 100M+",
+          "correcta": false
+        },
+        {
+          "texto": "find /var -type f -size +100M",
+          "correcta": true
+        },
+        {
+          "texto": "ls -R /var --size=+100M",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué orden localiza en /var los ficheros de más de 100 MiB?",
+      "razonamiento": "En «find», el signo + significa «más de». «-type f» limita la búsqueda a ficheros normales.",
+      "origen": "Supuesto 2, pregunta 10 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_011",
+      "opciones": [
+        {
+          "texto": "chmod -R www-data:www-data /srv/web",
+          "correcta": false
+        },
+        {
+          "texto": "chown -R www-data:www-data /srv/web",
+          "correcta": true
+        },
+        {
+          "texto": "usermod -R www-data:www-data /srv/web",
+          "correcta": false
+        },
+        {
+          "texto": "chgrp -R www-data:www-data /srv/web",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Apache funciona con el usuario www-data. ¿Qué orden le asigna la propiedad de /srv/web y de todo su contenido?",
+      "razonamiento": "«chown» cambia el usuario y el grupo; «-R» lo aplica a todo el contenido. «chmod» cambia los permisos.",
+      "origen": "Supuesto 2, pregunta 11 (elaboración propia)",
+      "dificultad": "Fácil",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_012",
+      "opciones": [
+        {
+          "texto": "Borra del origen lo que ya se ha copiado en el destino.",
+          "correcta": false
+        },
+        {
+          "texto": "Borra las copias que tengan más de un día.",
+          "correcta": false
+        },
+        {
+          "texto": "Vacía el destino antes de empezar la copia.",
+          "correcta": false
+        },
+        {
+          "texto": "Borra del destino lo que ya no está en el origen.",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Los documentos se replican con «rsync -a --delete /datos/ copias:/datos/». ¿Qué hace la opción --delete?",
+      "razonamiento": "Deja el destino igual que el origen. Por eso esta réplica no sustituye a una copia de seguridad: también replica los borrados.",
+      "origen": "Supuesto 2, pregunta 12 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_013",
+      "opciones": [
+        {
+          "texto": "Una",
+          "correcta": false
+        },
+        {
+          "texto": "Cuatro",
+          "correcta": true
+        },
+        {
+          "texto": "Dos",
+          "correcta": false
+        },
+        {
+          "texto": "Cinco",
+          "correcta": false
+        }
+      ],
+      "pregunta": "El jueves por la mañana hay que restaurar todos los documentos. ¿Cuántas copias se necesitan?",
+      "razonamiento": "La completa del domingo y las incrementales de lunes, martes y miércoles, en orden. La del jueves aún no se había hecho.",
+      "origen": "Supuesto 2, pregunta 13 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Tema IV.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_014",
+      "opciones": [
+        {
+          "texto": "MTBF",
+          "correcta": false
+        },
+        {
+          "texto": "RTO",
+          "correcta": false
+        },
+        {
+          "texto": "RPO",
+          "correcta": true
+        },
+        {
+          "texto": "MTTR",
+          "correcta": false
+        }
+      ],
+      "pregunta": "La base de datos se copia cada 6 horas para no perder más de 6 horas de trabajo. ¿Cómo se llama ese límite?",
+      "razonamiento": "El RPO es la pérdida máxima de datos admitida. El RTO es el tiempo máximo para recuperar el servicio.",
+      "origen": "Supuesto 2, pregunta 14 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema IV.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_015",
+      "opciones": [
+        {
+          "texto": "El servicio sigue con dos pods hasta que se reinicie el clúster.",
+          "correcta": false
+        },
+        {
+          "texto": "Se detiene el Deployment completo por seguridad.",
+          "correcta": false
+        },
+        {
+          "texto": "Se crea otro pod para mantener las tres réplicas.",
+          "correcta": true
+        },
+        {
+          "texto": "El pod queda en pausa hasta que alguien lo confirme.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En Kubernetes se borra a mano uno de los tres pods del buscador. ¿Qué ocurre?",
+      "razonamiento": "El Deployment mantiene el número de réplicas declarado, mediante un ReplicaSet.",
+      "origen": "Supuesto 2, pregunta 15 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Tema IV.3",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_016",
+      "opciones": [
+        {
+          "texto": "El registro MX, para que apunte al proveedor",
+          "correcta": false
+        },
+        {
+          "texto": "El registro CNAME del portal, para añadir su dominio",
+          "correcta": false
+        },
+        {
+          "texto": "El registro PTR de los equipos de los usuarios",
+          "correcta": false
+        },
+        {
+          "texto": "El registro TXT de SPF, para incluir sus servidores",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Un proveedor externo envía boletines con el dominio del organismo como remitente y muchos no superan la comprobación SPF. ¿Qué hay que cambiar?",
+      "razonamiento": "SPF es un registro TXT con los servidores autorizados a enviar correo del dominio. El MX indica dónde se recibe.",
+      "origen": "Supuesto 2, pregunta 16 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Tema IV.3",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_017",
+      "opciones": [
+        {
+          "texto": "Túnel completo",
+          "correcta": false
+        },
+        {
+          "texto": "Túnel dividido",
+          "correcta": true
+        },
+        {
+          "texto": "VPN de sitio a sitio",
+          "correcta": false
+        },
+        {
+          "texto": "Túnel inverso",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En la VPN, solo pasa por el túnel el tráfico hacia el organismo. El resto sale directamente a Internet. ¿Cómo se llama esta configuración?",
+      "razonamiento": "Es el split tunneling. Ahorra ancho de banda, pero el resto del tráfico no pasa por los controles del organismo.",
+      "origen": "Supuesto 2, pregunta 17 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema IV.9",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_018",
+      "opciones": [
+        {
+          "texto": "Secure Boot",
+          "correcta": true
+        },
+        {
+          "texto": "Wake-on-LAN",
+          "correcta": false
+        },
+        {
+          "texto": "Fast Boot",
+          "correcta": false
+        },
+        {
+          "texto": "Hyper-Threading",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué función de UEFI comprueba la firma del cargador antes de arrancar el sistema operativo?",
+      "razonamiento": "Secure Boot solo ejecuta cargadores firmados con una clave de confianza. Así dificulta que se cargue software malicioso en el arranque.",
+      "origen": "Supuesto 2, pregunta 18 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema II.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_019",
+      "opciones": [
+        {
+          "texto": "PDF/A",
+          "correcta": true
+        },
+        {
+          "texto": "PSD",
+          "correcta": false
+        },
+        {
+          "texto": "WebP",
+          "correcta": false
+        },
+        {
+          "texto": "DOCX",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué formato conviene para conservar a largo plazo los documentos digitalizados?",
+      "razonamiento": "PDF/A es la variante de PDF pensada para la conservación: por ejemplo, exige incluir las fuentes en el propio fichero.",
+      "origen": "Supuesto 2, pregunta 19 (elaboración propia)",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Tema II.3",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_020",
+      "opciones": [
+        {
+          "texto": "CREATE INDEX idx_nif ON personas (nif);",
+          "correcta": true
+        },
+        {
+          "texto": "CREATE VIEW vista_nif ON personas (nif);",
+          "correcta": false
+        },
+        {
+          "texto": "ALTER INDEX nif ADD TABLE personas;",
+          "correcta": false
+        },
+        {
+          "texto": "GRANT INDEX (nif) TO personas;",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Las búsquedas por NIF en la tabla personas son muy lentas. ¿Qué orden SQL ayuda a acelerarlas?",
+      "razonamiento": "Un índice permite localizar las filas sin recorrer toda la tabla. A cambio, ocupa espacio y frena algo las escrituras.",
+      "origen": "Supuesto 2, pregunta 20 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema II.5",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_021",
+      "opciones": [
+        {
+          "texto": "Roll-up",
+          "correcta": false
+        },
+        {
+          "texto": "Drill-down",
+          "correcta": true
+        },
+        {
+          "texto": "Pivot",
+          "correcta": false
+        },
+        {
+          "texto": "Slice",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Un informe muestra las consultas por año y quiere verlas por mes. ¿Qué operación OLAP necesita?",
+      "razonamiento": "Drill-down baja a más detalle. Roll-up hace lo contrario: resume.",
+      "origen": "Supuesto 2, reserva 1 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema II.6",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_022",
+      "opciones": [
+        {
+          "texto": "nice -n 10 2451",
+          "correcta": false
+        },
+        {
+          "texto": "renice -n -10 -p 2451",
+          "correcta": false
+        },
+        {
+          "texto": "renice -n 10 -p 2451",
+          "correcta": true
+        },
+        {
+          "texto": "kill -10 2451",
+          "correcta": false
+        }
+      ],
+      "pregunta": "El proceso 2451, con valor nice 0, consume mucha CPU y quiere que ceda paso a los demás. ¿Qué orden baja su prioridad?",
+      "razonamiento": "Un valor de «nice» más alto significa menos prioridad. «nice» sirve para lanzar órdenes nuevas, no para procesos en marcha.",
+      "origen": "Supuesto 2, reserva 2 (elaboración propia)",
+      "dificultad": "Difícil",
+      "tipo": "Práctica",
+      "concepto": "Tema II.4",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_S2_023",
+      "opciones": [
+        {
+          "texto": "De limpieza",
+          "correcta": false
+        },
+        {
+          "texto": "WORM",
+          "correcta": true
+        },
+        {
+          "texto": "Regrabables",
+          "correcta": false
+        },
+        {
+          "texto": "LTFS",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Se quiere que las copias en cinta no se puedan modificar ni borrar. ¿Qué cartuchos LTO se deben comprar?",
+      "razonamiento": "WORM significa «escribir una vez, leer muchas». Protege las copias frente a errores y ransomware. LTFS es un sistema de ficheros para cintas.",
+      "origen": "Supuesto 2, reserva 3 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema II.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_024",
+      "opciones": [
+        {
+          "texto": "503",
+          "correcta": true
+        },
+        {
+          "texto": "404",
+          "correcta": false
+        },
+        {
+          "texto": "301",
+          "correcta": false
+        },
+        {
+          "texto": "403",
+          "correcta": false
+        }
+      ],
+      "pregunta": "El portal estará parado una hora por mantenimiento. ¿Qué código HTTP debe devolver?",
+      "razonamiento": "503 significa «servicio no disponible» de forma temporal. Se puede acompañar de la cabecera Retry-After.",
+      "origen": "Supuesto 2, reserva 4 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Tema IV.8",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S2_025",
+      "opciones": [
+        {
+          "texto": "Content-Security-Policy",
+          "correcta": false
+        },
+        {
+          "texto": "X-Frame-Options",
+          "correcta": false
+        },
+        {
+          "texto": "Strict-Transport-Security",
+          "correcta": true
+        },
+        {
+          "texto": "Upgrade-Required",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué cabecera HTTP indica al navegador que use siempre HTTPS con el portal?",
+      "razonamiento": "Es HSTS. El navegador la recuerda durante el tiempo que marca «max-age».",
+      "origen": "Supuesto 2, reserva 5 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema IV.8",
+      "prioridad": "Media"
+    }
+  ]
+}

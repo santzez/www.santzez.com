@@ -1,0 +1,709 @@
+{
+  "id": "TAI27_S1",
+  "opeNombre": "TAI 2027",
+  "titulo": "Supuesto 1 · Una agencia con servicios propios",
+  "descripcion": "25 preguntas con explicación: 20 del supuesto y 5 de reserva.",
+  "fuente": "Elaboración propia, con el formato de los supuestos del INAP.",
+  "preguntas": [
+    {
+      "id": "TAI27_S1_001",
+      "opciones": [
+        {
+          "texto": "509",
+          "correcta": true
+        },
+        {
+          "texto": "510",
+          "correcta": false
+        },
+        {
+          "texto": "253",
+          "correcta": false
+        },
+        {
+          "texto": "1021",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Se reserva una dirección de la VLAN 10 para la puerta de enlace. ¿Cuántos puestos pueden tener a la vez una dirección de esa red?",
+      "razonamiento": "Una /23 deja 9 bits para equipos: 2⁹ − 2 = 510 direcciones. Al quitar la puerta de enlace quedan 509.",
+      "origen": "Supuesto 1, pregunta 1 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Cálculo",
+      "concepto": "Tema IV.7",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_002",
+      "opciones": [
+        {
+          "texto": "10.44.35.255",
+          "correcta": false
+        },
+        {
+          "texto": "10.44.35.159",
+          "correcta": true
+        },
+        {
+          "texto": "10.44.35.191",
+          "correcta": false
+        },
+        {
+          "texto": "10.44.35.158",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Cuál es la dirección de difusión (broadcast) de la VLAN 99?",
+      "razonamiento": "Una /27 agrupa 32 direcciones: de la .128 a la .159. La última es la de difusión.",
+      "origen": "Supuesto 1, pregunta 2 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Cálculo",
+      "concepto": "Tema IV.7",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_003",
+      "opciones": [
+        {
+          "texto": "10.44.35.192/27",
+          "correcta": false
+        },
+        {
+          "texto": "10.44.35.192/28",
+          "correcta": false
+        },
+        {
+          "texto": "10.44.35.192/26",
+          "correcta": true
+        },
+        {
+          "texto": "10.44.35.192/25",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Hay que crear una VLAN para 50 cámaras IP, con la subred más pequeña posible, a partir de la dirección libre 10.44.35.192. ¿Cuál es?",
+      "razonamiento": "Una /26 admite 62 equipos. La /27 solo admite 30, y una /25 no puede empezar en la .192.",
+      "origen": "Supuesto 1, pregunta 3 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Cálculo",
+      "concepto": "Tema IV.7",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_004",
+      "opciones": [
+        {
+          "texto": "switchport access vlan 30",
+          "correcta": false
+        },
+        {
+          "texto": "switchport trunk vlan 30",
+          "correcta": false
+        },
+        {
+          "texto": "switchport voice vlan 30",
+          "correcta": true
+        },
+        {
+          "texto": "switchport phone vlan 30",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En una mesa, el ordenador se conecta a través del teléfono IP. El puerto del conmutador ya está en modo de acceso, en la VLAN 10. ¿Qué orden de Cisco IOS envía la voz a la VLAN 30?",
+      "razonamiento": "El puerto queda con dos VLAN: la de acceso, para los datos, y la de voz, para el teléfono.",
+      "origen": "Supuesto 1, pregunta 4 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.4",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_005",
+      "opciones": [
+        {
+          "texto": "El servidor DNS no resuelve sus nombres.",
+          "correcta": false
+        },
+        {
+          "texto": "No han obtenido respuesta del servidor DHCP.",
+          "correcta": true
+        },
+        {
+          "texto": "Otro equipo de la red usa su misma dirección IP.",
+          "correcta": false
+        },
+        {
+          "texto": "El cortafuegos ha bloqueado su salida a Internet.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Varios puestos de la VLAN 10, configurados con DHCP, tienen direcciones del tipo 169.254.18.7. ¿Qué ha ocurrido?",
+      "razonamiento": "Windows se asigna una dirección 169.254.0.0/16 (APIPA) cuando no responde ningún servidor DHCP. Hay que revisar dc01 y el relay del router.",
+      "origen": "Supuesto 1, pregunta 5 (elaboración propia)",
+      "dificultad": "Fácil",
+      "tipo": "Diagnóstico",
+      "concepto": "Tema IV.4",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_006",
+      "opciones": [
+        {
+          "texto": "nginx -v",
+          "correcta": false
+        },
+        {
+          "texto": "nginx -s reload",
+          "correcta": false
+        },
+        {
+          "texto": "systemctl status nginx",
+          "correcta": false
+        },
+        {
+          "texto": "nginx -t",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Ha cambiado la configuración de Nginx en web01. ¿Qué orden comprueba la sintaxis sin aplicar los cambios?",
+      "razonamiento": "«nginx -t» prueba los ficheros de configuración. «-s reload» los aplica y «-v» muestra la versión.",
+      "origen": "Supuesto 1, pregunta 6 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_007",
+      "opciones": [
+        {
+          "texto": "df --inodes --total /",
+          "correcta": false
+        },
+        {
+          "texto": "du -xh --max-depth=1 /",
+          "correcta": true
+        },
+        {
+          "texto": "lsblk -f",
+          "correcta": false
+        },
+        {
+          "texto": "free -h /",
+          "correcta": false
+        }
+      ],
+      "pregunta": "El sistema de ficheros raíz de web01 está al 100 %. ¿Qué orden ayuda a ver qué directorios ocupan más?",
+      "razonamiento": "«du» suma lo que ocupa cada directorio. «df» da el total del sistema de ficheros y «free» muestra la memoria.",
+      "origen": "Supuesto 1, pregunta 7 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_008",
+      "opciones": [
+        {
+          "texto": "Un proceso mantiene abierto el fichero borrado.",
+          "correcta": true
+        },
+        {
+          "texto": "El fichero se ha movido a la papelera del sistema.",
+          "correcta": false
+        },
+        {
+          "texto": "Falta ejecutar fsck con el disco montado.",
+          "correcta": false
+        },
+        {
+          "texto": "El fichero tenía activado el bit de permanencia.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En web01 ha borrado un registro de 30 GB, pero df sigue mostrando el disco lleno. ¿Cuál es la causa más probable?",
+      "razonamiento": "El espacio se libera cuando ningún proceso tiene abierto el fichero. «lsof +L1» muestra los ficheros borrados que siguen abiertos; se resuelve al reabrir los registros o reiniciar ese servicio.",
+      "origen": "Supuesto 1, pregunta 8 (elaboración propia)",
+      "dificultad": "Difícil",
+      "tipo": "Diagnóstico",
+      "concepto": "Tema IV.1",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_S1_009",
+      "opciones": [
+        {
+          "texto": "2 30 * * 1-5",
+          "correcta": false
+        },
+        {
+          "texto": "30 2 1-5 * *",
+          "correcta": false
+        },
+        {
+          "texto": "30 2 * * 1-5",
+          "correcta": true
+        },
+        {
+          "texto": "30 2 * 1-5 *",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Un script de mantenimiento debe ejecutarse a las 2:30, de lunes a viernes. ¿Qué especificación de cron es correcta?",
+      "razonamiento": "El orden es minuto, hora, día del mes, mes y día de la semana.",
+      "origen": "Supuesto 1, pregunta 9 (elaboración propia)",
+      "dificultad": "Fácil",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_010",
+      "opciones": [
+        {
+          "texto": "16 TB y cuatro discos",
+          "correcta": false
+        },
+        {
+          "texto": "28 TB y un disco",
+          "correcta": false
+        },
+        {
+          "texto": "24 TB y dos discos",
+          "correcta": true
+        },
+        {
+          "texto": "24 TB y un disco",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Sin contar lo que ocupa el formato, ¿qué capacidad útil tiene nas01 y cuántos discos pueden fallar a la vez sin perder datos?",
+      "razonamiento": "RAID 6 dedica a paridad la capacidad de dos discos: (8 − 2) × 4 TB = 24 TB. Tolera el fallo de dos discos cualesquiera.",
+      "origen": "Supuesto 1, pregunta 10 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Cálculo",
+      "concepto": "Tema IV.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_011",
+      "opciones": [
+        {
+          "texto": "La completa del domingo y la diferencial del miércoles",
+          "correcta": true
+        },
+        {
+          "texto": "La completa y las diferenciales de lunes, martes y miércoles",
+          "correcta": false
+        },
+        {
+          "texto": "Solo la diferencial del miércoles",
+          "correcta": false
+        },
+        {
+          "texto": "La completa del domingo y la diferencial del jueves",
+          "correcta": false
+        }
+      ],
+      "pregunta": "El jueves a las 10:00 falla nas01 y se pierden los datos. ¿Qué copias hay que restaurar?",
+      "razonamiento": "Cada diferencial guarda todo lo cambiado desde la última completa, así que basta con la última. La del jueves aún no se había hecho.",
+      "origen": "Supuesto 1, pregunta 11 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Tema IV.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_012",
+      "opciones": [
+        {
+          "texto": "pg_restore",
+          "correcta": true
+        },
+        {
+          "texto": "psql",
+          "correcta": false
+        },
+        {
+          "texto": "pg_basebackup",
+          "correcta": false
+        },
+        {
+          "texto": "pg_ctl",
+          "correcta": false
+        }
+      ],
+      "pregunta": "La base de datos expedientes se copió con «pg_dump -Fc». ¿Qué herramienta la restaura?",
+      "razonamiento": "El formato personalizado (-Fc) se restaura con pg_restore. «psql» sirve para los volcados en texto SQL.",
+      "origen": "Supuesto 1, pregunta 12 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_013",
+      "opciones": [
+        {
+          "texto": "Ejecutar «firewall-cmd --reload»",
+          "correcta": true
+        },
+        {
+          "texto": "Ejecutar «firewall-cmd --list-services»",
+          "correcta": false
+        },
+        {
+          "texto": "Ejecutar «firewall-cmd --panic-on»",
+          "correcta": false
+        },
+        {
+          "texto": "Ejecutar «systemctl enable firewalld»",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En web01 ejecuta «firewall-cmd --permanent --add-service=https» en la zona correcta, pero el servicio sigue bloqueado. ¿Qué falta?",
+      "razonamiento": "Con «--permanent» la regla se guarda, pero no se aplica hasta recargar el cortafuegos.",
+      "origen": "Supuesto 1, pregunta 13 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.9",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_014",
+      "opciones": [
+        {
+          "texto": "chcon -P httpd_can_network_connect on",
+          "correcta": false
+        },
+        {
+          "texto": "setenforce -P httpd_can_network_connect on",
+          "correcta": false
+        },
+        {
+          "texto": "getsebool -P httpd_can_network_connect on",
+          "correcta": false
+        },
+        {
+          "texto": "setsebool -P httpd_can_network_connect on",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Nginx reenvía peticiones a un servidor de aplicaciones de la red interna y SELinux lo bloquea. ¿Qué orden lo permite de forma permanente?",
+      "razonamiento": "Ese valor booleano permite a los servicios web abrir conexiones de red. «-P» lo conserva tras reiniciar. Es mejor que poner SELinux en modo permissive.",
+      "origen": "Supuesto 1, pregunta 14 (elaboración propia)",
+      "dificultad": "Difícil",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.1",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_S1_015",
+      "opciones": [
+        {
+          "texto": "gpupdate /force",
+          "correcta": false
+        },
+        {
+          "texto": "dcdiag /v",
+          "correcta": false
+        },
+        {
+          "texto": "netdom query fsmo",
+          "correcta": false
+        },
+        {
+          "texto": "gpresult /r",
+          "correcta": true
+        }
+      ],
+      "pregunta": "En un puesto con Windows 11 no se nota el efecto de una directiva de grupo. ¿Qué orden muestra las directivas aplicadas al usuario y al equipo?",
+      "razonamiento": "«gpresult» muestra el resultado de las directivas. «gpupdate /force» vuelve a aplicarlas.",
+      "origen": "Supuesto 1, pregunta 15 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.4",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_016",
+      "opciones": [
+        {
+          "texto": "Lo envía primero al servidor externo, por tener más preferencia.",
+          "correcta": false
+        },
+        {
+          "texto": "Reparte los correos por igual entre los dos servidores.",
+          "correcta": false
+        },
+        {
+          "texto": "Lo envía a los dos servidores a la vez.",
+          "correcta": false
+        },
+        {
+          "texto": "Lo intenta primero en mail01, que tiene el número más bajo.",
+          "correcta": true
+        }
+      ],
+      "pregunta": "El dominio tiene dos registros MX: mail01 con preferencia 10 y un servidor externo con preferencia 20. ¿Qué hace quien envía un correo?",
+      "razonamiento": "En los registros MX, el número más bajo se usa primero. El otro queda como alternativa.",
+      "origen": "Supuesto 1, pregunta 16 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema IV.3",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_017",
+      "opciones": [
+        {
+          "texto": "SO-DIMM",
+          "correcta": false
+        },
+        {
+          "texto": "ECC",
+          "correcta": true
+        },
+        {
+          "texto": "XMP",
+          "correcta": false
+        },
+        {
+          "texto": "GDDR",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Va a comprar un servidor para bd01. ¿Qué tipo de memoria detecta y corrige los errores de un bit?",
+      "razonamiento": "La memoria ECC añade bits de control. SO-DIMM es un formato de módulo y GDDR, memoria para gráficos.",
+      "origen": "Supuesto 1, pregunta 17 (elaboración propia)",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Tema II.1",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_018",
+      "opciones": [
+        {
+          "texto": "36 MB",
+          "correcta": true
+        },
+        {
+          "texto": "12 MB",
+          "correcta": false
+        },
+        {
+          "texto": "288 MB",
+          "correcta": false
+        },
+        {
+          "texto": "96 MB",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Una cámara de campo hace fotos de 4000 × 3000 píxeles, con 24 bits por píxel. ¿Cuánto ocupa una foto sin comprimir?",
+      "razonamiento": "Son 12 millones de píxeles × 3 bytes = 36 millones de bytes.",
+      "origen": "Supuesto 1, pregunta 18 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Cálculo",
+      "concepto": "Tema II.3",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_019",
+      "opciones": [
+        {
+          "texto": "FAT32",
+          "correcta": false
+        },
+        {
+          "texto": "exFAT",
+          "correcta": true
+        },
+        {
+          "texto": "NTFS",
+          "correcta": false
+        },
+        {
+          "texto": "APFS",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Hay que llevar un fichero de 12 GB en una memoria USB que se leerá y escribirá en Windows y en macOS. ¿Qué sistema de ficheros conviene?",
+      "razonamiento": "FAT32 no admite ficheros de 4 GB o más. macOS lee NTFS, pero de serie no escribe en él, y Windows no reconoce APFS.",
+      "origen": "Supuesto 1, pregunta 19 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Tema II.4",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_020",
+      "opciones": [
+        {
+          "texto": "Aislamiento",
+          "correcta": false
+        },
+        {
+          "texto": "Disponibilidad",
+          "correcta": false
+        },
+        {
+          "texto": "Durabilidad",
+          "correcta": false
+        },
+        {
+          "texto": "Atomicidad",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Tramitar un expediente modifica dos tablas de bd01. Si falla la segunda modificación, se deshace la primera. ¿Qué propiedad lo garantiza?",
+      "razonamiento": "La transacción se hace entera o no se hace. La disponibilidad no es una propiedad ACID.",
+      "origen": "Supuesto 1, pregunta 20 (elaboración propia)",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Tema II.5",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_021",
+      "opciones": [
+        {
+          "texto": "El modo alternativo DisplayPort",
+          "correcta": true
+        },
+        {
+          "texto": "El perfil HID",
+          "correcta": false
+        },
+        {
+          "texto": "El modo de carga Power Delivery",
+          "correcta": false
+        },
+        {
+          "texto": "El modo On-The-Go",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Los portátiles nuevos solo tienen puertos USB-C. ¿Qué debe admitir el puerto para conectar directamente un monitor DisplayPort?",
+      "razonamiento": "El modo alternativo envía la señal de vídeo por el conector USB-C. Power Delivery se ocupa de la alimentación.",
+      "origen": "Supuesto 1, reserva 1 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Tema II.2",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_022",
+      "opciones": [
+        {
+          "texto": "openssl genrsa -connect web01:443",
+          "correcta": false
+        },
+        {
+          "texto": "openssl req -new -connect web01:443",
+          "correcta": false
+        },
+        {
+          "texto": "openssl s_client -connect web01:443",
+          "correcta": true
+        },
+        {
+          "texto": "openssl dgst -sha256 web01:443",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Quiere ver desde un equipo Linux el certificado que presenta web01. ¿Qué orden sirve?",
+      "razonamiento": "«s_client» abre una conexión TLS y muestra el certificado recibido. «req» crea solicitudes y «genrsa», claves.",
+      "origen": "Supuesto 1, reserva 2 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.8",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_023",
+      "opciones": [
+        {
+          "texto": "75 %",
+          "correcta": false
+        },
+        {
+          "texto": "80 %",
+          "correcta": false
+        },
+        {
+          "texto": "90 %",
+          "correcta": true
+        },
+        {
+          "texto": "95 %",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Un filtro con IA marca 50 correos como fraude: 45 lo eran y 5 no. Se le escaparon otros 15 fraudulentos. ¿Cuál es su precisión?",
+      "razonamiento": "Precisión = 45 / (45 + 5) = 90 %. El 75 % es la exhaustividad: 45 / (45 + 15).",
+      "origen": "Supuesto 1, reserva 3 (elaboración propia)",
+      "dificultad": "Difícil",
+      "tipo": "Cálculo",
+      "concepto": "Tema II.6",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_S1_024",
+      "opciones": [
+        {
+          "texto": "Por el puerto 80 del servidor",
+          "correcta": false
+        },
+        {
+          "texto": "Solo desde dentro del contenedor",
+          "correcta": false
+        },
+        {
+          "texto": "Por los puertos 80 y 8080 del servidor",
+          "correcta": false
+        },
+        {
+          "texto": "Por el puerto 8080 del servidor",
+          "correcta": true
+        }
+      ],
+      "pregunta": "En un servidor de pruebas ejecuta «docker run -d -p 8080:80 nginx». ¿Cómo se accede al servicio desde otro equipo?",
+      "razonamiento": "En «-p 8080:80», el primer número es el puerto del servidor y el segundo, el del contenedor.",
+      "origen": "Supuesto 1, reserva 4 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Práctica",
+      "concepto": "Tema IV.3",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_S1_025",
+      "opciones": [
+        {
+          "texto": "Básica",
+          "correcta": false
+        },
+        {
+          "texto": "Media",
+          "correcta": true
+        },
+        {
+          "texto": "Baja",
+          "correcta": false
+        },
+        {
+          "texto": "Alta",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En la valoración del ENS, la disponibilidad de un sistema es de nivel medio y las demás dimensiones, de nivel bajo. ¿Qué categoría tiene?",
+      "razonamiento": "Manda la dimensión más alta: si alguna llega al nivel medio y ninguna al alto, la categoría es media.",
+      "origen": "Supuesto 1, reserva 5 (elaboración propia)",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Tema IV.5",
+      "prioridad": "Media"
+    }
+  ]
+}

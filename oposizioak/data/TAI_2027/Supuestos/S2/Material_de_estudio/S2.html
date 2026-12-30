@@ -1,0 +1,83 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">S2</div>
+    <h1 class="tema-cabecera__titulo">Un archivo digital con dos sedes</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Supuesto de elaboración propia, bloques II y IV</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#situacion">Situación</a></li>
+<li><a href="#redes">Redes</a></li>
+<li><a href="#servidores">Servidores</a></li>
+<li><a href="#copias-de-seguridad">Copias de seguridad</a></li>
+<li><a href="#instrucciones">Instrucciones</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="situacion" class="tema-h2">Situación</h2>
+<p>El <strong>Centro Nacional de Archivos Digitales (CNAD)</strong>, organismo ficticio, conserva y publica documentos históricos digitalizados. Usted trabaja en su unidad de sistemas.</p>
+<ul class="tema-lista">
+<li>Los servidores usan <strong>Debian 12</strong>. Una parte de los servicios funciona en un clúster de <strong>Kubernetes</strong>.</li>
+<li>Los conmutadores son <strong>Cisco IOS</strong>.</li>
+<li>La mitad de la plantilla <strong>teletrabaja</strong> a través de una VPN.</li>
+</ul>
+<h2 id="redes" class="tema-h2">Redes</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Red</th>
+<th>Uso</th>
+<th>Direcciones</th>
+</tr>
+<tr>
+<td>Sede A</td>
+<td>Cuatro redes de usuarios</td>
+<td>De 172.22.16.0/24 a 172.22.19.0/24</td>
+</tr>
+<tr>
+<td>Sede B</td>
+<td>Una red única</td>
+<td>172.22.20.0/22</td>
+</tr>
+<tr>
+<td>IPv6</td>
+<td>Todo el organismo</td>
+<td>2001:db8:40::/48</td>
+</tr>
+</table></div>
+<p>En la sede A hay dos conmutadores, <code>sw01</code> y <code>sw02</code>, unidos por <strong>dos cables</strong> que transportan las mismas VLAN.</p>
+<h2 id="servidores" class="tema-h2">Servidores</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Servidor</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><code>portal</code></td>
+<td>Apache, con la web en <code>/srv/web</code></td>
+</tr>
+<tr>
+<td><code>bdatos</code></td>
+<td>Base de datos relacional con la tabla <code>personas</code></td>
+</tr>
+<tr>
+<td><code>copias</code></td>
+<td>Copias de seguridad en disco y en cinta LTO</td>
+</tr>
+<tr>
+<td>Clúster de Kubernetes</td>
+<td><em>Deployment</em> <code>buscador</code>, con 3 réplicas</td>
+</tr>
+</table></div>
+<h2 id="copias-de-seguridad" class="tema-h2">Copias de seguridad</h2>
+<ul class="tema-lista">
+<li><strong>Completa:</strong> los domingos por la noche.</li>
+<li><strong>Incremental:</strong> las demás noches.</li>
+<li>La base de datos se copia, además, <strong>cada 6 horas</strong>.</li>
+</ul>
+<h2 id="instrucciones" class="tema-h2">Instrucciones</h2>
+<ul class="tema-lista">
+<li>Salvo que se diga lo contrario, usted tiene permisos de administrador.</li>
+<li>Son 20 preguntas y 5 de reserva. En el examen, cada error descuenta un tercio de un acierto.</li>
+</ul>
+  </div>
+</article>
