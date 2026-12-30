@@ -1,0 +1,655 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">II.4</div>
+    <h1 class="tema-cabecera__titulo">Sistemas operativos</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-que-es-un-sistema-operativo">1 · Qué es un sistema operativo</a></li>
+<li><a href="#2-procesos-e-hilos">2 · Procesos e hilos</a></li>
+<li><a href="#3-planificacion-concurrencia-e-interbloqueo">3 · Planificación, concurrencia e interbloqueo</a></li>
+<li><a href="#4-memoria">4 · Memoria</a></li>
+<li><a href="#5-sistemas-de-ficheros-y-entrada-salida">5 · Sistemas de ficheros y entrada/salida</a></li>
+<li><a href="#6-windows">6 · Windows</a></li>
+<li><a href="#7-unix-y-linux">7 · Unix y Linux</a></li>
+<li><a href="#8-android">8 · Android</a></li>
+<li><a href="#9-ios-y-otros-sistemas">9 · iOS y otros sistemas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-que-es-un-sistema-operativo" class="tema-h2">1 · Qué es un sistema operativo</h2>
+<p>Es el programa que <strong>gestiona el hardware</strong> y ofrece <strong>servicios</strong> a los demás programas. Hace de intermediario entre el usuario y la máquina.</p>
+<p><strong>Funciones:</strong> gestionar <strong>procesos</strong>, <strong>memoria</strong>, <strong>ficheros</strong>, <strong>entrada/salida</strong>, <strong>seguridad</strong> y la <strong>interfaz</strong> con el usuario.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Elemento</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong>Núcleo</strong> (<em>kernel</em>)</td>
+<td><strong>Controla procesos, memoria y dispositivos</strong>. Siempre en memoria</td>
+</tr>
+<tr>
+<td><strong>Intérprete de órdenes</strong> (<em>shell</em>)</td>
+<td>Recibe las órdenes del usuario</td>
+</tr>
+<tr>
+<td><strong>Sistema de ficheros</strong></td>
+<td>Organiza los datos en el disco</td>
+</tr>
+<tr>
+<td><strong>Controladores</strong></td>
+<td>Hablan con cada dispositivo</td>
+</tr>
+<tr>
+<td><strong>Llamadas al sistema</strong></td>
+<td>La puerta por la que los programas piden algo al núcleo</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Modo núcleo</strong> (privilegiado) y <strong>modo usuario</strong> (limitado). Una llamada al sistema pasa de uno a otro.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo de núcleo</th>
+<th>Características</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td><strong>Monolítico</strong></td>
+<td>Casi todo dentro del núcleo. Rápido</td>
+<td><strong>Linux</strong> (con módulos), Unix</td>
+</tr>
+<tr>
+<td><strong>Micronúcleo</strong></td>
+<td>Lo mínimo dentro; el resto, como procesos. Más aislado</td>
+<td>Mach, L4, QNX, MINIX</td>
+</tr>
+<tr>
+<td><strong>Híbrido</strong></td>
+<td>Mezcla de los dos</td>
+<td><strong>Windows NT</strong>, <strong>XNU</strong> (Apple)</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Clasificación</th>
+<th>Tipos</th>
+</tr>
+<tr>
+<td>Usuarios</td>
+<td>Monousuario · <strong>multiusuario</strong></td>
+</tr>
+<tr>
+<td>Tareas</td>
+<td>Monotarea · <strong>multitarea</strong></td>
+</tr>
+<tr>
+<td>Procesadores</td>
+<td>Monoprocesador · multiprocesador</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>Por lotes (<em>batch</em>) · <strong>tiempo compartido</strong> · <strong>tiempo real</strong> · distribuido</td>
+</tr>
+</table></div>
+<p><strong>Multitarea apropiativa:</strong> el sistema puede quitar la CPU a un proceso. <strong>Cooperativa:</strong> el proceso la cede. <strong>Tiempo real:</strong> responde dentro de un <strong>plazo garantizado</strong>.</p>
+<h2 id="2-procesos-e-hilos" class="tema-h2">2 · Procesos e hilos</h2>
+<ul class="tema-lista">
+<li><strong>Programa:</strong> código en disco. <strong>Proceso:</strong> programa <strong>en ejecución</strong>, con su propia memoria.</li>
+<li><strong>Hilo</strong> (<em>thread</em>): parte de un proceso. Los hilos <strong>comparten la memoria</strong> del proceso.</li>
+<li><strong>PCB</strong> (bloque de control de proceso): <strong>la estructura con la información del proceso</strong>: identificador, estado, registros, contador de programa, memoria y ficheros abiertos.</li>
+<li><strong>Cambio de contexto:</strong> guardar el estado de un proceso y cargar el de otro.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+<tr>
+<td>Nuevo</td>
+<td>Se está creando</td>
+</tr>
+<tr>
+<td><strong>Listo</strong></td>
+<td>Espera <strong>la CPU</strong></td>
+</tr>
+<tr>
+<td><strong>En ejecución</strong></td>
+<td>Usa la CPU</td>
+</tr>
+<tr>
+<td><strong>Bloqueado</strong></td>
+<td>Espera <strong>un suceso</strong>, como un dato del disco</td>
+</tr>
+<tr>
+<td>Terminado</td>
+<td>Ha acabado</td>
+</tr>
+</table></div>
+<p>De <strong>bloqueado</strong> se pasa a <strong>listo</strong>, nunca directamente a ejecución.</p>
+<p><strong>En Unix y Linux:</strong> <code>fork()</code> crea un proceso <strong>copia</strong> del padre y <code>exec()</code> carga otro programa.</p>
+<ul class="tema-lista">
+<li><strong>Zombi:</strong> ha terminado, pero su padre no ha recogido el resultado.</li>
+<li><strong>Huérfano:</strong> su padre ha terminado; normalmente lo adopta <code>init</code> o <code>systemd</code> (PID 1).</li>
+</ul>
+<h2 id="3-planificacion-concurrencia-e-interbloqueo" class="tema-h2">3 · Planificación, concurrencia e interbloqueo</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Algoritmo</th>
+<th>Cómo reparte la CPU</th>
+</tr>
+<tr>
+<td><strong>FCFS</strong> (FIFO)</td>
+<td>Por orden de llegada. No apropiativo</td>
+</tr>
+<tr>
+<td><strong>SJF</strong></td>
+<td>Primero el <strong>más corto</strong>. Menor espera media</td>
+</tr>
+<tr>
+<td><strong>SRTF</strong></td>
+<td>Primero al que <strong>menos le queda</strong>. Apropiativo</td>
+</tr>
+<tr>
+<td><strong>Prioridades</strong></td>
+<td>Primero el más importante. Puede haber <strong>inanición</strong></td>
+</tr>
+<tr>
+<td><strong><em>Round Robin</strong></em></td>
+<td><strong>Un tiempo fijo (<em>quantum</em>) a cada uno, por turno</strong></td>
+</tr>
+<tr>
+<td><strong>Colas multinivel</strong></td>
+<td>Varias colas con distinta prioridad</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Inanición:</strong> un proceso nunca recibe la CPU. Se evita con <strong>envejecimiento</strong> (subir su prioridad con el tiempo).</li>
+<li><strong><em>Quantum</em> muy grande:</strong> se parece a FCFS. <strong>Muy pequeño:</strong> demasiados cambios de contexto.</li>
+</ul>
+<p><strong>Ejemplo:</strong> llegan a la vez P1 (6 ms), P2 (3 ms) y P3 (1 ms).</p>
+<ul class="tema-lista">
+<li><strong>FCFS:</strong> esperan 0, 6 y 9 → media <strong>5 ms</strong>.</li>
+<li><strong>SJF:</strong> esperan P3 0, P2 1 y P1 4 → media <strong>1,67 ms</strong>.</li>
+</ul>
+<p><strong>Sincronización:</strong></p>
+<ul class="tema-lista">
+<li><strong>Sección crítica:</strong> código que usa un recurso compartido. Solo debe entrar uno: <strong>exclusión mutua</strong>.</li>
+<li><strong>Condición de carrera:</strong> el resultado depende del orden de ejecución.</li>
+<li><strong>Semáforo:</strong> contador con dos operaciones, <strong>wait (P)</strong> y <strong>signal (V)</strong>. <strong>Mutex:</strong> cerrojo para uno solo; lo libera quien lo tomó. <strong>Monitor:</strong> lo hace el lenguaje.</li>
+</ul>
+<p><strong>Comunicación entre procesos (IPC):</strong> tuberías (<em>pipes</em>), señales, colas de mensajes, <strong>memoria compartida</strong> (la más rápida) y <em>sockets</em>.</p>
+<p><strong>Interbloqueo</strong> (<em>deadlock</em>): varios procesos se esperan entre sí para siempre. Hacen falta <strong>las cuatro condiciones de Coffman</strong>:</p>
+<ol class="tema-lista">
+<li><strong>Exclusión mutua.</strong></li>
+<li><strong>Retención y espera.</strong></li>
+<li><strong>Sin apropiación:</strong> no se puede quitar el recurso.</li>
+<li><strong>Espera circular.</strong></li>
+</ol>
+<p>Se puede <strong>prevenir</strong> (romper una condición), <strong>evitar</strong> (<strong>algoritmo del banquero</strong>), <strong>detectar y recuperar</strong>, o ignorar.</p>
+<h2 id="4-memoria" class="tema-h2">4 · Memoria</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Técnica</th>
+<th>Cómo divide la memoria</th>
+<th>Fragmentación</th>
+</tr>
+<tr>
+<td>Particiones fijas</td>
+<td>Trozos fijos</td>
+<td><strong>Interna</strong></td>
+</tr>
+<tr>
+<td>Particiones variables</td>
+<td>A medida</td>
+<td><strong>Externa</strong></td>
+</tr>
+<tr>
+<td><strong>Paginación</strong></td>
+<td><strong>Páginas</strong> de igual tamaño (normalmente, 4 KB) en <strong>marcos</strong></td>
+<td>Interna</td>
+</tr>
+<tr>
+<td><strong>Segmentación</strong></td>
+<td>Segmentos <strong>lógicos</strong> de distinto tamaño (código, datos)</td>
+<td>Externa</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Fragmentación interna:</strong> sobra sitio <strong>dentro</strong> del trozo. <strong>Externa:</strong> hay huecos libres, pero <strong>separados</strong>.</li>
+<li><strong>Memoria virtual:</strong> cada proceso ve su propio espacio de direcciones, que puede ser mayor que la RAM con ayuda del <strong>disco</strong>. En Linux, espacio de <strong><em>swap</strong></em>; en Windows, <code>pagefile.sys</code>.</li>
+<li><strong>MMU:</strong> el hardware que traduce direcciones <strong>virtuales a físicas</strong>. <strong>TLB:</strong> su caché.</li>
+<li><strong>Tabla de páginas:</strong> dice en qué marco está cada página.</li>
+<li><strong>Fallo de página:</strong> la página pedida no está disponible en la RAM. Lo normal es traerla del disco (<em>hard fault</em>); a veces basta con asignarla (<em>soft fault</em>).</li>
+<li><strong>Hiperpaginación</strong> (<em>thrashing</em>): el sistema pasa más tiempo moviendo páginas que trabajando. Falta RAM.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Reemplazo de páginas</th>
+<th>Saca</th>
+</tr>
+<tr>
+<td><strong>FIFO</strong></td>
+<td>La más antigua. Puede empeorar con más marcos (<strong>anomalía de Belady</strong>)</td>
+</tr>
+<tr>
+<td><strong>LRU</strong></td>
+<td>La que lleva <strong>más tiempo sin usarse</strong></td>
+</tr>
+<tr>
+<td><strong>Óptimo</strong></td>
+<td>La que tardará más en usarse. Solo teórico</td>
+</tr>
+<tr>
+<td>Reloj</td>
+<td>FIFO con segunda oportunidad</td>
+</tr>
+</table></div>
+<h2 id="5-sistemas-de-ficheros-y-entrada-salida" class="tema-h2">5 · Sistemas de ficheros y entrada/salida</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Sistema</th>
+<th>Dónde</th>
+<th>Datos</th>
+</tr>
+<tr>
+<td><strong>FAT32</strong></td>
+<td>USB, compatibilidad</td>
+<td>Ficheros de <strong>4 GB como máximo</strong>. Sin permisos</td>
+</tr>
+<tr>
+<td><strong>exFAT</strong></td>
+<td>USB y tarjetas grandes</td>
+<td>Sin el límite de 4 GB</td>
+</tr>
+<tr>
+<td><strong>NTFS</strong></td>
+<td><strong>Windows</strong></td>
+<td>Permisos, cifrado (EFS), cuotas y <strong>registro de transacciones</strong></td>
+</tr>
+<tr>
+<td><strong>ReFS</strong></td>
+<td>Windows Server</td>
+<td>Resistente a la corrupción</td>
+</tr>
+<tr>
+<td><strong>ext4</strong></td>
+<td><strong>Linux</strong></td>
+<td>Con <em>journaling</em></td>
+</tr>
+<tr>
+<td><strong>XFS</strong></td>
+<td>RHEL (por defecto)</td>
+<td>Ficheros muy grandes</td>
+</tr>
+<tr>
+<td><strong>Btrfs</strong> · <strong>ZFS</strong></td>
+<td>Linux · Unix</td>
+<td>Instantáneas y sumas de comprobación</td>
+</tr>
+<tr>
+<td><strong>APFS</strong></td>
+<td><strong>Apple</strong></td>
+<td>Para SSD, con cifrado</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong><em>Journaling</em>:</strong> anota los cambios antes de hacerlos. Tras un corte de luz, recupera la coherencia rápido.</li>
+<li><strong>Asignación de bloques:</strong> contigua, enlazada (<strong>FAT</strong>) o indexada (<strong>inodos</strong>).</li>
+<li><strong>Inodo</strong> (Unix): guarda los <strong>metadatos</strong> del fichero (permisos, dueño, tamaño, fechas y bloques), <strong>pero no el nombre</strong>.</li>
+<li><strong>RAID, LVM y particiones:</strong> en los temas II.2 y IV.1.</li>
+<li><strong>Planificación del disco:</strong> FCFS, <strong>SSTF</strong> (la pista más cercana), <strong>SCAN</strong> (como un ascensor) y C-SCAN.</li>
+<li><strong><em>Spooling</em>:</strong> cola en disco para dispositivos lentos, como la impresora.</li>
+</ul>
+<h2 id="6-windows" class="tema-h2">6 · Windows</h2>
+<p><strong>Arquitectura:</strong> modo usuario (aplicaciones y subsistemas) y modo núcleo (<strong>ejecutivo</strong>, núcleo, controladores y <strong>HAL</strong>, la capa que oculta las diferencias del hardware).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Versión de escritorio</th>
+<th>Soporte</th>
+</tr>
+<tr>
+<td><strong>Windows 10</strong></td>
+<td><strong>Terminó el 14 de octubre de 2025</strong> (salvo ESU y LTSC)</td>
+</tr>
+<tr>
+<td><strong>Windows 11</strong></td>
+<td>Última versión: <strong>26H2</strong>, de septiembre de 2026</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Requisitos de Windows 11:</strong> CPU de 64 bits compatible, <strong>4 GB de RAM</strong>, 64 GB de disco, <strong>UEFI con arranque seguro</strong> y <strong>TPM 2.0</strong>.</li>
+<li><strong>Servidor:</strong> 2016, 2019, 2022 y <strong>2025</strong>. Ediciones <strong>Standard</strong> (derecho a 2 máquinas virtuales con Windows Server por licencia completa) y <strong>Datacenter</strong> (ilimitadas). <strong><em>Server Core</em>:</strong> sin escritorio, con menos superficie de ataque.</li>
+<li><strong>Ediciones de cliente:</strong> <strong>Home</strong> no puede unirse a un dominio ni tiene BitLocker completo o directivas de grupo. <strong>Pro</strong> y <strong>Enterprise</strong> sí.</li>
+</ul>
+<p><strong>El registro:</strong> base de datos con la configuración. Se edita con <strong><code>regedit</code></strong> o <code>reg</code>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Clave raíz</th>
+<th>Guarda</th>
+</tr>
+<tr>
+<td><strong>HKLM</strong> (<code>HKEY_LOCAL_MACHINE</code>)</td>
+<td>Lo del <strong>equipo</strong></td>
+</tr>
+<tr>
+<td><strong>HKCU</strong> (<code>HKEY_CURRENT_USER</code>)</td>
+<td>Lo del <strong>usuario actual</strong> (<code>NTUSER.DAT</code>)</td>
+</tr>
+<tr>
+<td>HKU</td>
+<td>Todos los perfiles cargados</td>
+</tr>
+<tr>
+<td>HKCR</td>
+<td>Asociaciones de ficheros y clases COM</td>
+</tr>
+<tr>
+<td>HKCC</td>
+<td>Perfil de hardware actual</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Carpeta</th>
+<th>Contenido</th>
+</tr>
+<tr>
+<td><code>C:\Windows\System32</code></td>
+<td>Programas y bibliotecas del sistema, de <strong>64 bits</strong></td>
+</tr>
+<tr>
+<td><code>C:\Windows\SysWOW64</code></td>
+<td>Los de <strong>32 bits</strong></td>
+</tr>
+<tr>
+<td><code>C:\Program Files</code> · <code>(x86)</code></td>
+<td>Aplicaciones de 64 bits · de 32</td>
+</tr>
+<tr>
+<td><code>C:\Users</code></td>
+<td>Perfiles de los usuarios</td>
+</tr>
+</table></div>
+<p><strong>32 y 64 bits:</strong> <strong>WOW64</strong> permite ejecutar programas de 32 bits en un Windows de 64. Un proceso de 64 bits <strong>no puede cargar una DLL de 32</strong>, ni al revés. Pero pueden comunicarse por <strong>RPC</strong>, <strong>en el mismo equipo y entre equipos distintos</strong>.</p>
+<p><strong>Active Directory (AD DS):</strong> <strong>servicio que guarda información sobre los objetos de la red</strong> (usuarios, equipos, grupos) y permite buscarla y usarla. Detalle en el tema IV.4.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Orden</th>
+</tr>
+<tr>
+<td>Administrador de tareas</td>
+<td><code>taskmgr</code></td>
+</tr>
+<tr>
+<td>Servicios</td>
+<td><code>services.msc</code></td>
+</tr>
+<tr>
+<td>Visor de eventos</td>
+<td><code>eventvwr.msc</code></td>
+</tr>
+<tr>
+<td>Configuración del sistema</td>
+<td><code>msconfig</code></td>
+</tr>
+<tr>
+<td>Información del sistema</td>
+<td><code>msinfo32</code></td>
+</tr>
+<tr>
+<td>Reparar ficheros del sistema</td>
+<td><code>sfc /scannow</code> · <code>DISM /Online /Cleanup-Image /RestoreHealth</code></td>
+</tr>
+</table></div>
+<p><strong>WSL:</strong> ejecuta distribuciones de <strong>Linux dentro de Windows</strong>.</p>
+<h2 id="7-unix-y-linux" class="tema-h2">7 · Unix y Linux</h2>
+<ul class="tema-lista">
+<li><strong>Unix</strong> nació en <strong>1969</strong> en los Bell Labs. Está escrito sobre todo en <strong>C</strong>.</li>
+<li><strong>POSIX:</strong> norma del IEEE para que los sistemas tipo Unix sean compatibles.</li>
+<li><strong>GNU</strong> (Richard Stallman, 1983): sistema libre. <strong>Linux</strong> (Linus <strong>Torvalds</strong>, 1991): el <strong>núcleo</strong>. Licencia <strong>GPL versión 2</strong>.</li>
+<li><strong>Otros Unix:</strong> AIX (IBM), HP-UX, Solaris (Oracle), FreeBSD y <strong>macOS</strong>.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Familia</th>
+<th>Distribuciones</th>
+<th>Paquetes</th>
+</tr>
+<tr>
+<td><strong>Debian</strong></td>
+<td>Debian, <strong>Ubuntu</strong>, Mint</td>
+<td><strong><code>.deb</code></strong>: <code>apt</code>, <code>dpkg</code></td>
+</tr>
+<tr>
+<td><strong>Red Hat</strong></td>
+<td><strong>RHEL</strong>, Fedora, Rocky, AlmaLinux</td>
+<td><strong><code>.rpm</code></strong>: <code>dnf</code>, <code>rpm</code></td>
+</tr>
+<tr>
+<td>SUSE</td>
+<td>SLES, openSUSE</td>
+<td><code>.rpm</code>: <code>zypper</code></td>
+</tr>
+<tr>
+<td>Arch</td>
+<td>Arch, Manjaro</td>
+<td><code>pacman</code></td>
+</tr>
+</table></div>
+<p><strong>Todo es un fichero</strong>, y solo hay una raíz: <code>/</code>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Directorio</th>
+<th>Contenido</th>
+</tr>
+<tr>
+<td><strong><code>/etc</code></strong></td>
+<td><strong>Configuración del sistema y de los programas</strong></td>
+</tr>
+<tr>
+<td><strong><code>/bin</code></strong> · <code>/sbin</code></td>
+<td>Órdenes esenciales · de administración</td>
+</tr>
+<tr>
+<td><strong><code>/home</code></strong> · <strong><code>/root</code></strong></td>
+<td>Carpetas de los usuarios · <strong>del superusuario</strong></td>
+</tr>
+<tr>
+<td><strong><code>/dev</code></strong></td>
+<td>Dispositivos</td>
+</tr>
+<tr>
+<td><strong><code>/var</code></strong></td>
+<td>Datos que cambian: <strong>registros</strong> (<code>/var/log</code>), colas</td>
+</tr>
+<tr>
+<td><strong><code>/usr</code></strong></td>
+<td>Programas y bibliotecas</td>
+</tr>
+<tr>
+<td><strong><code>/opt</code></strong></td>
+<td>Aplicaciones añadidas</td>
+</tr>
+<tr>
+<td><strong><code>/tmp</code></strong></td>
+<td>Temporales</td>
+</tr>
+<tr>
+<td><strong><code>/boot</code></strong></td>
+<td>Núcleo y arranque</td>
+</tr>
+<tr>
+<td><strong><code>/proc</code></strong> · <code>/sys</code></td>
+<td><strong>Virtuales</strong>: procesos y núcleo</td>
+</tr>
+<tr>
+<td><code>/mnt</code> · <code>/media</code></td>
+<td>Montajes manuales · extraíbles</td>
+</tr>
+<tr>
+<td><code>/lib</code></td>
+<td>Bibliotecas esenciales</td>
+</tr>
+</table></div>
+<p><strong>Permisos:</strong> lectura <strong>r = 4</strong>, escritura <strong>w = 2</strong> y ejecución <strong>x = 1</strong>, para <strong>propietario, grupo y resto</strong>.</p>
+<pre class="tema-codigo"><code>chmod 640 fichero
+  6 = 4 + 2  → propietario: lectura y escritura
+  4          → grupo: lectura
+  0          → resto: nada            (-rw-r-----)</code></pre>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><code>ls</code> · <code>cd</code> · <code>pwd</code></td>
+<td>Listar · cambiar de carpeta · ver la actual</td>
+</tr>
+<tr>
+<td><code>cp</code> · <strong><code>mv</code></strong> · <code>rm</code></td>
+<td>Copiar · <strong>mover o renombrar</strong> · borrar</td>
+</tr>
+<tr>
+<td><code>mkdir</code> · <code>rmdir</code> · <code>touch</code></td>
+<td>Crear carpeta · borrarla vacía · crear fichero</td>
+</tr>
+<tr>
+<td><code>cat</code> · <code>less</code> · <code>head</code> · <code>tail</code></td>
+<td>Ver ficheros</td>
+</tr>
+<tr>
+<td><code>grep</code> · <code>find</code></td>
+<td>Buscar texto · buscar ficheros</td>
+</tr>
+<tr>
+<td><code>ps</code> · <code>top</code> · <code>kill</code></td>
+<td>Ver procesos · enviarles señales</td>
+</tr>
+<tr>
+<td><code>ln</code> · <code>ln -s</code></td>
+<td>Enlace <strong>duro</strong> (mismo inodo) · <strong>simbólico</strong> (apunta al nombre)</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Renombrar:</strong> <code>mv PAGOS RECIBOS</code>. Primero el nombre actual y después el nuevo.</li>
+<li><strong>Señales:</strong> <strong>SIGTERM (15)</strong> pide terminar; <strong>SIGKILL (9)</strong> obliga y <strong>no se puede ignorar</strong>.</li>
+<li><strong>Redirección:</strong> <code>&gt;</code> sobrescribe, <code>&gt;&gt;</code> añade, <code>2&gt;</code> errores, <code>|</code> pasa la salida a otra orden.</li>
+<li><strong>Escritorios:</strong> GNOME, KDE Plasma y Xfce, sobre <strong>Wayland</strong> o X11.</li>
+</ul>
+<p><strong>Permisos especiales:</strong> <strong>SUID = 4000</strong>, <strong>SGID = 2000</strong> y <strong><em>sticky bit</em> = 1000</strong>. En un directorio, <code>x</code> permite entrar.</p>
+<p><strong>La administración (systemd, usuarios, LVM, red) está en el tema IV.1.</strong></p>
+<h2 id="8-android" class="tema-h2">8 · Android</h2>
+<p><strong>Android</strong> se basa en el <strong>núcleo de Linux</strong>. Es de Google; su parte libre es <strong>AOSP</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Capa, de arriba abajo</th>
+<th>Contenido</th>
+</tr>
+<tr>
+<td><strong>Aplicaciones</strong></td>
+<td>Del sistema y del usuario</td>
+</tr>
+<tr>
+<td><strong><em>Framework</strong></em></td>
+<td>API en Java y Kotlin: actividades, notificaciones</td>
+</tr>
+<tr>
+<td><strong>Bibliotecas nativas</strong> y <strong>ART</strong></td>
+<td>C y C++ · máquina que ejecuta las aplicaciones</td>
+</tr>
+<tr>
+<td><strong>HAL</strong></td>
+<td>Capa que oculta el hardware</td>
+</tr>
+<tr>
+<td><strong>Núcleo de Linux</strong></td>
+<td>Memoria, procesos, controladores, energía</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>ART</strong> compila en parte <strong>antes</strong> de ejecutar (AOT) y en parte durante (JIT). Sustituyó a <strong>Dalvik</strong> en Android 5.</li>
+<li><strong>Wi-Fi:</strong> hay <strong>tres HAL</strong>, todas definidas con AIDL desde Android 14: <strong><em>Vendor</strong></em>, <strong><em>Supplicant</strong></em> y <strong><em>Hostapd</strong></em>.</li>
+<li><strong>Seguridad:</strong> cada aplicación tiene su <strong>propio usuario (UID)</strong> y está aislada; además, SELinux y <strong>permisos</strong>: los peligrosos se piden al usarlos.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>SDK</strong></td>
+<td>Desarrollar en <strong>Kotlin</strong> o Java</td>
+</tr>
+<tr>
+<td><strong>NDK</strong></td>
+<td>Partes en <strong>C y C++</strong>, para juegos o cálculo. Se llaman con <strong>JNI</strong>. <strong>Permite reutilizar bibliotecas</strong></td>
+</tr>
+<tr>
+<td><strong>ADB</strong></td>
+<td>Órdenes desde el ordenador: <code>adb devices</code>, <code>adb install</code></td>
+</tr>
+<tr>
+<td><strong>APK</strong> · <strong>AAB</strong></td>
+<td>Paquete que se <strong>instala</strong> · el que se <strong>publica</strong> en Google Play</td>
+</tr>
+</table></div>
+<p><strong>Componentes de una aplicación:</strong> <strong>actividad</strong> (pantalla), <strong>servicio</strong> (segundo plano), <strong>receptor de difusión</strong> (avisos) y <strong>proveedor de contenidos</strong> (datos compartidos). Se activan con <strong><em>Intents</strong></em>, salvo el proveedor de contenidos. Se declaran en <strong><code>AndroidManifest.xml</code></strong>.</p>
+<p><strong>Ciclo de vida de una actividad:</strong> <code>onCreate</code> → <code>onStart</code> → <code>onResume</code> → <code>onPause</code> → <code>onStop</code> → <code>onDestroy</code>. Si vuelve tras <code>onStop</code>, pasa por <code>onRestart</code>.</p>
+<h2 id="9-ios-y-otros-sistemas" class="tema-h2">9 · iOS y otros sistemas</h2>
+<p><strong>iOS</strong>, <strong>iPadOS</strong> y <strong>macOS</strong> comparten la base <strong>Darwin</strong>, con el núcleo <strong>híbrido XNU</strong> (Mach y BSD).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Capa de iOS</th>
+<th>Contenido</th>
+</tr>
+<tr>
+<td><strong>Cocoa Touch</strong></td>
+<td>Interfaz: UIKit</td>
+</tr>
+<tr>
+<td><strong>Media</strong></td>
+<td>Gráficos, audio, vídeo</td>
+</tr>
+<tr>
+<td><strong>Core Services</strong></td>
+<td>Datos, red, ubicación</td>
+</tr>
+<tr>
+<td><strong>Core OS</strong></td>
+<td>Núcleo y seguridad</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong><em>Sandboxing</em>:</strong> cada aplicación solo accede a <strong>sus propios datos y recursos</strong>, y a los que se le autoricen.</li>
+<li><strong><em>Jailbreaking</em>:</strong> quitar las restricciones de Apple. En Android, conseguir el superusuario se llama <strong><em>rooting</strong></em>.</li>
+<li><strong><em>Sideloading</em>:</strong> instalar aplicaciones <strong>fuera de la tienda oficial</strong>. En la UE, Apple permite tiendas alternativas por el <strong>Reglamento de Mercados Digitales</strong>.</li>
+<li><strong>Desarrollo:</strong> lenguajes <strong>Swift</strong> y Objective-C, con <strong>Xcode</strong>. Paquete <strong><code>.ipa</code></strong>.</li>
+<li><strong>ASLR:</strong> coloca la memoria en posiciones aleatorias para dificultar ataques.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Sistema</th>
+<th>Versión actual (diciembre de 2026)</th>
+</tr>
+<tr>
+<td><strong>Android</strong></td>
+<td><strong>17</strong> (junio de 2026)</td>
+</tr>
+<tr>
+<td><strong>iOS</strong> y iPadOS</td>
+<td><strong>27</strong> (septiembre de 2026)</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td><strong>27 Golden Gate</strong></td>
+</tr>
+</table></div>
+<p><strong>Orden de las últimas versiones de macOS:</strong> Catalina (10.15) → Big Sur (11) → Monterey (12) → <strong>Ventura (13)</strong> → Sonoma (14) → Sequoia (15) → Tahoe (<strong>26</strong>) → Golden Gate (27). Apple saltó del 15 al 26 para usar el año.</p>
+<p><strong>Otros:</strong> <strong>HarmonyOS</strong> (Huawei), <strong>KaiOS</strong> (teléfonos sencillos), <strong>Wear OS</strong> y <strong>watchOS</strong> (relojes), <strong>ChromeOS</strong> (Google, basado en Linux). Retirados: Windows Phone, BlackBerry OS y Symbian.</p>
+<p><strong>MDM:</strong> gestión centralizada de los móviles de una organización; ver el tema IV.9.</p>
+  </div>
+</article>
