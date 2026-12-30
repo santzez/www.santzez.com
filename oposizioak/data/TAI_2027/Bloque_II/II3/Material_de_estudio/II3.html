@@ -1,0 +1,680 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">II.3</div>
+    <h1 class="tema-cabecera__titulo">Estructuras de datos, algoritmos y formatos</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-tipos-abstractos-de-datos">1 · Tipos abstractos de datos</a></li>
+<li><a href="#2-estructuras-lineales">2 · Estructuras lineales</a></li>
+<li><a href="#3-arboles">3 · Árboles</a></li>
+<li><a href="#4-grafos">4 · Grafos</a></li>
+<li><a href="#5-algoritmos-y-complejidad">5 · Algoritmos y complejidad</a></li>
+<li><a href="#6-ordenacion-y-busqueda">6 · Ordenación y búsqueda</a></li>
+<li><a href="#7-organizaciones-de-ficheros">7 · Organizaciones de ficheros</a></li>
+<li><a href="#8-formatos-de-datos">8 · Formatos de datos</a></li>
+<li><a href="#9-formatos-de-documentos">9 · Formatos de documentos</a></li>
+<li><a href="#10-imagen-audio-video-y-compresion">10 · Imagen, audio, vídeo y compresión</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-tipos-abstractos-de-datos" class="tema-h2">1 · Tipos abstractos de datos</h2>
+<p>Un <strong>tipo abstracto de datos (TAD)</strong> define unos <strong>valores y las operaciones</strong> permitidas, <strong>sin decir cómo se programan</strong>.</p>
+<ul class="tema-lista">
+<li><strong>Especificación:</strong> <strong>qué</strong> hace. Puede escribirse en lenguaje natural, en pseudocódigo o en un lenguaje de programación.</li>
+<li><strong>Implementación:</strong> <strong>cómo</strong> lo hace. Se puede cambiar sin tocar los programas que lo usan.</li>
+<li><strong>Ventajas:</strong> abstracción, <strong>encapsulamiento</strong> y reutilización.</li>
+<li><strong>Estructura de datos:</strong> la forma concreta de guardar los datos en memoria.</li>
+<li><strong>En Java:</strong> la <strong>interfaz</strong> (<code>interface</code>) puede hacer de TAD y la <strong>clase</strong> (<code>class</code>) lo implementa. No al revés.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Clasificación</th>
+<th>Tipos</th>
+</tr>
+<tr>
+<td>Según su tamaño</td>
+<td><strong>Estáticas</strong> (<em>array</em>, tamaño fijo) o <strong>dinámicas</strong> (listas enlazadas, crecen con punteros)</td>
+</tr>
+<tr>
+<td>Según su forma</td>
+<td><strong>Lineales</strong> (listas, pilas, colas) o <strong>no lineales</strong> (árboles, grafos)</td>
+</tr>
+</table></div>
+<h2 id="2-estructuras-lineales" class="tema-h2">2 · Estructuras lineales</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Estructura</th>
+<th>Orden</th>
+<th>Operaciones</th>
+<th>Uso típico</th>
+</tr>
+<tr>
+<td><strong>Pila</strong> (<em>stack</em>)</td>
+<td><strong>LIFO</strong>: el último en entrar sale el primero</td>
+<td><code>push</code>, <code>pop</code>, <code>top</code></td>
+<td>Llamadas a funciones, deshacer</td>
+</tr>
+<tr>
+<td><strong>Cola</strong> (<em>queue</em>)</td>
+<td><strong>FIFO</strong>: el primero en entrar sale el primero</td>
+<td><code>enqueue</code>, <code>dequeue</code>, <code>front</code></td>
+<td>Cola de impresión, procesos</td>
+</tr>
+<tr>
+<td><strong>Bicola</strong> (<em>deque</em>)</td>
+<td>Se entra y se sale por los <strong>dos extremos</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Cola de prioridad</strong></td>
+<td>Sale el de <strong>mayor prioridad</strong></td>
+<td>—</td>
+<td>Planificación; se hace con un montículo</td>
+</tr>
+</table></div>
+<p>Las pilas y las colas se pueden hacer con <em>arrays</em> o con <strong>estructuras dinámicas</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Lista enlazada</th>
+<th>Enlaces de cada nodo</th>
+</tr>
+<tr>
+<td><strong>Simple</strong></td>
+<td>Al siguiente</td>
+</tr>
+<tr>
+<td><strong>Doble</strong></td>
+<td>Al <strong>siguiente y al anterior</strong></td>
+</tr>
+<tr>
+<td><strong>Circular</strong></td>
+<td>El último apunta al primero</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Operación</th>
+<th><em>Array</em></th>
+<th>Lista enlazada</th>
+</tr>
+<tr>
+<td>Acceder a la posición <em>i</em></td>
+<td><strong>O(1)</strong></td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Insertar al principio</td>
+<td>O(n)</td>
+<td><strong>O(1)</strong></td>
+</tr>
+<tr>
+<td>Memoria</td>
+<td>Contigua</td>
+<td>Dispersa, con espacio para los punteros</td>
+</tr>
+</table></div>
+<p><strong>Tabla <em>hash</em>:</strong> calcula la posición con una <strong>función <em>hash</strong></em> de la clave. De media, buscar cuesta <strong>O(1)</strong>; en el peor caso, O(n).</p>
+<ul class="tema-lista">
+<li><strong>Colisión:</strong> dos claves dan la misma posición. Se resuelve con <strong>encadenamiento</strong> (una lista en cada posición) o con <strong>direccionamiento abierto</strong> (buscar otra libre).</li>
+</ul>
+<h2 id="3-arboles" class="tema-h2">3 · Árboles</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Término</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Raíz</strong></td>
+<td>El nodo sin padre</td>
+</tr>
+<tr>
+<td><strong>Hoja</strong></td>
+<td>Nodo <strong>sin hijos</strong></td>
+</tr>
+<tr>
+<td><strong>Grado</strong></td>
+<td>Número de hijos: de un nodo, o el mayor del árbol</td>
+</tr>
+<tr>
+<td><strong>Nivel</strong></td>
+<td>Distancia a la raíz. <strong>Ojo:</strong> la raíz puede contarse como 0 o como 1</td>
+</tr>
+<tr>
+<td><strong>Altura</strong></td>
+<td>El camino más largo hasta una hoja</td>
+</tr>
+</table></div>
+<p><strong>Árbol binario:</strong> cada nodo tiene <strong>dos hijos como máximo</strong>. Con la raíz en el nivel 1:</p>
+<ul class="tema-lista">
+<li>Máximo de nodos en el nivel <em>i</em>: <strong>2^(i−1)</strong>.</li>
+<li>Máximo de nodos con <em>k</em> niveles: <strong>2^k − 1</strong>. Con 4 niveles, 15.</li>
+<li><strong>Lleno:</strong> todos sus nodos tienen 0 o 2 hijos. <strong>Completo:</strong> todos los niveles llenos salvo, quizá, el último, que se llena de izquierda a derecha.</li>
+</ul>
+<p><strong>Recorridos:</strong> el nombre dice <strong>cuándo se visita la raíz</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Recorrido</th>
+<th>Orden</th>
+</tr>
+<tr>
+<td><strong>Preorden</strong></td>
+<td><strong>Raíz</strong> → izquierdo → derecho</td>
+</tr>
+<tr>
+<td><strong>Inorden</strong></td>
+<td>Izquierdo → <strong>raíz</strong> → derecho</td>
+</tr>
+<tr>
+<td><strong>Postorden</strong></td>
+<td>Izquierdo → derecho → <strong>raíz</strong></td>
+</tr>
+<tr>
+<td><strong>Por niveles</strong> (en anchura)</td>
+<td>Nivel a nivel. Usa una <strong>cola</strong></td>
+</tr>
+</table></div>
+<pre class="tema-codigo"><code>        F
+      /   \
+     B     G
+    / \     \
+   A   D     I
+
+Preorden:   F B A D G I
+Inorden:    A B D F G I
+Postorden:  A D B I G F
+Por niveles: F B G A D I</code></pre>
+<p><strong>Árbol binario de búsqueda (ABB):</strong> a la izquierda, los <strong>menores</strong>; a la derecha, los <strong>mayores</strong>. Su <strong>inorden sale ordenado</strong>. Buscar cuesta O(log n) si está equilibrado y <strong>O(n)</strong> en el peor caso.</p>
+<p><strong>Árboles equilibrados</strong> (buscar, insertar y borrar en O(log n)):</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Árbol</th>
+<th>Reglas</th>
+</tr>
+<tr>
+<td><strong>AVL</strong></td>
+<td>Las alturas de los dos subárboles de cada nodo difieren <strong>como mucho en 1</strong>. Se corrige con <strong>rotaciones</strong></td>
+</tr>
+<tr>
+<td><strong>Rojo-negro</strong></td>
+<td>Ver abajo</td>
+</tr>
+<tr>
+<td><strong>2-3-4</strong></td>
+<td>Nodos internos con <strong>2, 3 o 4 hijos</strong> (1, 2 o 3 claves). <strong>Todas las hojas al mismo nivel</strong>. No es binario</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>De orden <em>m</em>: hasta <em>m</em> hijos y <em>m</em> − 1 claves. <strong>Hojas al mismo nivel</strong>. Índices en disco</td>
+</tr>
+<tr>
+<td><strong>B+</strong></td>
+<td>Los datos están <strong>solo en las hojas</strong>, <strong>enlazadas entre sí</strong>. Bueno para rangos. <strong>El más usado en bases de datos</strong></td>
+</tr>
+</table></div>
+<p><strong>Reglas del árbol rojo-negro:</strong></p>
+<ol class="tema-lista">
+<li>Cada nodo es rojo o negro.</li>
+<li><strong>La raíz es negra.</strong></li>
+<li>Las hojas nulas son negras.</li>
+<li>Un nodo <strong>rojo</strong> tiene los <strong>dos hijos negros</strong>.</li>
+<li>Todos los caminos de un nodo a sus hojas tienen <strong>el mismo número de nodos negros</strong>.</li>
+</ol>
+<p><strong>Montículo</strong> (<em>heap</em>): árbol binario completo en el que cada padre es <strong>mayor o igual</strong> (de máximos) o <strong>menor o igual</strong> (de mínimos) que sus hijos. La raíz es el máximo o el mínimo.</p>
+<p><strong>Trie:</strong> árbol de prefijos, para diccionarios y autocompletar.</p>
+<h2 id="4-grafos" class="tema-h2">4 · Grafos</h2>
+<p>Un <strong>grafo</strong> es un conjunto de <strong>vértices</strong> (nodos) unidos por <strong>aristas</strong>.</p>
+<ul class="tema-lista">
+<li><strong>Dirigido</strong> (las aristas tienen sentido) o <strong>no dirigido</strong>.</li>
+<li><strong>Ponderado:</strong> cada arista tiene un <strong>peso</strong> o coste.</li>
+<li><strong>Conexo:</strong> hay camino entre todos los vértices. <strong>Completo:</strong> todos unidos con todos.</li>
+<li><strong>Árbol:</strong> grafo conexo <strong>sin ciclos</strong>. Con <em>n</em> vértices tiene <strong>n − 1</strong> aristas.</li>
+<li><strong>Camino euleriano:</strong> pasa una vez por cada <strong>arista</strong>. <strong>Hamiltoniano:</strong> una vez por cada <strong>vértice</strong>.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Forma de guardarlo</th>
+<th>Memoria</th>
+<th>Conviene</th>
+</tr>
+<tr>
+<td><strong>Matriz de adyacencia</strong></td>
+<td>O(V²)</td>
+<td>Con muchas aristas</td>
+</tr>
+<tr>
+<td><strong>Lista de adyacencia</strong></td>
+<td>O(V + A)</td>
+<td>Con pocas aristas</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Algoritmo</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>BFS</strong> (en anchura)</td>
+<td>Recorrer por niveles, con una <strong>cola</strong></td>
+</tr>
+<tr>
+<td><strong>DFS</strong> (en profundidad)</td>
+<td>Recorrer hasta el fondo, con una <strong>pila</strong> o recursión</td>
+</tr>
+<tr>
+<td><strong>Dijkstra</strong></td>
+<td><strong>Camino más corto desde un vértice a los demás</strong>. <strong>Sin pesos negativos</strong></td>
+</tr>
+<tr>
+<td><strong>Bellman-Ford</strong></td>
+<td>Lo mismo, con <strong>pesos negativos</strong>. Detecta ciclos negativos</td>
+</tr>
+<tr>
+<td><strong>Floyd-Warshall</strong></td>
+<td>Camino más corto <strong>entre todos los pares</strong></td>
+</tr>
+<tr>
+<td><strong>Prim</strong> y <strong>Kruskal</strong></td>
+<td><strong>Árbol de recubrimiento mínimo</strong></td>
+</tr>
+<tr>
+<td><strong>A\</strong>*</td>
+<td>Camino más corto con una <strong>estimación</strong> (heurística)</td>
+</tr>
+</table></div>
+<p><strong>Prim</strong> crece desde un vértice. <strong>Kruskal</strong> añade la arista más barata que no forme ciclo.</p>
+<h2 id="5-algoritmos-y-complejidad" class="tema-h2">5 · Algoritmos y complejidad</h2>
+<p>Un <strong>algoritmo</strong> es una secuencia de pasos <strong>finita</strong>, <strong>precisa</strong> y <strong>definida</strong> (con los mismos datos, el mismo resultado, salvo los aleatorizados).</p>
+<p><strong>Notación O grande:</strong> cómo crece, <strong>como mucho</strong>, el coste con el tamaño <em>n</em>. Es una cota superior; Ω es la inferior y Θ, la ajustada.</p>
+<p><strong>De menor a mayor:</strong> <strong>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Coste</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td>O(1)</td>
+<td>Leer una posición de un <em>array</em></td>
+</tr>
+<tr>
+<td><strong>O(log n)</strong></td>
+<td><strong>Búsqueda binaria</strong></td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>Búsqueda secuencial</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td><em>Mergesort</em></td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>Burbuja: dos bucles anidados</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Estrategia</th>
+<th>Idea</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td><strong>Divide y vencerás</strong></td>
+<td>Partir en problemas menores</td>
+<td><em>Quicksort</em>, <em>mergesort</em></td>
+</tr>
+<tr>
+<td><strong>Voraz</strong> (<em>greedy</em>)</td>
+<td>Elegir lo mejor en cada paso</td>
+<td><strong>Dijkstra</strong>, Prim, Kruskal</td>
+</tr>
+<tr>
+<td><strong>Programación dinámica</strong></td>
+<td>Guardar resultados parciales</td>
+<td>Floyd-Warshall</td>
+</tr>
+<tr>
+<td><strong>Vuelta atrás</strong> (<em>backtracking</em>)</td>
+<td>Probar y deshacer</td>
+<td>Las 8 reinas</td>
+</tr>
+<tr>
+<td><strong>Ramificación y poda</strong></td>
+<td>Descartar ramas que no mejoran</td>
+<td>Optimización</td>
+</tr>
+</table></div>
+<p><strong>Recursividad:</strong> una función se llama a sí misma. Necesita un <strong>caso base</strong> para terminar; si falta, se desborda la <strong>pila</strong>.</p>
+<p><strong>Clases P y NP:</strong> <strong>P</strong>, se resuelve en tiempo polinómico; <strong>NP</strong>, la solución se <strong>comprueba</strong> en tiempo polinómico.</p>
+<h2 id="6-ordenacion-y-busqueda" class="tema-h2">6 · Ordenación y búsqueda</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Algoritmo</th>
+<th>Mejor</th>
+<th>Medio</th>
+<th>Peor</th>
+<th>Estable</th>
+</tr>
+<tr>
+<td><strong>Burbuja</strong> (mejorada)</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Inserción</strong></td>
+<td><strong>O(n)</strong></td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Selección</strong></td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Mergesort</strong> (mezcla)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td><strong>O(n log n)</strong></td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><strong>Quicksort</strong> (rápida)</td>
+<td>O(n log n)</td>
+<td><strong>O(n log n)</strong></td>
+<td><strong>O(n²)</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Heapsort</strong> (montículo)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td><strong>O(n log n)</strong></td>
+<td>No</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Estable:</strong> mantiene el orden de los elementos iguales.</li>
+<li><strong><em>Quicksort</strong></em> elige un <strong>pivote</strong> y reparte a los lados. Su peor caso: pivotes siempre extremos.</li>
+<li><strong><em>Mergesort</strong></em> necesita memoria extra, O(n).</li>
+<li><strong>Inserción</strong> va muy bien con datos casi ordenados.</li>
+<li><strong>Ordenación externa:</strong> cuando los datos no caben en memoria.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Búsqueda</th>
+<th>Requisito</th>
+<th>Coste</th>
+</tr>
+<tr>
+<td><strong>Secuencial</strong></td>
+<td>Ninguno</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><strong>Binaria</strong></td>
+<td>Datos <strong>ordenados</strong> y acceso directo</td>
+<td><strong>O(log n)</strong></td>
+</tr>
+<tr>
+<td><strong><em>Hash</strong></em></td>
+<td>Tabla <em>hash</em></td>
+<td>O(1) de media</td>
+</tr>
+</table></div>
+<p><strong>Ejemplo:</strong> entre 1000 elementos ordenados, la binaria hace <strong>10 comparaciones</strong> como mucho (2¹⁰ = 1024).</p>
+<h2 id="7-organizaciones-de-ficheros" class="tema-h2">7 · Organizaciones de ficheros</h2>
+<p><strong>Campo</strong> → <strong>registro</strong> (conjunto de campos) → <strong>fichero</strong> (conjunto de registros). La <strong>clave</strong> identifica cada registro.</p>
+<ul class="tema-lista">
+<li><strong>Registro lógico:</strong> el que ve el programa. <strong>Registro físico</strong> o <strong>bloque:</strong> lo que se lee de una vez del disco.</li>
+<li><strong>Factor de bloqueo:</strong> registros lógicos por bloque.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Organización</th>
+<th>Cómo se accede</th>
+<th>Ventaja</th>
+<th>Inconveniente</th>
+</tr>
+<tr>
+<td><strong>Secuencial</strong></td>
+<td>Uno tras otro</td>
+<td>Aprovecha el espacio. Buena para <strong>procesar todo</strong></td>
+<td>Buscar uno es lento</td>
+</tr>
+<tr>
+<td><strong>Secuencial indexada</strong></td>
+<td>Por un <strong>índice</strong>, y también en orden</td>
+<td>Las dos formas de acceso</td>
+<td>El índice ocupa y hay que <strong>reorganizar</strong></td>
+</tr>
+<tr>
+<td><strong>Directa o relativa</strong></td>
+<td>La clave da la dirección, a menudo con <strong><em>hash</strong></em>; en la relativa, por número de registro</td>
+<td><strong>La más rápida para un registro</strong></td>
+<td>Huecos y colisiones</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Índice denso:</strong> una entrada por registro. <strong>Disperso:</strong> una por bloque; exige que el fichero esté ordenado.</li>
+<li><strong>La cinta</strong> solo permite acceso secuencial.</li>
+<li><strong>Según su uso:</strong> <strong>maestro</strong> (datos permanentes), <strong>de movimientos</strong> (cambios por aplicar), <strong>histórico</strong> y <strong>temporal</strong>.</li>
+</ul>
+<h2 id="8-formatos-de-datos" class="tema-h2">8 · Formatos de datos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Formato</th>
+<th>Características</th>
+<th>Tipo MIME</th>
+</tr>
+<tr>
+<td><strong>CSV</strong></td>
+<td>Tabla en texto, con campos separados por comas</td>
+<td><strong><code>text/csv</code></strong></td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>Ligero, de JavaScript</td>
+<td><strong><code>application/json</code></strong></td>
+</tr>
+<tr>
+<td><strong>XML</strong></td>
+<td>Etiquetas propias, con esquema de validación</td>
+<td><code>application/xml</code></td>
+</tr>
+<tr>
+<td><strong>YAML</strong></td>
+<td>Con <strong>sangrado</strong>; admite comentarios. Configuración</td>
+<td><code>application/yaml</code></td>
+</tr>
+</table></div>
+<p><strong>CSV (RFC 4180):</strong></p>
+<ul class="tema-lista">
+<li><strong>Un registro por línea</strong>, terminada en <strong>CRLF</strong> (opcional en la última).</li>
+<li>La cabecera con los nombres es <strong>opcional</strong>.</li>
+<li>Los campos con <strong>comas, comillas o saltos de línea</strong> van <strong>entre comillas dobles</strong>.</li>
+<li>Una comilla dentro del campo se escribe <strong>dos veces</strong>: <code>"dijo ""hola"""</code>.</li>
+</ul>
+<p><strong>JSON (RFC 8259):</strong></p>
+<ul class="tema-lista">
+<li>Valores: <strong>objeto, <em>array</em>, número, cadena</strong> y los literales <strong><code>true</code>, <code>false</code> y <code>null</code></strong>, en minúsculas.</li>
+<li><strong>Objeto:</strong> colección <strong>no ordenada</strong> de pares nombre/valor, entre <code>{ }</code>. <strong><em>Array</em>:</strong> lista <strong>ordenada</strong>, entre <code>[ ]</code>.</li>
+<li>Los nombres van con <strong>comillas dobles</strong>. Se codifica en <strong>UTF-8</strong>.</li>
+<li><strong>No admite comentarios</strong>, ni fechas, ni <code>undefined</code>, ni <code>NaN</code>, ni una coma final.</li>
+</ul>
+<pre class="tema-codigo"><code>{ "nombre": "Ane", "edad": 30, "activa": true, "telefonos": [600, 700], "jefe": null }</code></pre>
+<p><strong>XML:</strong></p>
+<ul class="tema-lista">
+<li><strong>Bien formado:</strong> cumple la sintaxis. <strong>Una sola raíz</strong>, etiquetas cerradas y bien anidadas, atributos entre comillas. <strong>Distingue mayúsculas.</strong></li>
+<li><strong>Válido:</strong> además, cumple su <strong>DTD</strong> o su esquema <strong>XSD</strong>.</li>
+<li>XSLT, XPath y el resto de tecnologías XML están en el tema III.7.</li>
+</ul>
+<h2 id="9-formatos-de-documentos" class="tema-h2">9 · Formatos de documentos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Variante de PDF</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>PDF/A</strong> (ISO 19005)</td>
+<td><strong>Conservación a largo plazo</strong>. Lleva todo dentro; sin cifrado. JavaScript, prohibido salvo excepciones en PDF/A-4</td>
+</tr>
+<tr>
+<td><strong>PDF/X</strong> (ISO 15930)</td>
+<td><strong>Imprenta</strong></td>
+</tr>
+<tr>
+<td><strong>PDF/E</strong> (ISO 24517)</td>
+<td><strong>Ingeniería</strong></td>
+</tr>
+<tr>
+<td><strong>PDF/UA</strong> (ISO 14289)</td>
+<td><strong>Accesibilidad</strong></td>
+</tr>
+<tr>
+<td>PDF/VT (ISO 16612-2)</td>
+<td>Impresión con datos variables</td>
+</tr>
+</table></div>
+<p>«PDF/I» no existe. <strong>PDF</strong> es la norma <strong>ISO 32000</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Formato</th>
+<th>Tipo</th>
+</tr>
+<tr>
+<td><strong>ODF</strong> (<code>.odt</code>, <code>.ods</code>, <code>.odp</code>)</td>
+<td>Abierto: <strong>ISO/IEC 26300</strong>. LibreOffice</td>
+</tr>
+<tr>
+<td><strong>OOXML</strong> (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>)</td>
+<td><strong>ISO/IEC 29500</strong>. Microsoft Office</td>
+</tr>
+<tr>
+<td>RTF · TXT</td>
+<td>Texto con formato · texto plano</td>
+</tr>
+<tr>
+<td><strong>EPUB</strong></td>
+<td>Libro electrónico</td>
+</tr>
+</table></div>
+<p><code>.docx</code> y <code>.odt</code> son en realidad un <strong>ZIP</strong> con ficheros <strong>XML</strong> dentro. La NTI de Catálogo de Estándares dice qué formatos admite la Administración.</p>
+<h2 id="10-imagen-audio-video-y-compresion" class="tema-h2">10 · Imagen, audio, vídeo y compresión</h2>
+<p><strong>Compresión sin pérdida:</strong> se recupera <strong>exactamente</strong> el original (ZIP, PNG, FLAC). <strong>Con pérdida:</strong> se descarta lo que menos se nota (JPEG, MP3).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Imagen</th>
+<th>Compresión</th>
+<th>Nota</th>
+</tr>
+<tr>
+<td><strong>JPEG</strong></td>
+<td><strong>Con pérdida</strong></td>
+<td>Fotos. Sin transparencia</td>
+</tr>
+<tr>
+<td><strong>PNG</strong></td>
+<td><strong>Sin pérdida</strong></td>
+<td><strong>Transparencia</strong></td>
+</tr>
+<tr>
+<td><strong>GIF</strong></td>
+<td>Sin pérdida, <strong>256 colores</strong></td>
+<td>Animación</td>
+</tr>
+<tr>
+<td><strong>WebP</strong> · <strong>AVIF</strong></td>
+<td>Las dos</td>
+<td>Web. AVIF se basa en <strong>AV1</strong></td>
+</tr>
+<tr>
+<td><strong>TIFF</strong></td>
+<td>Normalmente sin pérdida</td>
+<td>Escaneo e imprenta</td>
+</tr>
+<tr>
+<td>BMP</td>
+<td>Normalmente, ninguna</td>
+<td>Ocupa mucho</td>
+</tr>
+<tr>
+<td><strong>SVG</strong></td>
+<td>—</td>
+<td><strong>Vectorial</strong>, en <strong>XML</strong></td>
+</tr>
+<tr>
+<td>HEIC</td>
+<td>Con pérdida</td>
+<td>Fotos de iPhone</td>
+</tr>
+</table></div>
+<p><strong>Mapa de bits:</strong> píxeles; pierde calidad al ampliar. <strong>Vectorial:</strong> fórmulas; <strong>se amplía sin perder calidad</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Audio</th>
+<th>Compresión</th>
+</tr>
+<tr>
+<td><strong>WAV</strong> · AIFF</td>
+<td>Normalmente, sin comprimir</td>
+</tr>
+<tr>
+<td><strong>FLAC</strong> · ALAC</td>
+<td><strong>Sin pérdida</strong></td>
+</tr>
+<tr>
+<td><strong>MP3</strong> · <strong>AAC</strong> · <strong>Ogg Vorbis</strong> · <strong>Opus</strong></td>
+<td><strong>Con pérdida</strong></td>
+</tr>
+</table></div>
+<p><strong>Audio sin comprimir</strong> = frecuencia × bits × canales. Un CD: 44 100 × 16 × 2 = <strong>1411 kbps</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Vídeo</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Códec</strong>: H.264, H.265, H.266, VP9, <strong>AV1</strong></td>
+<td>El <strong>método</strong> para comprimir y descomprimir</td>
+</tr>
+<tr>
+<td><strong>Contenedor</strong>: <strong>MP4, MKV, AVI, MOV, WebM</strong></td>
+<td>El <strong>fichero</strong> que reúne vídeo, audio y subtítulos</td>
+</tr>
+</table></div>
+<p><strong>AV1</strong> es un <strong>códec de vídeo abierto</strong> de la Alliance for Open Media, sin pago de licencias.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Fichero comprimido</th>
+<th>Nota</th>
+</tr>
+<tr>
+<td><strong>ZIP</strong> · <strong>7z</strong> · RAR</td>
+<td>Comprimen y agrupan</td>
+</tr>
+<tr>
+<td><strong><code>.tar</code></strong></td>
+<td>Solo <strong>agrupa</strong></td>
+</tr>
+<tr>
+<td><strong><code>.gz</code></strong> · <code>.bz2</code> · <code>.xz</code></td>
+<td>Solo <strong>comprimen</strong> un fichero: por eso existe <code>.tar.gz</code></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Huffman:</strong> da códigos <strong>más cortos a los símbolos más frecuentes</strong>.</li>
+<li><strong>LZ77 y LZW:</strong> sustituyen repeticiones por referencias. PNG, y normalmente ZIP, usan <strong>Deflate</strong> (LZ77 y Huffman).</li>
+<li><strong>RLE:</strong> guarda «valor y número de repeticiones».</li>
+</ul>
+<p><strong>Número mágico:</strong> los primeros bytes identifican el tipo real, aunque cambie la extensión: <code>%PDF</code>, <code>PK</code> (ZIP), <code>MZ</code> (ejecutable de Windows). En Linux lo lee la orden <strong><code>file</code></strong>.</p>
+  </div>
+</article>
