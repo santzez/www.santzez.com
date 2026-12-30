@@ -1,0 +1,222 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.3</div>
+    <h1 class="tema-cabecera__titulo">Correo, contenedores y nube</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.3 · Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.</strong> De media salen <strong>2 preguntas en la primera parte y 2,4 en el supuesto</strong> [Estimación, exámenes de 2019 a 2025]. Se repiten <strong>puertos de correo, POP3 frente a IMAP, órdenes de Docker y componentes de Kubernetes</strong>. La <strong>nube es nueva en el programa de 2026</strong> y no tiene preguntas anteriores en este tema. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>1 · Recorrido</td>
+<td>MUA, MSA, MTA, MDA, MX</td>
+<td>SMTP envía; POP3 e IMAP reciben</td>
+</tr>
+<tr>
+<td>2 · Puertos</td>
+<td>Con y sin TLS</td>
+<td>465 · 993 · 995, cifrados desde el inicio</td>
+</tr>
+<tr>
+<td>3 · POP3 e IMAP</td>
+<td>Diferencias</td>
+<td>IMAP: todo en el servidor</td>
+</tr>
+<tr>
+<td>4 · Servidores</td>
+<td>Postfix, Dovecot, Exchange</td>
+<td><code>main.cf</code>, <code>postqueue -p</code></td>
+</tr>
+<tr>
+<td>5 · Seguridad</td>
+<td>SPF, DKIM, DMARC, S/MIME</td>
+<td>Servidores, firma y política</td>
+</tr>
+<tr>
+<td>6 · Contenedores</td>
+<td>Imagen, registro, OCI</td>
+<td>Comparten el núcleo</td>
+</tr>
+<tr>
+<td>7 · Docker</td>
+<td>Órdenes, Dockerfile, Compose</td>
+<td><code>run</code> crea; <code>start</code> arranca lo que ya existe</td>
+</tr>
+<tr>
+<td>8 · Kubernetes</td>
+<td>Plano de control y objetos</td>
+<td>Scheduler: elige el nodo</td>
+</tr>
+<tr>
+<td>9 · Microservicios</td>
+<td>Orquestación y coreografía</td>
+<td>Con centro y sin centro</td>
+</tr>
+<tr>
+<td>10 · Nube</td>
+<td>NIST, servicio y despliegue</td>
+<td>5 – 3 – 4</td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>25 · 587 · 465</strong></td>
+<td>SMTP entre servidores · envío con STARTTLS · SMTPS</td>
+<td>2 · Puertos</td>
+</tr>
+<tr>
+<td><strong>110 · 995</strong></td>
+<td>POP3 · POP3S</td>
+<td>2 · Puertos</td>
+</tr>
+<tr>
+<td><strong>143 · 993</strong></td>
+<td>IMAP · IMAPS</td>
+<td>2 · Puertos</td>
+</tr>
+<tr>
+<td><strong>4xx · 5xx</strong></td>
+<td>Error temporal · permanente en SMTP</td>
+<td>2 · Puertos</td>
+</tr>
+<tr>
+<td><strong>RFC 9989</strong></td>
+<td>DMARC, desde mayo de 2026</td>
+<td>5 · Seguridad</td>
+</tr>
+<tr>
+<td><strong>30000-32767</strong></td>
+<td>Puertos de NodePort, por defecto</td>
+<td>8 · Kubernetes</td>
+</tr>
+<tr>
+<td><strong>5 – 3 – 4</strong></td>
+<td>Características, modelos de servicio y de despliegue (NIST SP 800-145)</td>
+<td>10 · Nube</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong>S</strong>MTP = <strong>s</strong>alida del correo. <strong>POP</strong> = lo <strong>po</strong>ne en tu equipo. <strong>I</strong>MAP = <strong>i</strong>gual en todos los dispositivos.</li>
+<li><strong>Puertos seguros:</strong> de menor a mayor, <strong>S-I-P</strong>: <strong>S</strong>MTP 465, <strong>I</strong>MAP 993, <strong>P</strong>OP3 995.</li>
+<li><strong>SPF</strong> = <strong>s</strong>ervidores · <strong>DKIM</strong> = firma con clave (<em>Key</em>) · <strong>DMARC</strong> = qué hacer (<strong>m</strong>edida).</li>
+<li><strong><code>run</code></strong> = crear + arrancar · <strong><code>rm</code></strong> = contenedor · <strong><code>rmi</code></strong> = <strong>i</strong>magen · <strong><code>ps -a</code></strong> = <em>all</em>.</li>
+<li><strong><code>-p</code> anfitrión : contenedor</strong>, de fuera a dentro.</li>
+<li><strong>Kubernetes:</strong> la <strong>API</strong> habla, <strong>etcd</strong> recuerda, el <strong>scheduler</strong> coloca y el <strong>controller</strong> vigila.</li>
+<li><strong>IaaS</strong> alojar · <strong>PaaS</strong> desarrollar · <strong>SaaS</strong> usar.</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td>POP3S: <strong>995</strong></td>
+<td>IMAPS: <strong>993</strong></td>
+</tr>
+<tr>
+<td>STARTTLS (STLS en POP3): empieza sin cifrar</td>
+<td>TLS implícito: cifrado desde el inicio</td>
+</tr>
+<tr>
+<td><code>docker run</code>: contenedor nuevo</td>
+<td><code>docker start</code>: contenedor que ya existe</td>
+</tr>
+<tr>
+<td><code>docker stop</code>: ordenado, SIGTERM</td>
+<td><code>docker kill</code>: inmediato, SIGKILL</td>
+</tr>
+<tr>
+<td><code>docker rm</code>: contenedor</td>
+<td><code>docker rmi</code>: imagen</td>
+</tr>
+<tr>
+<td><code>docker exec</code>: orden en uno en marcha</td>
+<td><code>docker run</code>: orden en uno nuevo</td>
+</tr>
+<tr>
+<td><code>EXPOSE</code>: informa del puerto</td>
+<td><code>-p</code>: lo publica</td>
+</tr>
+<tr>
+<td><code>RUN</code>: al construir la imagen</td>
+<td><code>CMD</code>: al arrancar el contenedor</td>
+</tr>
+<tr>
+<td>kube-scheduler: elige el nodo</td>
+<td>kubelet: hace funcionar los Pods de su nodo</td>
+</tr>
+<tr>
+<td><code>metadata</code>: identifica</td>
+<td><code>spec</code>: estado deseado</td>
+</tr>
+<tr>
+<td>Orquestación: con un centro</td>
+<td>Coreografía: sin centro</td>
+</tr>
+<tr>
+<td>Híbrida: une nubes distintas y permite mover datos entre ellas</td>
+<td>Multinube: varios proveedores</td>
+</tr>
+<tr>
+<td>Escalado vertical: máquina más potente</td>
+<td>Horizontal: más máquinas</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>Outlook como protocolo de correo:</strong> falso, es un cliente.</li>
+<li><strong>POP3 o IMAP entre servidores:</strong> falso, entre servidores solo SMTP.</li>
+<li><strong>«IMAP no requiere autenticación»:</strong> falso.</li>
+<li><strong>«Con POP3 las carpetas se replican en todos los dispositivos»:</strong> falso, eso es IMAP.</li>
+<li><strong>Órdenes de Docker inventadas:</strong> <code>docker list</code>, <code>download</code>, <code>get</code>, <code>delete</code>, <code>end</code>.</li>
+<li><strong><code>docker container ls</code> sin <code>-a</code>:</strong> solo muestra los que están en marcha.</li>
+<li><strong>nginx, Ubuntu o Debian como tecnologías de contenedores:</strong> falso.</li>
+<li><strong>«Job» o «State» entre los objetos básicos de Kubernetes:</strong> son Pod, Service, Volume y Namespace.</li>
+<li><strong>HTTP como protocolo de un Service:</strong> son TCP, UDP y SCTP.</li>
+<li><strong>«Coordinación» como estrategia de microservicios:</strong> son coreografía y orquestación.</li>
+<li><strong>«La nube privada siempre está en las instalaciones propias»:</strong> falso, puede estar fuera y gestionarla un tercero.</li>
+<li><strong>«En SaaS, los datos son responsabilidad del proveedor»:</strong> falso, son del cliente.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>SMTP lleva el correo; POP3 e IMAP lo entregan al usuario.</li>
+<li>El servidor de destino se localiza con el registro MX de menor preferencia.</li>
+<li>Puertos seguros: 465 SMTP, 993 IMAP y 995 POP3; 587 para enviar con STARTTLS.</li>
+<li>IMAP mantiene todo en el servidor; POP3 lo descarga.</li>
+<li>SPF autoriza servidores, DKIM firma y DMARC dice qué hacer si fallan.</li>
+<li>Un contenedor es una instancia de una imagen y comparte el núcleo del anfitrión.</li>
+<li><code>docker run</code>, <code>ps -a</code>, <code>kill</code>, <code>rm</code> y <code>pull</code> son las órdenes más preguntadas.</li>
+<li>Kubernetes orquesta contenedores; su unidad mínima es el Pod.</li>
+<li>Los microservicios se despliegan por separado y se coordinan por orquestación o coreografía.</li>
+<li>Nube: IaaS, PaaS y SaaS; privada, comunitaria, pública e híbrida.</li>
+</ol>
+  </div>
+</article>

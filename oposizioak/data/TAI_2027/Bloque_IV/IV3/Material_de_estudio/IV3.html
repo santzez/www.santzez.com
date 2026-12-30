@@ -1,0 +1,730 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.3</div>
+    <h1 class="tema-cabecera__titulo">Correo, contenedores y nube</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-como-viaja-un-correo">1 · Cómo viaja un correo</a></li>
+<li><a href="#2-protocolos-y-puertos">2 · Protocolos y puertos</a></li>
+<li><a href="#3-pop3-frente-a-imap">3 · POP3 frente a IMAP</a></li>
+<li><a href="#4-servidores-de-correo">4 · Servidores de correo</a></li>
+<li><a href="#5-seguridad-del-correo">5 · Seguridad del correo</a></li>
+<li><a href="#6-contenedores-conceptos">6 · Contenedores: conceptos</a></li>
+<li><a href="#7-docker">7 · Docker</a></li>
+<li><a href="#8-kubernetes">8 · Kubernetes</a></li>
+<li><a href="#9-microservicios">9 · Microservicios</a></li>
+<li><a href="#10-cloud-computing">10 · Cloud Computing</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-como-viaja-un-correo" class="tema-h2">1 · Cómo viaja un correo</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Agente</th>
+<th>Función</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td><strong>MUA</strong> (<em>Mail User Agent</em>)</td>
+<td>Cliente con el que se lee y se escribe</td>
+<td>Outlook, Thunderbird</td>
+</tr>
+<tr>
+<td><strong>MSA</strong> (<em>Mail Submission Agent</em>)</td>
+<td>Recibe el correo que envía el cliente, con autenticación</td>
+<td>Postfix en el puerto 587</td>
+</tr>
+<tr>
+<td><strong>MTA</strong> (<em>Mail Transfer Agent</em>)</td>
+<td>Lo lleva de un servidor a otro</td>
+<td>Postfix, Sendmail, Exim, Exchange</td>
+</tr>
+<tr>
+<td><strong>MDA</strong> (<em>Mail Delivery Agent</em>)</td>
+<td>Lo deja en el buzón del destinatario</td>
+<td>Dovecot LDA, procmail</td>
+</tr>
+</table></div>
+<p><strong>Recorrido:</strong></p>
+<ol class="tema-lista">
+<li>El cliente envía el mensaje a su servidor por <strong>SMTP</strong>.</li>
+<li>El servidor de origen consulta en el DNS el registro <strong>MX</strong> del dominio de destino y le entrega el mensaje, también por <strong>SMTP</strong>.</li>
+<li>El destinatario lo lee con <strong>POP3</strong> o <strong>IMAP</strong>.</li>
+</ol>
+<p><strong>SMTP envía; POP3 e IMAP reciben.</strong> Outlook no es un protocolo, sino un cliente.</p>
+<ul class="tema-lista">
+<li>Con varios registros <strong>MX</strong>, se prueba primero el de <strong>número de preferencia más bajo</strong>. Si no hay ninguno, se usa la dirección (A o AAAA) del propio dominio.</li>
+<li><strong>MIME</strong> permite enviar adjuntos, HTML y caracteres que no son ASCII. Los binarios se codifican en <strong>Base64</strong>.</li>
+</ul>
+<h2 id="2-protocolos-y-puertos" class="tema-h2">2 · Protocolos y puertos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Protocolo</th>
+<th>Sin cifrar o con STARTTLS/STLS</th>
+<th>Con TLS desde el inicio</th>
+</tr>
+<tr>
+<td><strong>SMTP</strong> entre servidores</td>
+<td><strong>25</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>SMTP</strong> de cliente a servidor (envío)</td>
+<td><strong>587</strong></td>
+<td><strong>465</strong> (SMTPS)</td>
+</tr>
+<tr>
+<td><strong>POP3</strong></td>
+<td><strong>110</strong></td>
+<td><strong>995</strong> (POP3S)</td>
+</tr>
+<tr>
+<td><strong>IMAP</strong></td>
+<td><strong>143</strong></td>
+<td><strong>993</strong> (IMAPS)</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>TLS implícito:</strong> la conexión se cifra desde el primer momento (465, 993, 995).</li>
+<li><strong>STARTTLS:</strong> la conexión empieza sin cifrar y <strong>pasa a cifrarse en el mismo puerto</strong>. En POP3, la orden se llama <strong>STLS</strong>.</li>
+<li><strong>Microsoft 365:</strong> SMTP autenticado en <code>smtp.office365.com</code>, puerto <strong>587</strong> (recomendado) con STARTTLS.</li>
+</ul>
+<p><strong>Órdenes de SMTP:</strong> <code>EHLO</code> (saludo; antes <code>HELO</code>), <code>MAIL FROM</code>, <code>RCPT TO</code>, <code>DATA</code> y <code>QUIT</code>. El texto del mensaje termina con una línea que solo tiene un punto.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Código</th>
+<th>Significado</th>
+</tr>
+<tr>
+<td><strong>2xx</strong></td>
+<td>Correcto (250 = aceptado)</td>
+</tr>
+<tr>
+<td><strong>3xx</strong></td>
+<td>Falta información (354 = envíe el mensaje)</td>
+</tr>
+<tr>
+<td><strong>4xx</strong></td>
+<td>Error <strong>temporal</strong>: se reintenta</td>
+</tr>
+<tr>
+<td><strong>5xx</strong></td>
+<td>Error <strong>permanente</strong>: se devuelve</td>
+</tr>
+</table></div>
+<h2 id="3-pop3-frente-a-imap" class="tema-h2">3 · POP3 frente a IMAP</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>POP3</th>
+<th>IMAP</th>
+</tr>
+<tr>
+<td>Dónde queda el correo</td>
+<td>Se <strong>descarga</strong> al equipo; en el servidor se suele borrar, aunque se puede dejar</td>
+<td>Se queda <strong>en el servidor</strong></td>
+</tr>
+<tr>
+<td>Varios dispositivos</td>
+<td>Mal</td>
+<td><strong>Bien: todos ven lo mismo</strong></td>
+</tr>
+<tr>
+<td>Carpetas</td>
+<td>Solo en el equipo</td>
+<td><strong>En el servidor</strong>, sincronizadas</td>
+</tr>
+<tr>
+<td>Estado (leído, respondido)</td>
+<td>No se guarda en el servidor</td>
+<td>Se guarda en el servidor</td>
+</tr>
+<tr>
+<td>Espacio en el servidor</td>
+<td>Poco</td>
+<td>Más</td>
+</tr>
+<tr>
+<td>Sencillez</td>
+<td>Más sencillo</td>
+<td>Más complejo</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Los dos exigen autenticación.</strong></li>
+<li><strong>Órdenes de POP3:</strong> <code>USER</code>, <code>PASS</code>, <code>STAT</code>, <code>LIST</code>, <code>RETR</code>, <code>DELE</code> y <code>QUIT</code>. <code>DELE</code> solo marca el mensaje: se borra al cerrar con <code>QUIT</code>.</li>
+<li><strong>Órdenes de IMAP:</strong> <code>LOGIN</code>, <code>SELECT</code> (elegir buzón), <code>FETCH</code> (obtener), <code>STORE</code> (cambiar el estado), <code>SEARCH</code>, <code>EXPUNGE</code> (borrar los marcados) y <code>LOGOUT</code>.</li>
+<li><strong>Exchange ActiveSync</strong> sincroniza correo, calendario y contactos con el móvil.</li>
+</ul>
+<h2 id="4-servidores-de-correo" class="tema-h2">4 · Servidores de correo</h2>
+<h3 class="tema-h3">Postfix (Linux)</h3>
+<p>Los ficheros están en <code>/etc/postfix/</code>: <strong><code>main.cf</code></strong> (configuración general) y <strong><code>master.cf</code></strong> (servicios que se ejecutan).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Parámetro de <code>main.cf</code></th>
+<th>Qué define</th>
+</tr>
+<tr>
+<td><code>myhostname</code> / <code>mydomain</code></td>
+<td>Nombre del servidor / dominio</td>
+</tr>
+<tr>
+<td><code>mydestination</code></td>
+<td>Dominios que se entregan <strong>en este servidor</strong></td>
+</tr>
+<tr>
+<td><code>mynetworks</code></td>
+<td>Clientes de confianza, que pueden <strong>reenviar</strong> correo</td>
+</tr>
+<tr>
+<td><code>relayhost</code></td>
+<td>Servidor intermedio para el correo que sale; vacío, entrega directa</td>
+</tr>
+<tr>
+<td><code>home_mailbox</code></td>
+<td>Buzón de cada usuario; si acaba en <code>/</code>, formato Maildir</td>
+</tr>
+<tr>
+<td><code>smtpd_tls_security_level</code></td>
+<td>Uso de TLS en el servidor</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><code>postfix check</code> / <code>postfix reload</code></td>
+<td>Revisa la configuración / la vuelve a leer</td>
+</tr>
+<tr>
+<td><code>postconf -n</code></td>
+<td>Muestra los parámetros cambiados</td>
+</tr>
+<tr>
+<td><code>postqueue -p</code> (o <code>mailq</code>)</td>
+<td>Muestra la <strong>cola</strong></td>
+</tr>
+<tr>
+<td><code>postqueue -f</code></td>
+<td>Intenta enviar toda la cola</td>
+</tr>
+<tr>
+<td><code>postsuper -d ID</code></td>
+<td>Borra un mensaje de la cola (<code>ALL</code> los borra todos)</td>
+</tr>
+<tr>
+<td><code>postmap fichero</code></td>
+<td>Genera la tabla que lee Postfix; con <code>-q</code>, consulta una clave</td>
+</tr>
+<tr>
+<td><code>newaliases</code></td>
+<td>Actualiza los alias de <code>/etc/aliases</code></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Dovecot</strong> es el servidor de <strong>IMAP y POP3</strong> que suele acompañar a Postfix, que solo hace SMTP.</li>
+<li><strong>Mbox:</strong> todo el buzón en un fichero. <strong>Maildir:</strong> un fichero por mensaje.</li>
+</ul>
+<h3 class="tema-h3">Microsoft Exchange</h3>
+<ul class="tema-lista">
+<li>Dos funciones de servidor: <strong>Mailbox</strong> (buzones y acceso de los clientes) y <strong>Edge Transport</strong> (correo externo, en la red perimetral).</li>
+<li>Se administra con el centro de administración web y la consola de PowerShell.</li>
+<li><strong>Exchange Online</strong> es la versión en la nube, incluida en Microsoft 365.</li>
+</ul>
+<h2 id="5-seguridad-del-correo" class="tema-h2">5 · Seguridad del correo</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Mecanismo</th>
+<th>Qué comprueba</th>
+<th>Dónde se publica</th>
+</tr>
+<tr>
+<td><strong>SPF</strong></td>
+<td>Qué <strong>servidores</strong> pueden enviar en nombre del dominio (el de <code>MAIL FROM</code>)</td>
+<td>Registro <strong>TXT</strong> del dominio: <code>v=spf1 mx -all</code></td>
+</tr>
+<tr>
+<td><strong>DKIM</strong></td>
+<td>Que el mensaje lleva una <strong>firma digital</strong> válida del dominio y no se ha alterado</td>
+<td>Clave <strong>pública</strong> en un TXT: <code>selector._domainkey.dominio</code></td>
+</tr>
+<tr>
+<td><strong>DMARC</strong></td>
+<td>Que el dominio del <strong>remitente visible</strong> (<code>From</code>) está <strong>alineado</strong> con el validado por SPF o DKIM, y <strong>qué hacer</strong> si falla</td>
+<td>TXT en <code>_dmarc.dominio</code>: <code>v=DMARC1; p=reject</code></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>SPF:</strong> para los servidores no autorizados, <code>-all</code> da <strong>fallo</strong> (<em>fail</em>) y <code>~all</code>, fallo leve (<em>softfail</em>). El receptor decide qué hacer.</li>
+<li><strong>DKIM:</strong> el servidor firma con la clave <strong>privada</strong> y el receptor comprueba con la <strong>pública</strong>.</li>
+<li><strong>DMARC:</strong> políticas <code>none</code> (no pide nada; sirve para vigilar), <code>quarantine</code> (tratar como sospechoso) y <code>reject</code> (rechazar). Basta con que pase <strong>uno</strong> de los dos, SPF o DKIM, con el dominio alineado. Se rige por el <strong>RFC 9989, de mayo de 2026</strong>, que sustituye al RFC 7489.</li>
+<li><strong>S/MIME</strong> y <strong>OpenPGP</strong> firman y cifran el mensaje <strong>de extremo a extremo</strong>. TLS solo protege el trayecto entre dos equipos.</li>
+<li><strong>Relay abierto:</strong> servidor que reenvía correo de cualquiera. Lo aprovechan los <em>spammers</em>. En Postfix se controla con <code>mynetworks</code> y <code>smtpd_relay_restrictions</code>.</li>
+<li><strong>Listas negras (DNSBL):</strong> direcciones IP que envían <em>spam</em>. <strong><em>Greylisting</em>:</strong> rechazo temporal del primer intento.</li>
+</ul>
+<p><strong>ENS, medida mp.s.1 «Protección del correo electrónico»:</strong> se aplica en <strong>todas las categorías</strong>. Protege el cuerpo y los anexos, la información de encaminamiento, y a la organización frente a correo no solicitado, código dañino y código móvil. Exige también normas de uso y formación.</p>
+<h2 id="6-contenedores-conceptos" class="tema-h2">6 · Contenedores: conceptos</h2>
+<p>Un <strong>contenedor</strong> aísla una aplicación con sus dependencias y <strong>comparte el núcleo</strong> del sistema anfitrión.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Contenedor</th>
+<th>Máquina virtual</th>
+</tr>
+<tr>
+<td>Incluye</td>
+<td>Aplicación y dependencias</td>
+<td>Sistema operativo completo</td>
+</tr>
+<tr>
+<td>Núcleo</td>
+<td>El del anfitrión</td>
+<td>El suyo</td>
+</tr>
+<tr>
+<td>Arranque</td>
+<td>Segundos o menos</td>
+<td>Más lento</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td>Pequeño</td>
+<td>Grande</td>
+</tr>
+<tr>
+<td>Aislamiento</td>
+<td>Menor</td>
+<td>Mayor</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Imagen:</strong> plantilla de <strong>solo lectura</strong>, formada por capas. <strong>Contenedor:</strong> <strong>instancia</strong> de una imagen, en marcha o parada, con su capa de escritura.</li>
+<li><strong>Registro:</strong> servicio que guarda imágenes. <strong>Docker Hub</strong> es el público por defecto. Dentro hay <strong>repositorios</strong>, con <strong>etiquetas</strong> (<code>nginx:1.27</code>). Sin etiqueta se usa <code>latest</code>. El nombre va <strong>en minúsculas</strong>.</li>
+<li>En Linux se basa en <strong><em>namespaces</strong></em> (aislamiento) y <strong><em>cgroups</strong></em> (límite de recursos).</li>
+<li><strong>OCI</strong> (<em>Open Container Initiative</em>): estándares de imagen, ejecución y distribución.</li>
+</ul>
+<p><strong>Herramientas:</strong></p>
+<ul class="tema-lista">
+<li><strong>Docker:</strong> cliente, servicio (<code>dockerd</code>) y registro.</li>
+<li><strong>Podman:</strong> órdenes casi iguales a las de Docker, <strong>sin servicio en segundo plano</strong> (<em>daemonless</em>) y con la opción de funcionar sin root.</li>
+<li><strong>containerd</strong> y <strong>CRI-O:</strong> motores de ejecución que usa Kubernetes.</li>
+<li><strong>Orquestadores:</strong> <strong>Kubernetes</strong>, Docker Swarm, OpenShift.</li>
+</ul>
+<p><strong>No son herramientas de contenedores:</strong> nginx (servidor web), Ubuntu ni Debian (sistemas operativos).</p>
+<h2 id="7-docker" class="tema-h2">7 · Docker</h2>
+<p><strong>Contenedores:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong><code>docker run imagen</code></strong></td>
+<td><strong>Crea y arranca</strong> un contenedor nuevo; descarga la imagen si falta</td>
+</tr>
+<tr>
+<td><code>docker start ID</code></td>
+<td>Arranca un contenedor <strong>que ya existe</strong> y está parado</td>
+</tr>
+<tr>
+<td><code>docker stop ID</code></td>
+<td>Lo para de forma ordenada (<strong>SIGTERM</strong> y, si no responde, SIGKILL)</td>
+</tr>
+<tr>
+<td><strong><code>docker kill ID</code></strong></td>
+<td>Lo para <strong>de inmediato</strong> (<strong>SIGKILL</strong> por defecto)</td>
+</tr>
+<tr>
+<td><strong><code>docker rm ID</code></strong></td>
+<td><strong>Elimina</strong> un contenedor parado; con <code>-f</code>, también en marcha</td>
+</tr>
+<tr>
+<td><strong><code>docker ps</code></strong> / <strong><code>docker ps -a</code></strong></td>
+<td>Lista los que están <strong>en marcha</strong> / <strong>todos</strong></td>
+</tr>
+<tr>
+<td><code>docker exec -it ID bash</code></td>
+<td>Ejecuta una orden en un contenedor <strong>en marcha</strong></td>
+</tr>
+<tr>
+<td><code>docker logs -f ID</code></td>
+<td>Muestra sus registros y los sigue</td>
+</tr>
+<tr>
+<td><code>docker inspect ID</code> / <code>docker stats</code></td>
+<td>Detalle / consumo de recursos</td>
+</tr>
+</table></div>
+<p><strong>Opciones de <code>docker run</code>:</strong> <code>-d</code> (segundo plano), <code>-it</code> (interactivo), <code>--name</code> (nombre), <code>-p 8080:80</code> (<strong>puerto del anfitrión : puerto del contenedor</strong>), <code>-v datos:/ruta</code> (volumen), <code>-e VAR=valor</code> (variable), <code>--rm</code> (se borra al terminar), <code>--restart</code> (reinicio) y <code>--memory</code> (límite).</p>
+<p><strong>Imágenes:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong><code>docker pull imagen</code></strong></td>
+<td><strong>Descarga</strong> una imagen del registro</td>
+</tr>
+<tr>
+<td><code>docker push imagen</code></td>
+<td>La sube al registro</td>
+</tr>
+<tr>
+<td><code>docker images</code></td>
+<td>Lista las imágenes locales</td>
+</tr>
+<tr>
+<td><code>docker rmi imagen</code></td>
+<td>Elimina una imagen</td>
+</tr>
+<tr>
+<td><code>docker build -t nombre:1.0 .</code></td>
+<td>Crea una imagen con el Dockerfile de la carpeta actual</td>
+</tr>
+<tr>
+<td><code>docker system prune</code></td>
+<td>Limpia lo que no se usa</td>
+</tr>
+</table></div>
+<p><strong>Dockerfile:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Instrucción</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><code>FROM</code></td>
+<td>Imagen de partida</td>
+</tr>
+<tr>
+<td><code>RUN</code></td>
+<td>Ejecuta una orden <strong>al construir</strong> la imagen</td>
+</tr>
+<tr>
+<td><code>COPY</code> / <code>ADD</code></td>
+<td>Copia ficheros / también desde una URL, y extrae los <code>tar</code> locales</td>
+</tr>
+<tr>
+<td><code>WORKDIR</code>, <code>ENV</code>, <code>USER</code></td>
+<td>Carpeta de trabajo, variables y usuario</td>
+</tr>
+<tr>
+<td><code>EXPOSE</code></td>
+<td><strong>Informa</strong> del puerto; no lo publica (eso lo hace <code>-p</code>)</td>
+</tr>
+<tr>
+<td><code>CMD</code></td>
+<td>Orden por defecto <strong>al arrancar</strong>; se puede sustituir en <code>docker run</code></td>
+</tr>
+<tr>
+<td><code>ENTRYPOINT</code></td>
+<td>Ejecutable principal; solo se cambia con <code>--entrypoint</code></td>
+</tr>
+</table></div>
+<p><strong>Datos:</strong> los <strong>volúmenes</strong> los gestiona Docker y son lo recomendado para conservar datos. <strong><em>Bind mount</em>:</strong> carpeta concreta del anfitrión. <strong><em>tmpfs</em>:</strong> solo en memoria.</p>
+<p><strong>Redes:</strong> <strong><code>bridge</code></strong> (por defecto, en un mismo equipo), <code>host</code> (usa la red del anfitrión), <code>overlay</code> (une varios equipos), <code>macvlan</code> (da una dirección MAC propia) y <code>none</code>.</p>
+<p><strong>Docker Compose:</strong> define una aplicación de <strong>varios contenedores</strong> en un fichero YAML (<code>compose.yaml</code>). <code>docker compose up -d</code> la arranca y <code>docker compose down</code> la para y elimina sus contenedores y redes; los volúmenes, solo con <code>-v</code>.</p>
+<h2 id="8-kubernetes" class="tema-h2">8 · Kubernetes</h2>
+<p><strong>Kubernetes (K8s)</strong> es una plataforma de <strong>orquestación de contenedores</strong> de código abierto: los despliega, escala, reparte y reinicia si fallan.</p>
+<p><strong>Plano de control:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Componente</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>kube-apiserver</strong></td>
+<td>Expone la <strong>API</strong>; todo pasa por él</td>
+</tr>
+<tr>
+<td><strong>etcd</strong></td>
+<td>Base de datos <strong>clave-valor</strong> con el estado del clúster</td>
+</tr>
+<tr>
+<td><strong>kube-scheduler</strong></td>
+<td>Decide <strong>en qué nodo</strong> se ejecuta cada Pod</td>
+</tr>
+<tr>
+<td><strong>kube-controller-manager</strong></td>
+<td>Ejecuta los controladores, que mantienen el estado deseado</td>
+</tr>
+<tr>
+<td><strong>cloud-controller-manager</strong></td>
+<td>Conecta con el proveedor de nube (opcional)</td>
+</tr>
+</table></div>
+<p><strong>En cada nodo:</strong> <strong>kubelet</strong> (se asegura de que los Pods funcionen), <strong>kube-proxy</strong> (reglas de red de los servicios) y el <strong>motor de contenedores</strong>.</p>
+<p><strong>Objetos.</strong> Los básicos son <strong>Pod, Service, Volume y Namespace</strong>:</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Objeto</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Pod</strong></td>
+<td><strong>Unidad mínima</strong> de despliegue: uno o varios contenedores que comparten red y almacenamiento</td>
+</tr>
+<tr>
+<td><strong>Service</strong></td>
+<td>Dirección estable para acceder a un grupo de Pods</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Almacenamiento</td>
+</tr>
+<tr>
+<td><strong>Namespace</strong></td>
+<td>Agrupa recursos dentro del clúster. Por sí solo no aísla la red</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>Aplicaciones <strong>sin estado</strong>: réplicas y actualizaciones</td>
+</tr>
+<tr>
+<td><strong>StatefulSet</strong></td>
+<td>Aplicaciones <strong>con estado</strong>, con identidad fija</td>
+</tr>
+<tr>
+<td><strong>DaemonSet</strong></td>
+<td>Un Pod <strong>en cada nodo</strong> (o en los que se elijan)</td>
+</tr>
+<tr>
+<td><strong>Job</strong> / <strong>CronJob</strong></td>
+<td>Tarea puntual / programada</td>
+</tr>
+<tr>
+<td><strong>ConfigMap</strong> / <strong>Secret</strong></td>
+<td>Configuración / datos confidenciales</td>
+</tr>
+<tr>
+<td><strong>Ingress</strong></td>
+<td>Reglas de entrada HTTP y HTTPS desde fuera; necesita un controlador</td>
+</tr>
+</table></div>
+<p><strong>Campos obligatorios de un objeto:</strong> <code>apiVersion</code>, <code>kind</code> (tipo), <strong><code>metadata</code></strong> (lo <strong>identifica</strong>: nombre, UID y <em>namespace</em>) y <code>spec</code> (estado deseado). Algunos objetos, como ConfigMap y Secret, no llevan <code>spec</code>.</p>
+<p><strong>Tipos de Service:</strong> <strong>ClusterIP</strong> (interno, por defecto), <strong>NodePort</strong> (un puerto en cada nodo, del 30000 al 32767 por defecto), <strong>LoadBalancer</strong> (balanceador externo) y <strong>ExternalName</strong> (alias DNS). <strong>Protocolos:</strong> <strong>TCP</strong> (por defecto), <strong>UDP</strong> y <strong>SCTP</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><code>kubectl get pods</code></td>
+<td>Lista los Pods</td>
+</tr>
+<tr>
+<td><code>kubectl describe pod web</code></td>
+<td>Detalle y sucesos de un Pod</td>
+</tr>
+<tr>
+<td><code>kubectl logs web</code></td>
+<td>Registros</td>
+</tr>
+<tr>
+<td><code>kubectl exec -it web -- sh</code></td>
+<td>Abre una consola en un Pod</td>
+</tr>
+<tr>
+<td><code>kubectl delete -f app.yaml</code></td>
+<td>Elimina lo que define el fichero</td>
+</tr>
+<tr>
+<td><code>kubectl apply -f app.yaml</code></td>
+<td>Crea o actualiza lo que define el fichero</td>
+</tr>
+<tr>
+<td><code>kubectl scale --replicas=3 deployment/web</code></td>
+<td>Cambia el número de réplicas</td>
+</tr>
+<tr>
+<td><code>kubectl rollout undo deployment/web</code></td>
+<td>Vuelve a la versión anterior</td>
+</tr>
+</table></div>
+<p><strong>Secret:</strong> se guarda <strong>sin cifrar</strong> en etcd por defecto; Base64 es una codificación, no un cifrado.</p>
+<p><strong>Sondas:</strong> <em>liveness</em> (¿hay que reiniciar el contenedor?), <em>readiness</em> (¿puede recibir tráfico?) y <em>startup</em> (¿ha arrancado?).</p>
+<h2 id="9-microservicios" class="tema-h2">9 · Microservicios</h2>
+<p>La aplicación se divide en <strong>servicios pequeños e independientes</strong>, cada uno con una función de negocio, que se comunican por la red (API REST, gRPC o mensajes).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Monolito</th>
+<th>Microservicios</th>
+</tr>
+<tr>
+<td>Despliegue</td>
+<td>Todo junto</td>
+<td><strong>Cada servicio por separado</strong></td>
+</tr>
+<tr>
+<td>Escalado</td>
+<td>Toda la aplicación</td>
+<td>Solo lo que lo necesita</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Una base de datos común</td>
+<td><strong>Cada servicio, los suyos</strong></td>
+</tr>
+<tr>
+<td>Un fallo</td>
+<td>Puede parar todo</td>
+<td>Se puede aislar</td>
+</tr>
+<tr>
+<td>Complejidad</td>
+<td>Menor al principio</td>
+<td><strong>Mayor:</strong> red, coherencia y vigilancia</td>
+</tr>
+</table></div>
+<p><strong>Cómo se coordinan:</strong></p>
+<ul class="tema-lista">
+<li><strong>Orquestación:</strong> un servicio <strong>central</strong> dirige a los demás.</li>
+<li><strong>Coreografía:</strong> <strong>sin centro</strong>; cada servicio reacciona a los sucesos de los otros.</li>
+</ul>
+<p><strong>Patrones:</strong></p>
+<ul class="tema-lista">
+<li><strong><em>API Gateway</em>:</strong> entrada única para los clientes.</li>
+<li><strong>Descubrimiento de servicios:</strong> localiza dónde está cada uno.</li>
+<li><strong><em>Circuit breaker</em>:</strong> deja de llamar a un servicio que falla. Estados: cerrado, abierto y semiabierto.</li>
+<li><strong>Malla de servicios</strong> (<em>service mesh</em>): gestiona la comunicación entre servicios, por ejemplo con Istio.</li>
+</ul>
+<h2 id="10-cloud-computing" class="tema-h2">10 · Cloud Computing</h2>
+<p><strong>Definición (NIST SP 800-145):</strong> acceso por red, cómodo y bajo demanda, a un conjunto compartido de recursos configurables que se asignan y liberan rápidamente, con una gestión mínima. Tiene <strong>5 características, 3 modelos de servicio y 4 modelos de despliegue</strong>.</p>
+<p><strong>Las 5 características esenciales:</strong></p>
+<ol class="tema-lista">
+<li><strong>Autoservicio bajo demanda:</strong> sin intervención humana del proveedor.</li>
+<li><strong>Acceso amplio por red:</strong> con mecanismos estándar, desde distintos tipos de dispositivo.</li>
+<li><strong>Recursos compartidos</strong> (<em>resource pooling</em>): entre varios clientes.</li>
+<li><strong>Elasticidad rápida:</strong> crecen y se reducen según la necesidad.</li>
+<li><strong>Servicio medido:</strong> el uso se mide y se controla.</li>
+</ol>
+<h3 class="tema-h3">Modelos de servicio</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+<tr>
+<td>Significado</td>
+<td><em>Infrastructure as a Service</em></td>
+<td><em>Platform as a Service</em></td>
+<td><em>Software as a Service</em></td>
+</tr>
+<tr>
+<td>Qué se recibe</td>
+<td>Máquinas, almacenamiento y redes</td>
+<td>Entorno para <strong>desplegar aplicaciones propias</strong></td>
+<td><strong>Aplicación terminada</strong></td>
+</tr>
+<tr>
+<td>Dirigido a</td>
+<td>Administradores de sistemas</td>
+<td>Desarrolladores</td>
+<td>Usuarios finales</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td>Azure Virtual Machines, Amazon EC2</td>
+<td>Azure App Service, Google App Engine</td>
+<td>Microsoft 365, Gmail</td>
+</tr>
+</table></div>
+<p><strong>Quién gestiona cada capa:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Capa</th>
+<th>En local</th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+<tr>
+<td><strong>Datos y usuarios</strong></td>
+<td>Cliente</td>
+<td><strong>Cliente</strong></td>
+<td><strong>Cliente</strong></td>
+<td><strong>Cliente</strong></td>
+</tr>
+<tr>
+<td>Aplicación</td>
+<td>Cliente</td>
+<td>Cliente</td>
+<td>Cliente</td>
+<td>Proveedor</td>
+</tr>
+<tr>
+<td>Sistema operativo</td>
+<td>Cliente</td>
+<td><strong>Cliente</strong></td>
+<td>Proveedor</td>
+<td>Proveedor</td>
+</tr>
+<tr>
+<td>Virtualización y servidores</td>
+<td>Cliente</td>
+<td>Proveedor</td>
+<td>Proveedor</td>
+<td>Proveedor</td>
+</tr>
+<tr>
+<td>Centro de datos</td>
+<td>Cliente</td>
+<td>Proveedor</td>
+<td>Proveedor</td>
+<td>Proveedor</td>
+</tr>
+</table></div>
+<p><strong>Los datos y las cuentas son siempre responsabilidad del cliente.</strong></p>
+<p><strong>Otros modelos, fuera del NIST:</strong> <strong>FaaS</strong> o <em>serverless</em> (se ejecutan funciones sin gestionar servidores), <strong>CaaS</strong> (contenedores), <strong>DaaS</strong> (escritorios).</p>
+<h3 class="tema-h3">Modelos de despliegue</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nube</th>
+<th>Para quién</th>
+<th>Dónde está</th>
+</tr>
+<tr>
+<td><strong>Privada</strong></td>
+<td>Uso exclusivo de <strong>una organización</strong></td>
+<td>En sus instalaciones <strong>o fuera</strong></td>
+</tr>
+<tr>
+<td><strong>Comunitaria</strong></td>
+<td>Varias organizaciones con intereses comunes</td>
+<td>En sus instalaciones o fuera</td>
+</tr>
+<tr>
+<td><strong>Pública</strong></td>
+<td>Público en general</td>
+<td>En las instalaciones del proveedor</td>
+</tr>
+<tr>
+<td><strong>Híbrida</strong></td>
+<td><strong>Combina dos o más</strong> nubes distintas, conectadas de forma que se pueden <strong>mover datos y aplicaciones</strong> entre ellas</td>
+<td>Varias</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>La nube privada la puede gestionar <strong>un tercero</strong>. Lo que la define es el uso exclusivo.</li>
+<li><strong><em>Cloud bursting</em>:</strong> una nube privada recurre a la pública en los picos de demanda.</li>
+<li><strong>Multinube:</strong> servicios de <strong>varios proveedores</strong>. No es lo mismo que híbrida.</li>
+</ul>
+<p><strong>Escalado:</strong> <strong>vertical</strong> (<em>scale up</em>: más CPU o memoria en la misma máquina) y <strong>horizontal</strong> (<em>scale out</em>: más máquinas).</p>
+<p><strong>Ventajas:</strong> pago por uso, elasticidad y menos inversión inicial. <strong>Riesgos:</strong> dependencia del proveedor (<em>vendor lock-in</em>), de la conexión, y ubicación y protección de los datos.</p>
+<h3 class="tema-h3">La nube en el ENS (op.nub.1)</h3>
+<p>Se aplica en <strong>todas las categorías</strong>:</p>
+<ul class="tema-lista">
+<li><strong>Básica:</strong> los servicios de terceros deben ser conformes con el ENS o cumplir las medidas de una guía CCN-STIC (pruebas de penetración, transparencia, cifrado y jurisdicción de los datos).</li>
+<li><strong>Media:</strong> además <strong>R1</strong>, servicios de terceros <strong>certificados</strong>.</li>
+<li><strong>Alta:</strong> además <strong>R1 y R2</strong>, guías de configuración de seguridad específicas.</li>
+</ul>
+  </div>
+</article>
