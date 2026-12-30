@@ -1,0 +1,773 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">II.5</div>
+    <h1 class="tema-cabecera__titulo">Sistemas de gestión de bases de datos</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-que-es-un-sgbd">1 · Qué es un SGBD</a></li>
+<li><a href="#2-arquitectura-ansi-sparc">2 · Arquitectura ANSI/SPARC</a></li>
+<li><a href="#3-modelo-relacional">3 · Modelo relacional</a></li>
+<li><a href="#4-las-12-reglas-de-codd">4 · Las 12 reglas de Codd</a></li>
+<li><a href="#5-transacciones-y-acid">5 · Transacciones y ACID</a></li>
+<li><a href="#6-objetos-y-componentes-de-un-sgbd-relacional">6 · Objetos y componentes de un SGBD relacional</a></li>
+<li><a href="#7-bases-de-datos-orientadas-a-objetos">7 · Bases de datos orientadas a objetos</a></li>
+<li><a href="#8-nosql-caracteristicas">8 · NoSQL: características</a></li>
+<li><a href="#9-tipos-de-bases-de-datos-nosql">9 · Tipos de bases de datos NoSQL</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-que-es-un-sgbd" class="tema-h2">1 · Qué es un SGBD</h2>
+<ul class="tema-lista">
+<li><strong>Base de datos:</strong> conjunto de datos relacionados y organizados, sin repeticiones innecesarias.</li>
+<li><strong>SGBD</strong> (sistema de gestión de bases de datos): el <strong>programa</strong> que la crea, la consulta y la protege.</li>
+</ul>
+<p><strong>Ventajas frente a los ficheros:</strong> menos <strong>redundancia</strong>, más <strong>coherencia</strong>, <strong>independencia</strong> entre datos y programas, acceso simultáneo, seguridad y recuperación.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Componente</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>Motor de almacenamiento</strong></td>
+<td>Lee y escribe en el disco</td>
+</tr>
+<tr>
+<td><strong>Procesador y optimizador de consultas</strong></td>
+<td>Elige el plan de menor coste estimado para cada consulta</td>
+</tr>
+<tr>
+<td><strong>Gestor de transacciones</strong></td>
+<td>Asegura las propiedades ACID</td>
+</tr>
+<tr>
+<td><strong>Gestor de bloqueos</strong></td>
+<td>Controla el acceso simultáneo</td>
+</tr>
+<tr>
+<td><strong>Gestor de memoria</strong> (<em>buffer</em>)</td>
+<td>Guarda en RAM los datos más usados</td>
+</tr>
+<tr>
+<td><strong>Diario</strong> (<em>log</em>)</td>
+<td>Anota los cambios, para recuperar</td>
+</tr>
+<tr>
+<td><strong>Catálogo o diccionario de datos</strong></td>
+<td><strong>Metadatos</strong>: la descripción de las tablas, usuarios y permisos</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Lenguaje</th>
+<th>Para qué</th>
+<th>Órdenes de SQL</th>
+</tr>
+<tr>
+<td><strong>DDL</strong> (definición)</td>
+<td>La estructura</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td>
+</tr>
+<tr>
+<td><strong>DML</strong> (manipulación)</td>
+<td>Los datos</td>
+<td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
+</tr>
+<tr>
+<td><strong>DCL</strong> (control)</td>
+<td>Los permisos</td>
+<td><code>GRANT</code>, <code>REVOKE</code></td>
+</tr>
+<tr>
+<td><strong>TCL</strong> (transacciones)</td>
+<td>Confirmar o deshacer</td>
+<td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td>
+</tr>
+</table></div>
+<p>A veces <code>SELECT</code> se separa como <strong>DQL</strong> (consulta).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Usuario</th>
+<th>Papel</th>
+</tr>
+<tr>
+<td><strong>DBA</strong></td>
+<td>Administra: seguridad, copias, rendimiento</td>
+</tr>
+<tr>
+<td>Diseñador</td>
+<td>Crea el esquema</td>
+</tr>
+<tr>
+<td>Programador</td>
+<td>Hace aplicaciones</td>
+</tr>
+<tr>
+<td>Usuario final</td>
+<td>Consulta</td>
+</tr>
+</table></div>
+<h2 id="2-arquitectura-ansi-sparc" class="tema-h2">2 · Arquitectura ANSI/SPARC</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nivel</th>
+<th>Qué describe</th>
+</tr>
+<tr>
+<td><strong>Externo</strong></td>
+<td>Las <strong>vistas</strong>: lo que ve cada usuario</td>
+</tr>
+<tr>
+<td><strong>Conceptual</strong></td>
+<td><strong>Toda la base de datos</strong>: entidades, relaciones y restricciones</td>
+</tr>
+<tr>
+<td><strong>Interno</strong> o físico</td>
+<td><strong>Cómo se guardan</strong> los datos: ficheros, índices</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Independencia lógica:</strong> cambiar el nivel <strong>conceptual</strong> sin tocar las vistas ni los programas.</li>
+<li><strong>Independencia física:</strong> cambiar el nivel <strong>interno</strong> sin tocar el conceptual.</li>
+</ul>
+<p>La <strong>física</strong> es más fácil de conseguir que la lógica.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Modelo de datos</th>
+<th>Estructura</th>
+</tr>
+<tr>
+<td><strong>Jerárquico</strong></td>
+<td>Árbol: cada hijo, un solo padre. IMS de IBM</td>
+</tr>
+<tr>
+<td><strong>En red</strong> (CODASYL)</td>
+<td>Grafo: un hijo puede tener varios padres</td>
+</tr>
+<tr>
+<td><strong>Relacional</strong></td>
+<td><strong>Tablas</strong>. Edgar F. <strong>Codd</strong>, 1970</td>
+</tr>
+<tr>
+<td><strong>Orientado a objetos</strong></td>
+<td>Objetos con datos y métodos</td>
+</tr>
+<tr>
+<td><strong>Objeto-relacional</strong></td>
+<td>Tablas con tipos propios. PostgreSQL, Oracle</td>
+</tr>
+<tr>
+<td><strong>NoSQL</strong></td>
+<td>Clave-valor, documentos, columnas o grafos</td>
+</tr>
+</table></div>
+<h2 id="3-modelo-relacional" class="tema-h2">3 · Modelo relacional</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Término formal</th>
+<th>Equivale a</th>
+</tr>
+<tr>
+<td><strong>Relación</strong></td>
+<td>Tabla</td>
+</tr>
+<tr>
+<td><strong>Tupla</strong></td>
+<td>Fila</td>
+</tr>
+<tr>
+<td><strong>Atributo</strong></td>
+<td>Columna</td>
+</tr>
+<tr>
+<td><strong>Dominio</strong></td>
+<td><strong>Valores válidos</strong> de un atributo</td>
+</tr>
+<tr>
+<td><strong>Grado</strong></td>
+<td>Número de <strong>atributos</strong></td>
+</tr>
+<tr>
+<td><strong>Cardinalidad</strong></td>
+<td>Número de <strong>tuplas</strong></td>
+</tr>
+</table></div>
+<p>En una relación <strong>no hay tuplas repetidas</strong> (en una tabla SQL sin clave sí puede haberlas) y <strong>no importa el orden</strong> de filas ni de columnas. Cada celda tiene <strong>un solo valor</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Clave</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Superclave</strong></td>
+<td><strong>Cualquier conjunto</strong> de atributos que identifica cada tupla</td>
+</tr>
+<tr>
+<td><strong>Candidata</strong></td>
+<td>Superclave <strong>mínima</strong>: no le sobra nada</td>
+</tr>
+<tr>
+<td><strong>Primaria</strong></td>
+<td>La candidata <strong>elegida</strong></td>
+</tr>
+<tr>
+<td><strong>Alternativa</strong></td>
+<td>Las candidatas no elegidas</td>
+</tr>
+<tr>
+<td><strong>Foránea</strong> o ajena</td>
+<td><strong>Referencia la clave primaria de otra tabla</strong> (o de la misma). También puede referenciar una clave única</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Regla de integridad</th>
+<th>Qué exige</th>
+</tr>
+<tr>
+<td><strong>De entidad</strong></td>
+<td>La clave primaria <strong>no puede ser nula</strong></td>
+</tr>
+<tr>
+<td><strong>Referencial</strong></td>
+<td>La clave foránea <strong>coincide con una clave existente</strong> o es <strong>nula</strong></td>
+</tr>
+<tr>
+<td><strong>De dominio</strong></td>
+<td>Cada valor pertenece a su dominio</td>
+</tr>
+</table></div>
+<p><strong>Al borrar una fila referenciada:</strong> <code>NO ACTION</code> o <code>RESTRICT</code> (lo impide), <code>CASCADE</code> (borra también las hijas), <code>SET NULL</code> o <code>SET DEFAULT</code>.</p>
+<p><strong>Álgebra relacional:</strong> <strong>selección</strong> (σ: elige <strong>filas</strong>), <strong>proyección</strong> (π: elige <strong>columnas</strong>), unión, diferencia, producto cartesiano y <strong>reunión</strong> (<em>join</em>).</p>
+<p><strong>Nulo:</strong> valor <strong>desconocido o no aplicable</strong>. No es cero ni una cadena vacía.</p>
+<h2 id="4-las-12-reglas-de-codd" class="tema-h2">4 · Las 12 reglas de Codd</h2>
+<p>Dicen qué debe cumplir un SGBD para ser <strong>relacional</strong>. Son 13, porque hay una <strong>regla 0</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>N.º</th>
+<th>Regla</th>
+<th>Idea</th>
+</tr>
+<tr>
+<td>0</td>
+<td><strong>Fundamental</strong></td>
+<td>Se gestiona solo con sus capacidades relacionales</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Información</strong></td>
+<td>Todo se representa con <strong>valores en tablas</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Acceso garantizado</strong></td>
+<td>Cada dato se alcanza con <strong>tabla + clave primaria + columna</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Valores nulos</strong></td>
+<td>Tratamiento <strong>sistemático</strong>, distinto del cero y del vacío</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Catálogo dinámico en línea</strong></td>
+<td>La descripción también está <strong>en tablas</strong>, para los usuarios autorizados</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sublenguaje completo</strong></td>
+<td>Al menos un lenguaje para todo</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Actualización de vistas</strong></td>
+<td>Las que en teoría se pueden actualizar, se actualizan</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Alto nivel</strong></td>
+<td>Insertar, actualizar y borrar <strong>por conjuntos</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Independencia física</strong></td>
+<td>Cambiar el almacenamiento no afecta</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Independencia lógica</strong></td>
+<td>Cambiar las tablas sin perder información no afecta</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Independencia de la integridad</strong></td>
+<td>Las restricciones están en el <strong>catálogo</strong>, no en los programas</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Independencia de la distribución</strong></td>
+<td>El usuario <strong>no nota</strong> si los datos están repartidos</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>No subversión</strong></td>
+<td>El acceso de bajo nivel <strong>no puede saltarse</strong> la integridad</td>
+</tr>
+</table></div>
+<p><strong>Trampa:</strong> es <strong>in</strong>dependencia de la distribución, no «dependencia».</p>
+<h2 id="5-transacciones-y-acid" class="tema-h2">5 · Transacciones y ACID</h2>
+<p><strong>Transacción:</strong> conjunto de operaciones que se hace <strong>entero o no se hace</strong>. Acaba en <code>COMMIT</code> (confirmar) o <code>ROLLBACK</code> (deshacer).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Propiedad</th>
+<th>Significado</th>
+</tr>
+<tr>
+<td><strong>A</strong>tomicidad</td>
+<td><strong>Todo o nada</strong></td>
+</tr>
+<tr>
+<td><strong>C</strong>onsistencia</td>
+<td>Pasa de un estado <strong>válido</strong> a otro válido</td>
+</tr>
+<tr>
+<td><strong>I</strong>solation, <strong>aislamiento</strong></td>
+<td>Las transacciones simultáneas <strong>no se estorban</strong></td>
+</tr>
+<tr>
+<td><strong>D</strong>urabilidad</td>
+<td>Lo confirmado <strong>no se pierde</strong>, ni con un fallo</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Problema</th>
+<th>Qué ocurre</th>
+</tr>
+<tr>
+<td><strong>Lectura sucia</strong></td>
+<td>Se lee un dato <strong>sin confirmar</strong></td>
+</tr>
+<tr>
+<td><strong>Lectura no repetible</strong></td>
+<td>Se relee una <strong>fila</strong> y <strong>ha cambiado</strong></td>
+</tr>
+<tr>
+<td><strong>Lectura fantasma</strong></td>
+<td>Se repite la consulta y <strong>aparecen o desaparecen filas</strong></td>
+</tr>
+<tr>
+<td>Actualización perdida</td>
+<td>Un cambio pisa a otro</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nivel de aislamiento</th>
+<th>Sucia</th>
+<th>No repetible</th>
+<th>Fantasma</th>
+</tr>
+<tr>
+<td><em>Read uncommitted</em></td>
+<td>Posible</td>
+<td>Posible</td>
+<td>Posible</td>
+</tr>
+<tr>
+<td><strong><em>Read committed</strong></em></td>
+<td><strong>No</strong></td>
+<td>Posible</td>
+<td>Posible</td>
+</tr>
+<tr>
+<td><strong><em>Repeatable read</strong></em></td>
+<td>No</td>
+<td><strong>No</strong></td>
+<td>Posible</td>
+</tr>
+<tr>
+<td><strong><em>Serializable</strong></em></td>
+<td>No</td>
+<td>No</td>
+<td><strong>No</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Son los mínimos del <strong>estándar SQL</strong>; PostgreSQL ya evita los fantasmas en <em>repeatable read</em>.</li>
+<li>A más aislamiento, menos problemas y, normalmente, <strong>menos rendimiento</strong>.</li>
+<li><strong>Bloqueos:</strong> <strong>compartido</strong> (varios leen) y <strong>exclusivo</strong> (uno escribe). <strong>Bloqueo en dos fases (2PL):</strong> primero se piden todos y después se sueltan.</li>
+<li><strong>MVCC:</strong> guarda varias versiones de cada fila; quien lee no bloquea a quien escribe.</li>
+<li><strong>Confirmación en dos fases (2PC):</strong> para transacciones <strong>distribuidas</strong>: preparar y confirmar. <strong>No es lo mismo que 2PL.</strong></li>
+<li><strong>WAL:</strong> el diario se escribe <strong>antes</strong> que los datos. Así se recupera tras un fallo.</li>
+</ul>
+<h2 id="6-objetos-y-componentes-de-un-sgbd-relacional" class="tema-h2">6 · Objetos y componentes de un SGBD relacional</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Objeto</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>Tabla</strong></td>
+<td>Guardar los datos</td>
+</tr>
+<tr>
+<td><strong>Vista</strong></td>
+<td>Consulta guardada con nombre. <strong>No almacena datos</strong></td>
+</tr>
+<tr>
+<td><strong>Vista materializada</strong></td>
+<td><strong>Sí</strong> guarda el resultado; hay que refrescarla</td>
+</tr>
+<tr>
+<td><strong>Índice</strong></td>
+<td>Acelera las búsquedas y <strong>frena las escrituras</strong></td>
+</tr>
+<tr>
+<td><strong>Procedimiento almacenado</strong></td>
+<td>Código en el servidor; se llama a propósito</td>
+</tr>
+<tr>
+<td><strong>Disparador</strong> (<em>trigger</em>)</td>
+<td>Se ejecuta <strong>solo</strong>, cuando ocurre un suceso</td>
+</tr>
+<tr>
+<td><strong>Secuencia</strong></td>
+<td>Genera números</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Índice</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>Árbol B+</strong></td>
+<td>El normal: igualdad y rangos</td>
+</tr>
+<tr>
+<td><strong><em>Hash</strong></em></td>
+<td>Solo igualdad</td>
+</tr>
+<tr>
+<td><strong>Mapa de bits</strong></td>
+<td>Columnas con pocos valores distintos</td>
+</tr>
+<tr>
+<td><strong>Agrupado</strong> (<em>clustered</em>)</td>
+<td>Ordena la propia tabla: <strong>solo uno por tabla</strong></td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>SGBD</th>
+<th>Puerto</th>
+<th>Lenguaje de programación</th>
+</tr>
+<tr>
+<td><strong>Oracle Database</strong></td>
+<td><strong>1521</strong></td>
+<td>PL/SQL</td>
+</tr>
+<tr>
+<td><strong>SQL Server</strong></td>
+<td><strong>1433</strong></td>
+<td>T-SQL</td>
+</tr>
+<tr>
+<td><strong>MySQL</strong> · <strong>MariaDB</strong></td>
+<td><strong>3306</strong></td>
+<td>SQL/PSM</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td><strong>5432</strong></td>
+<td>PL/pgSQL</td>
+</tr>
+<tr>
+<td><strong>SQLite</strong></td>
+<td>Sin servidor: la base es un fichero</td>
+<td>—</td>
+</tr>
+</table></div>
+<p><strong>SQL Server incluye:</strong></p>
+<ul class="tema-lista">
+<li><strong>Machine Learning Services:</strong> ejecutar código de <strong>Python y R</strong> con los datos de la base.</li>
+<li><strong>Integration Services (SSIS):</strong> extraer y cargar datos (ETL).</li>
+<li><strong>Analysis Services (SSAS):</strong> cubos y análisis.</li>
+<li><strong>Reporting Services (SSRS):</strong> informes.</li>
+<li><strong>Replicación:</strong> copiar y sincronizar entre bases de datos.</li>
+</ul>
+<p>La administración y las copias de los SGBD están en el tema IV.2; el diseño y SQL, en el bloque III.</p>
+<h2 id="7-bases-de-datos-orientadas-a-objetos" class="tema-h2">7 · Bases de datos orientadas a objetos</h2>
+<p>Guardan <strong>objetos</strong>, con sus datos y sus métodos, tal como los usa el programa. Evitan el <strong>desajuste de impedancia</strong> (convertir objetos en tablas).</p>
+<p><strong>Características obligatorias</strong> (Manifiesto de Atkinson, 1989):</p>
+<ul class="tema-lista">
+<li><strong>Objetos complejos</strong>, construidos con constructores.</li>
+<li><strong>Identidad de objeto (OID).</strong></li>
+<li>Encapsulación, clases o tipos, <strong>herencia</strong>, <strong>polimorfismo</strong> con enlace dinámico.</li>
+<li><strong>Extensibilidad:</strong> se pueden <strong>crear tipos nuevos</strong>. El conjunto de tipos <strong>no es fijo</strong>.</li>
+<li>Lenguaje computacionalmente completo.</li>
+<li>De SGBD: persistencia, almacenamiento, concurrencia, recuperación y consultas.</li>
+</ul>
+<p><strong>OID (identificador de objeto):</strong></p>
+<ul class="tema-lista">
+<li>Lo <strong>genera el sistema</strong> y es <strong>único</strong>.</li>
+<li><strong>No depende de los valores</strong> de los atributos y <strong>no cambia</strong>.</li>
+<li><strong>No es visible</strong> para el usuario externo.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Constructor</th>
+<th>Orden</th>
+<th>Repetidos</th>
+</tr>
+<tr>
+<td><strong>Conjunto</strong> (<em>set</em>)</td>
+<td>No</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td><strong>Bolsa</strong> (<em>bag</em>)</td>
+<td>No</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><strong>Lista</strong> (<em>list</em>)</td>
+<td><strong>Sí</strong></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong><em>Array</strong></em></td>
+<td>Sí, por posición</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Diccionario</strong></td>
+<td>Pares clave-valor</td>
+<td>Claves únicas</td>
+</tr>
+</table></div>
+<p>Son constructores <strong>de colección</strong>. <strong>Columna no lo es.</strong> El constructor <strong>tupla</strong> o estructura (<em>struct</em>) reúne campos y no es una colección.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Estándar ODMG 3.0</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>ODL</strong></td>
+<td><strong>Definir</strong> los objetos</td>
+</tr>
+<tr>
+<td><strong>OQL</strong></td>
+<td><strong>Consultar</strong> los objetos. Parecido a SQL</td>
+</tr>
+<tr>
+<td><strong>OML</strong></td>
+<td>Manipular, desde el lenguaje (C++, Java o Smalltalk)</td>
+</tr>
+<tr>
+<td>OIF</td>
+<td>Intercambiar</td>
+</tr>
+</table></div>
+<p><strong>Productos:</strong> <strong>Matisse</strong>, ObjectDB, ObjectStore, Versant, GemStone, db4o (abandonado), InterSystems Caché.</p>
+<p><strong>ORM:</strong> no es una base de datos de objetos. Es un programa que traduce objetos a tablas: <strong>Hibernate</strong>, Entity Framework.</p>
+<h2 id="8-nosql-caracteristicas" class="tema-h2">8 · NoSQL: características</h2>
+<p><strong>NoSQL</strong> significa <strong><em>Not only SQL</strong></em>. Reúne bases de datos <strong>no relacionales</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Aspecto</th>
+<th>Relacional</th>
+<th>NoSQL</th>
+</tr>
+<tr>
+<td>Esquema</td>
+<td><strong>Fijo</strong></td>
+<td><strong>Flexible</strong></td>
+</tr>
+<tr>
+<td>Escalado</td>
+<td>Sobre todo <strong>vertical</strong> (una máquina mayor)</td>
+<td><strong>Horizontal</strong> (más máquinas)</td>
+</tr>
+<tr>
+<td>Coherencia</td>
+<td><strong>ACID</strong></td>
+<td>A menudo <strong>BASE</strong>; algunas, como MongoDB, admiten transacciones ACID</td>
+</tr>
+<tr>
+<td>Reuniones (<em>joins</em>)</td>
+<td>Sí</td>
+<td>Pocas o ninguna</td>
+</tr>
+<tr>
+<td>Conviene para</td>
+<td>Datos estructurados y transacciones</td>
+<td>Grandes volúmenes y datos variados</td>
+</tr>
+</table></div>
+<p><strong>BASE:</strong> <strong><em>B</strong>asically <strong>A</strong>vailable</em> (casi siempre disponible), <strong><em>S</strong>oft state</em> (estado que puede cambiar) y <strong><em>E</strong>ventual consistency</em> (<strong>coherencia final</strong>: si cesan los cambios, las copias acaban iguales).</p>
+<p><strong>Teorema CAP (Brewer):</strong> un sistema distribuido solo puede garantizar <strong>dos de tres</strong>:</p>
+<ul class="tema-lista">
+<li><strong>C</strong>, coherencia: todos ven el mismo dato.</li>
+<li><strong>A</strong>, disponibilidad: todo nodo que funciona responde.</li>
+<li><strong>P</strong>, tolerancia a particiones: funciona aunque se corte la red.</li>
+</ul>
+<p>En la práctica, <strong>si hay partición, se elige entre C y A</strong>. La C de CAP <strong>no es</strong> la C de ACID.</p>
+<ul class="tema-lista">
+<li><strong>Fragmentación</strong> (<em>sharding</em>): repartir los datos entre servidores.</li>
+<li><strong>Replicación:</strong> copiar los datos en varios.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Componente de un SGBD NoSQL</th>
+<th>Función</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td><strong>Nodo de datos</strong></td>
+<td>Guarda una parte de los datos</td>
+<td><em>Shard</em> de MongoDB</td>
+</tr>
+<tr>
+<td><strong>Enrutador</strong></td>
+<td>Dirige cada consulta al nodo que toca</td>
+<td><code>mongos</code></td>
+</tr>
+<tr>
+<td><strong>Servidor de configuración</strong></td>
+<td>Guarda qué datos hay en cada nodo</td>
+<td><em>Config servers</em> de MongoDB</td>
+</tr>
+<tr>
+<td><strong>Conjunto de réplicas</strong></td>
+<td>Un nodo <strong>primario</strong> y varios <strong>secundarios</strong></td>
+<td><em>Replica set</em> de MongoDB</td>
+</tr>
+<tr>
+<td><strong>Anillo sin nodo principal</strong></td>
+<td>Todos los nodos son iguales</td>
+<td>Cassandra</td>
+</tr>
+<tr>
+<td><strong>Memoria y ficheros</strong></td>
+<td>Primero se anota y se guarda en memoria; después, a disco</td>
+<td><em>Commit log</em>, <em>memtable</em> y <em>SSTable</em> de Cassandra</td>
+</tr>
+</table></div>
+<h2 id="9-tipos-de-bases-de-datos-nosql" class="tema-h2">9 · Tipos de bases de datos NoSQL</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Cómo guarda</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td><strong>Clave-valor</strong></td>
+<td>Una clave y su valor. La más simple y rápida</td>
+<td><strong>Redis</strong>, <strong>DynamoDB</strong>, Riak, Memcached</td>
+</tr>
+<tr>
+<td><strong>Documental</strong></td>
+<td><strong>Documentos</strong> JSON o BSON</td>
+<td><strong>MongoDB</strong>, <strong>CouchDB</strong>, Firestore</td>
+</tr>
+<tr>
+<td><strong>Columnar</strong> (de columnas anchas)</td>
+<td><strong>Familias de columnas</strong></td>
+<td><strong>Cassandra</strong>, <strong>HBase</strong>, Bigtable</td>
+</tr>
+<tr>
+<td><strong>De grafos</strong></td>
+<td><strong>Nodos y relaciones</strong></td>
+<td><strong>Neo4j</strong>, <strong>JanusGraph</strong>, Amazon Neptune</td>
+</tr>
+</table></div>
+<p>DynamoDB admite también documentos. Otras: <strong>series temporales</strong> (InfluxDB), <strong>búsqueda</strong> (Elasticsearch) y <strong>vectoriales</strong> (Milvus, Pinecone), para IA.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Base de datos</th>
+<th>Lenguaje o acceso</th>
+</tr>
+<tr>
+<td><strong>Neo4j</strong></td>
+<td><strong>Cypher</strong></td>
+</tr>
+<tr>
+<td>JanusGraph</td>
+<td>Gremlin</td>
+</tr>
+<tr>
+<td><strong>Cassandra</strong></td>
+<td><strong>CQL</strong></td>
+</tr>
+<tr>
+<td><strong>MongoDB</strong></td>
+<td>MQL, con sintaxis de JSON</td>
+</tr>
+<tr>
+<td>CouchDB</td>
+<td>HTTP y JSON</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Órdenes: <code>SET</code>, <code>GET</code></td>
+</tr>
+</table></div>
+<p><strong>GQL</strong> es la norma ISO de 2024 para consultar grafos (ISO/IEC 39075), inspirada en Cypher. <strong>SPARQL</strong> consulta datos RDF.</p>
+<pre class="tema-codigo"><code>Cypher:   MATCH (p:Persona)-[:TRABAJA_EN]-&gt;(o:Organismo {nombre: "INAP"}) RETURN p.nombre
+MongoDB:  db.personas.find({ edad: { $gt: 30 } })
+Redis:    SET usuario:1 "Ane"      GET usuario:1</code></pre>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>MongoDB</th>
+<th>Relacional</th>
+</tr>
+<tr>
+<td><strong>Colección</strong></td>
+<td>Tabla</td>
+</tr>
+<tr>
+<td><strong>Documento</strong></td>
+<td>Fila</td>
+</tr>
+<tr>
+<td>Campo</td>
+<td>Columna</td>
+</tr>
+<tr>
+<td><code>_id</code></td>
+<td>Clave primaria</td>
+</tr>
+</table></div>
+<p><strong>Cuál elegir:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Caso</th>
+<th>Tipo</th>
+</tr>
+<tr>
+<td>Caché o sesiones web</td>
+<td>Clave-valor</td>
+</tr>
+<tr>
+<td>Catálogo con fichas variadas</td>
+<td>Documental</td>
+</tr>
+<tr>
+<td>Millones de escrituras de sensores</td>
+<td>Columnar</td>
+</tr>
+<tr>
+<td>Red social, detección de fraude</td>
+<td>Grafos</td>
+</tr>
+<tr>
+<td>Contabilidad o expedientes</td>
+<td>Relacional</td>
+</tr>
+</table></div>
+  </div>
+</article>
