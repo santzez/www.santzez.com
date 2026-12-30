@@ -1,0 +1,394 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.4</div>
+    <h1 class="tema-cabecera__titulo">Orientación a objetos, patrones y UML</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-clases-y-objetos">1 · Clases y objetos</a></li>
+<li><a href="#2-los-cuatro-pilares">2 · Los cuatro pilares</a></li>
+<li><a href="#3-herencia-clases-abstractas-e-interfaces">3 · Herencia, clases abstractas e interfaces</a></li>
+<li><a href="#4-ventajas-e-inconvenientes">4 · Ventajas e inconvenientes</a></li>
+<li><a href="#5-cohesion-y-acoplamiento">5 · Cohesión y acoplamiento</a></li>
+<li><a href="#6-principios-solid-y-grasp">6 · Principios SOLID y GRASP</a></li>
+<li><a href="#7-patrones-de-diseno-gof">7 · Patrones de diseño GoF</a></li>
+<li><a href="#8-uml-diagramas">8 · UML: diagramas</a></li>
+<li><a href="#9-uml-diagrama-de-clases">9 · UML: diagrama de clases</a></li>
+<li><a href="#10-uml-casos-de-uso">10 · UML: casos de uso</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-clases-y-objetos" class="tema-h2">1 · Clases y objetos</h2>
+<ul class="tema-lista">
+<li><strong>Clase:</strong> plantilla que define <strong>atributos</strong> (datos) y <strong>métodos</strong> (operaciones).</li>
+<li><strong>Objeto:</strong> <strong>instancia</strong> de una clase. Tiene <strong>estado, comportamiento e identidad</strong>.</li>
+<li><strong>Mensaje:</strong> petición de un objeto a otro para que ejecute un método.</li>
+<li><strong>Constructor:</strong> código especial que inicializa el objeto al crearlo. No devuelve valor.</li>
+<li><strong>Miembro estático:</strong> pertenece a la clase, no a cada objeto.</li>
+</ul>
+<pre class="tema-codigo"><code>public class Cuenta {
+    private double saldo;              // atributo
+    public Cuenta(double inicial) {    // constructor
+        saldo = inicial;
+    }
+    public void ingresar(double x) {   // método
+        saldo += x;
+    }
+}
+Cuenta c = new Cuenta(100);            // objeto</code></pre>
+<h2 id="2-los-cuatro-pilares" class="tema-h2">2 · Los cuatro pilares</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Pilar</th>
+<th>Idea</th>
+</tr>
+<tr>
+<td><strong>Abstracción</strong></td>
+<td>Quedarse con lo esencial</td>
+</tr>
+<tr>
+<td><strong>Encapsulación</strong></td>
+<td>Ocultar los datos y acceder por métodos</td>
+</tr>
+<tr>
+<td><strong>Herencia</strong></td>
+<td>Una subclase hereda los miembros accesibles de su superclase y añade los suyos</td>
+</tr>
+<tr>
+<td><strong>Polimorfismo</strong></td>
+<td>Una misma llamada actúa de forma distinta según el objeto</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Visibilidad</th>
+<th>UML</th>
+<th>Quién accede (en Java)</th>
+</tr>
+<tr>
+<td><strong>Pública</strong></td>
+<td><code>+</code></td>
+<td>Todos</td>
+</tr>
+<tr>
+<td><strong>Protegida</strong></td>
+<td><code>#</code></td>
+<td>El paquete y las subclases</td>
+</tr>
+<tr>
+<td><strong>De paquete</strong></td>
+<td><code>~</code></td>
+<td>El mismo paquete</td>
+</tr>
+<tr>
+<td><strong>Privada</strong></td>
+<td><code>-</code></td>
+<td>Solo la clase</td>
+</tr>
+</table></div>
+<h2 id="3-herencia-clases-abstractas-e-interfaces" class="tema-h2">3 · Herencia, clases abstractas e interfaces</h2>
+<ul class="tema-lista">
+<li><strong>Clase abstracta:</strong> no se puede instanciar. Puede tener métodos sin implementar. Se hereda con <code>extends</code>.</li>
+<li><strong>Interfaz:</strong> contrato de métodos. Una clase puede <strong>implementar varias</strong>, con <code>implements</code>.</li>
+<li><strong><code>final</code> en Java:</strong> la clase no se hereda y el método no se redefine.</li>
+<li><strong>Herencia múltiple de clases:</strong> la admite C++; Java y C#, no.</li>
+</ul>
+<pre class="tema-codigo"><code>class Coche extends Vehiculo implements Asegurable, Vendible { }</code></pre>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Sobrecarga (<em>overloading</em>)</th>
+<th>Sobrescritura (<em>overriding</em>)</th>
+</tr>
+<tr>
+<td><strong>Dónde</strong></td>
+<td>Normalmente, en la misma clase</td>
+<td>En la <strong>subclase</strong></td>
+</tr>
+<tr>
+<td><strong>Parámetros</strong></td>
+<td><strong>Distintos</strong></td>
+<td><strong>Iguales</strong></td>
+</tr>
+<tr>
+<td><strong>Se decide</strong></td>
+<td>Al compilar</td>
+<td>Al ejecutar</td>
+</tr>
+</table></div>
+<h2 id="4-ventajas-e-inconvenientes" class="tema-h2">4 · Ventajas e inconvenientes</h2>
+<ul class="tema-lista">
+<li><strong>Ventajas:</strong> reutilización, mantenimiento más fácil, modularidad y cercanía al problema real.</li>
+<li><strong>Inconvenientes:</strong> cuesta más aprenderla, puede consumir más recursos y una herencia muy profunda complica el código.</li>
+</ul>
+<h2 id="5-cohesion-y-acoplamiento" class="tema-h2">5 · Cohesión y acoplamiento</h2>
+<p>Se busca <strong>alta cohesión</strong> y <strong>bajo acoplamiento</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Acoplamiento, de peor a mejor</th>
+<th>Qué comparten los módulos</th>
+</tr>
+<tr>
+<td><strong>De contenido</strong></td>
+<td>Uno entra en el interior de otro</td>
+</tr>
+<tr>
+<td><strong>Común</strong></td>
+<td>Una estructura <strong>global</strong> de datos</td>
+</tr>
+<tr>
+<td><strong>Externo</strong></td>
+<td>Un formato o dispositivo externo</td>
+</tr>
+<tr>
+<td><strong>De control</strong></td>
+<td>Un indicador que dice al otro qué hacer</td>
+</tr>
+<tr>
+<td><strong>De estampado</strong></td>
+<td>Una estructura entera, aunque usen solo una parte</td>
+</tr>
+<tr>
+<td><strong>De datos</strong></td>
+<td>Solo los datos necesarios</td>
+</tr>
+</table></div>
+<p><strong>Cohesión, de peor a mejor:</strong> casual, lógica, temporal, de procedimiento, de comunicación, secuencial y <strong>funcional</strong>.</p>
+<h2 id="6-principios-solid-y-grasp" class="tema-h2">6 · Principios SOLID y GRASP</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Letra</th>
+<th>Principio</th>
+<th>Idea</th>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>Responsabilidad única</td>
+<td>Una sola razón para cambiar</td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>Abierto/cerrado</td>
+<td>Abierto a ampliar, cerrado a modificar</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>Sustitución de Liskov</td>
+<td>La subclase puede ocupar el lugar de la superclase</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>Segregación de interfaces</td>
+<td>Mejor varias pequeñas que una grande</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Inversión de dependencias</td>
+<td>Depender de <strong>abstracciones</strong>, no de clases concretas</td>
+</tr>
+</table></div>
+<p><strong>GRASP:</strong> patrones para <strong>asignar responsabilidades</strong>: experto, creador, controlador, bajo acoplamiento, alta cohesión, polimorfismo, fabricación pura, indirección y variaciones protegidas.</p>
+<h2 id="7-patrones-de-diseno-gof" class="tema-h2">7 · Patrones de diseño GoF</h2>
+<p>Son <strong>23</strong>, del libro de Gamma, Helm, Johnson y Vlissides (1994).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Creacionales (5)</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>Abstract Factory</strong></td>
+<td>Crear <strong>familias</strong> de objetos relacionados</td>
+</tr>
+<tr>
+<td><strong>Builder</strong></td>
+<td>Construir un objeto complejo <strong>por pasos</strong></td>
+</tr>
+<tr>
+<td><strong>Factory Method</strong></td>
+<td>Que la subclase decida <strong>qué objeto</strong> crear</td>
+</tr>
+<tr>
+<td><strong>Prototype</strong></td>
+<td><strong>Clonar</strong> un objeto</td>
+</tr>
+<tr>
+<td><strong>Singleton</strong></td>
+<td><strong>Una sola</strong> instancia</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Estructurales (7)</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>Adapter</strong></td>
+<td>Hacer compatibles dos interfaces</td>
+</tr>
+<tr>
+<td><strong>Bridge</strong></td>
+<td>Separar la abstracción de su implementación</td>
+</tr>
+<tr>
+<td><strong>Composite</strong></td>
+<td>Tratar igual un objeto y un grupo, en <strong>árbol</strong></td>
+</tr>
+<tr>
+<td><strong>Decorator</strong></td>
+<td>Añadir funciones a un objeto <strong>de forma dinámica</strong></td>
+</tr>
+<tr>
+<td><strong>Facade</strong></td>
+<td><strong>Una entrada sencilla</strong> a un subsistema</td>
+</tr>
+<tr>
+<td><strong>Flyweight</strong></td>
+<td>Compartir datos entre muchos objetos</td>
+</tr>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>Un <strong>sustituto</strong> que controla el acceso</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>De comportamiento (11)</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>Chain of Responsibility</strong></td>
+<td>Pasar la petición por una cadena</td>
+</tr>
+<tr>
+<td><strong>Command</strong></td>
+<td>Guardar una petición como objeto</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong></td>
+<td>Interpretar una gramática</td>
+</tr>
+<tr>
+<td><strong>Iterator</strong></td>
+<td>Recorrer sin mostrar la estructura interna</td>
+</tr>
+<tr>
+<td><strong>Mediator</strong></td>
+<td>Centralizar la comunicación entre objetos</td>
+</tr>
+<tr>
+<td><strong>Memento</strong></td>
+<td>Guardar y recuperar el estado</td>
+</tr>
+<tr>
+<td><strong>Observer</strong></td>
+<td><strong>Avisar</strong> a varios objetos de un cambio</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>Cambiar el comportamiento según el estado</td>
+</tr>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>Intercambiar algoritmos</td>
+</tr>
+<tr>
+<td><strong>Template Method</strong></td>
+<td>Fijar los pasos y dejar que la subclase concrete algunos</td>
+</tr>
+<tr>
+<td><strong>Visitor</strong></td>
+<td>Añadir operaciones sin cambiar las clases</td>
+</tr>
+</table></div>
+<p><strong>MVC</strong> (modelo, vista, controlador) es un patrón de <strong>arquitectura</strong>, no uno de los 23.</p>
+<h2 id="8-uml-diagramas" class="tema-h2">8 · UML: diagramas</h2>
+<p>UML es un lenguaje <strong>gráfico</strong> para especificar, visualizar, construir y documentar sistemas. Lo mantiene la <strong>OMG</strong>; la versión actual es la <strong>2.5.1</strong>. <strong>No es una metodología</strong> ni un lenguaje de programación. UML 2.5 tiene <strong>14 diagramas</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Estructura (7), parte <strong>estática</strong></th>
+<th>Comportamiento (7), parte <strong>dinámica</strong></th>
+</tr>
+<tr>
+<td>Clases</td>
+<td>Casos de uso</td>
+</tr>
+<tr>
+<td>Objetos</td>
+<td>Actividades</td>
+</tr>
+<tr>
+<td>Componentes</td>
+<td>Máquina de estados</td>
+</tr>
+<tr>
+<td>Despliegue</td>
+<td><strong>Secuencia</strong> (interacción)</td>
+</tr>
+<tr>
+<td>Paquetes</td>
+<td><strong>Comunicación</strong> (interacción)</td>
+</tr>
+<tr>
+<td>Estructura compuesta</td>
+<td><strong>Tiempos</strong> (interacción)</td>
+</tr>
+<tr>
+<td>Perfiles</td>
+<td><strong>Visión global de la interacción</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Secuencia:</strong> mensajes ordenados en el <strong>tiempo</strong>. <strong>Comunicación:</strong> los <strong>enlaces</strong> entre objetos (antes, «colaboración»).</li>
+<li><strong>Despliegue:</strong> el software sobre los <strong>nodos</strong> físicos.</li>
+<li><strong>Métrica v3:</strong> el <strong>diagrama de interacción</strong> detalla un escenario de un caso de uso.</li>
+</ul>
+<h2 id="9-uml-diagrama-de-clases" class="tema-h2">9 · UML: diagrama de clases</h2>
+<p>Una clase es un rectángulo con <strong>tres partes</strong>: nombre, atributos y operaciones. Las dos últimas se pueden omitir.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Relación</th>
+<th>Dibujo</th>
+<th>Significado</th>
+</tr>
+<tr>
+<td><strong>Asociación</strong></td>
+<td>Línea continua</td>
+<td>Relación general</td>
+</tr>
+<tr>
+<td><strong>Agregación</strong></td>
+<td>Rombo <strong>vacío</strong> en el todo</td>
+<td>Todo/parte: la parte <strong>puede existir sola</strong></td>
+</tr>
+<tr>
+<td><strong>Composición</strong></td>
+<td>Rombo <strong>relleno</strong> en el todo</td>
+<td>Todo/parte: la parte <strong>desaparece</strong> con el todo, si sigue unida a él</td>
+</tr>
+<tr>
+<td><strong>Generalización</strong></td>
+<td>Continua, con triángulo vacío hacia la superclase</td>
+<td>«Es un»</td>
+</tr>
+<tr>
+<td><strong>Realización</strong></td>
+<td><strong>Discontinua</strong>, con triángulo vacío hacia la interfaz</td>
+<td>Implementa</td>
+</tr>
+<tr>
+<td><strong>Dependencia</strong></td>
+<td><strong>Discontinua</strong>, con flecha abierta</td>
+<td>«Usa»</td>
+</tr>
+</table></div>
+<p><strong>Multiplicidad:</strong> <code>1</code>, <code>0..1</code>, <code>*</code> (cero o más) y <code>1..*</code>.</p>
+<h2 id="10-uml-casos-de-uso" class="tema-h2">10 · UML: casos de uso</h2>
+<ul class="tema-lista">
+<li><strong>Actor:</strong> papel externo al sistema: una persona u otro sistema.</li>
+<li><strong>Caso de uso:</strong> elipse con una función del sistema.</li>
+<li><strong><code>«include»</code>:</strong> siempre se ejecuta el otro caso. La flecha va del caso base al incluido.</li>
+<li><strong><code>«extend»</code>:</strong> se ejecuta <strong>solo a veces</strong>. La flecha va del que amplía al caso base.</li>
+</ul>
+  </div>
+</article>

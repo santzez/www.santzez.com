@@ -1,0 +1,403 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.9</div>
+    <h1 class="tema-cabecera__titulo">Repositorios, metodologías y pruebas</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-control-de-versiones">1 · Control de versiones</a></li>
+<li><a href="#2-git">2 · Git</a></li>
+<li><a href="#3-plataformas-colaborativas">3 · Plataformas colaborativas</a></li>
+<li><a href="#4-repositorios-de-componentes-y-documentacion">4 · Repositorios de componentes y documentación</a></li>
+<li><a href="#5-metodologias-clasicas">5 · Metodologías clásicas</a></li>
+<li><a href="#6-metodologias-agiles">6 · Metodologías ágiles</a></li>
+<li><a href="#7-integracion-y-entrega-continuas">7 · Integración y entrega continuas</a></li>
+<li><a href="#8-pruebas-tipos-segun-metrica-v3">8 · Pruebas: tipos según Métrica v3</a></li>
+<li><a href="#9-pruebas-tecnicas-y-pruebas-del-sistema">9 · Pruebas: técnicas y pruebas del sistema</a></li>
+<li><a href="#10-herramientas-de-prueba">10 · Herramientas de prueba</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-control-de-versiones" class="tema-h2">1 · Control de versiones</h2>
+<p>Guarda el historial de los cambios y permite trabajar a varias personas.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Idea</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td><strong>Centralizado</strong></td>
+<td>Un servidor guarda el historial</td>
+<td><strong>CVS, Subversion</strong> (SVN)</td>
+</tr>
+<tr>
+<td><strong>Distribuido</strong></td>
+<td>Cada copia (<em>clone</em>) tiene, normalmente, <strong>el historial completo</strong></td>
+<td><strong>Git, Mercurial</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Repositorio:</strong> almacén de archivos e historial. <strong><em>Commit</em>:</strong> <strong>instantánea</strong> guardada en el historial.</li>
+<li><strong>Rama</strong> (<em>branch</em>): línea de trabajo separada. <strong>Fusión</strong> (<em>merge</em>): unir ramas. <strong>Etiqueta</strong> (<em>tag</em>): marca una versión.</li>
+<li><strong>Conflicto:</strong> cambios que Git no puede unir solo, por ejemplo, en las mismas líneas. Hay que resolverlo.</li>
+</ul>
+<h2 id="2-git" class="tema-h2">2 · Git</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Estado</th>
+<th>Significa</th>
+</tr>
+<tr>
+<td><strong>Modified</strong></td>
+<td>Cambiado, sin preparar</td>
+</tr>
+<tr>
+<td><strong>Staged</strong></td>
+<td><strong>Preparado</strong> para el próximo <em>commit</em></td>
+</tr>
+<tr>
+<td><strong>Committed</strong></td>
+<td>Guardado en el repositorio <strong>local</strong></td>
+</tr>
+</table></div>
+<p><strong>Zonas:</strong> directorio de trabajo → área de preparación (<em>index</em>) → repositorio local → repositorio remoto.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><code>git init</code></td>
+<td>Crea un repositorio</td>
+</tr>
+<tr>
+<td><code>git clone &lt;url&gt;</code></td>
+<td>Copia uno remoto con su historial</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>Muestra el estado</td>
+</tr>
+<tr>
+<td><code>git add &lt;archivo&gt;</code></td>
+<td>Prepara los cambios</td>
+</tr>
+<tr>
+<td><strong><code>git commit -m "…"</code></strong></td>
+<td>Guarda la instantánea <strong>en local</strong></td>
+</tr>
+<tr>
+<td><strong><code>git push</code></strong></td>
+<td><strong>Sube</strong> los <em>commits</em> al remoto</td>
+</tr>
+<tr>
+<td><code>git fetch</code></td>
+<td>Descarga, sin integrar</td>
+</tr>
+<tr>
+<td><strong><code>git pull</code></strong></td>
+<td><strong>Descarga e integra</strong> (<em>fetch</em> y <em>merge</em> o <em>rebase</em>)</td>
+</tr>
+<tr>
+<td><code>git switch -c &lt;rama&gt;</code></td>
+<td>Crea una rama y pasa a ella</td>
+</tr>
+<tr>
+<td><code>git merge &lt;rama&gt;</code></td>
+<td>Une la rama a la actual</td>
+</tr>
+<tr>
+<td><code>git rebase &lt;rama&gt;</code></td>
+<td>Reescribe los <em>commits</em> sobre otra base</td>
+</tr>
+<tr>
+<td><code>git stash</code></td>
+<td>Aparta cambios sin guardar</td>
+</tr>
+<tr>
+<td><code>git revert &lt;commit&gt;</code></td>
+<td>Deshace con un <em>commit</em> <strong>nuevo</strong></td>
+</tr>
+<tr>
+<td><code>git reset</code></td>
+<td>Mueve la rama a otro punto; según la opción, cambia también el índice y los archivos</td>
+</tr>
+<tr>
+<td><code>git log</code> / <code>git blame</code></td>
+<td>Historial / autoría de cada línea</td>
+</tr>
+</table></div>
+<p><strong><code>.gitignore</code>:</strong> patrones de archivos que Git debe ignorar. No afecta a los que ya sigue.</p>
+<h2 id="3-plataformas-colaborativas" class="tema-h2">3 · Plataformas colaborativas</h2>
+<p><strong>GitHub, GitLab, Bitbucket, Gitea y Azure DevOps.</strong> Añaden a Git revisión de código, incidencias, wiki y automatización.</p>
+<ul class="tema-lista">
+<li><strong><em>Fork</em>:</strong> copia del repositorio en otra cuenta.</li>
+<li><strong><em>Pull request</strong></em> (GitHub) o <strong><em>merge request</strong></em> (GitLab): <strong>propuesta</strong> para fusionar los cambios de una rama en otra, con revisión.</li>
+<li><strong>GitFlow:</strong> ramas <code>main</code>, <code>develop</code>, <code>feature</code>, <code>release</code> y <code>hotfix</code>. <strong>Trunk-based:</strong> ramas muy cortas y una principal.</li>
+</ul>
+<p><strong>En la Administración:</strong> el <strong>CTT</strong> ofrece soluciones para reutilizar (Ley 40/2015, arts. 157 y 158).</p>
+<h2 id="4-repositorios-de-componentes-y-documentacion" class="tema-h2">4 · Repositorios de componentes y documentación</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Lenguaje</th>
+<th>Gestor o repositorio</th>
+</tr>
+<tr>
+<td><strong>Java</strong></td>
+<td><strong>Maven</strong> (<code>pom.xml</code>) y <strong>Gradle</strong>; Maven Central</td>
+</tr>
+<tr>
+<td><strong>JavaScript</strong></td>
+<td><strong>npm</strong> (<code>package.json</code>)</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><strong>pip</strong>; PyPI</td>
+</tr>
+<tr>
+<td><strong>.NET</strong></td>
+<td>NuGet</td>
+</tr>
+<tr>
+<td><strong>PHP</strong></td>
+<td>Composer</td>
+</tr>
+<tr>
+<td><strong>Varios</strong></td>
+<td><strong>Nexus</strong> y <strong>Artifactory</strong>: repositorios propios</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Generar documentación:</strong> <strong>Javadoc</strong> (Java), <strong>Doxygen</strong> (varios), <strong>Sphinx</strong> (Python) y <strong>Swagger</strong> (API).</li>
+<li><strong>Generar código:</strong> herramientas <strong>CASE</strong>, andamiaje (<em>scaffolding</em>) y asistentes de IA.</li>
+<li><strong>Versión semántica:</strong> <code>MAYOR.MENOR.PARCHE</code>. Cambia la mayor si hay cambios <strong>incompatibles</strong> en la API pública.</li>
+</ul>
+<h2 id="5-metodologias-clasicas" class="tema-h2">5 · Metodologías clásicas</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Modelo</th>
+<th>Idea</th>
+</tr>
+<tr>
+<td><strong>Cascada</strong></td>
+<td>Fases en orden: requisitos, análisis, diseño, código, pruebas y mantenimiento</td>
+</tr>
+<tr>
+<td><strong>En V</strong></td>
+<td>Cada fase tiene su nivel de pruebas</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>Se entrega por partes</td>
+</tr>
+<tr>
+<td><strong>Prototipos</strong></td>
+<td>Se construye una muestra para aclarar los requisitos</td>
+</tr>
+<tr>
+<td><strong>Espiral</strong> (Boehm)</td>
+<td>Vueltas guiadas por el <strong>riesgo</strong></td>
+</tr>
+<tr>
+<td><strong>RUP</strong></td>
+<td>Iterativo, con casos de uso. Fases: inicio, elaboración, construcción y transición</td>
+</tr>
+</table></div>
+<p><strong>Métrica v3:</strong></p>
+<ul class="tema-lista">
+<li><strong>Procesos:</strong> <strong>PSI</strong> (planificación), <strong>EVS, ASI, DSI, CSI e IAS</strong> (viabilidad, análisis, diseño, construcción e implantación) y <strong>MSI</strong> (mantenimiento).</li>
+<li><strong>Interfaces:</strong> gestión de proyectos, seguridad, <strong>gestión de la configuración</strong> y <strong>aseguramiento de la calidad</strong>.</li>
+<li><strong>Manuales de usuario:</strong> los elabora el <strong>equipo de proyecto</strong>, en la construcción (CSI).</li>
+</ul>
+<p><strong>RACI:</strong> <em>Responsible</em> (lo hace), <em>Accountable</em> (rinde cuentas), <em>Consulted</em> e <em>Informed</em>.</p>
+<h2 id="6-metodologias-agiles" class="tema-h2">6 · Metodologías ágiles</h2>
+<p><strong>Manifiesto ágil (2001):</strong> 4 valores y 12 principios. Valora <strong>más</strong> las personas, el software que funciona, la colaboración con el cliente y la respuesta al cambio.</p>
+<p><strong>Scrum (Guía de 2020):</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Elemento</th>
+<th>Qué hay</th>
+</tr>
+<tr>
+<td><strong>Equipo</strong></td>
+<td><strong><em>Product Owner</em>, <em>Scrum Master</em> y <em>Developers</strong></em>; normalmente, 10 personas o menos</td>
+</tr>
+<tr>
+<td><strong>Eventos</strong></td>
+<td><em>Sprint</em>, <em>Planning</em>, <em>Daily</em>, <em>Review</em> y <em>Retrospective</em></td>
+</tr>
+<tr>
+<td><strong>Artefactos</strong></td>
+<td><em>Product Backlog</em>, <em>Sprint Backlog</em> e <em>Increment</em></td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Evento</th>
+<th>Máximo, para un <em>sprint</em> de un mes</th>
+</tr>
+<tr>
+<td><strong><em>Sprint</strong></em></td>
+<td>Un mes</td>
+</tr>
+<tr>
+<td><strong><em>Planning</strong></em></td>
+<td>8 horas</td>
+</tr>
+<tr>
+<td><strong><em>Daily</strong></em></td>
+<td><strong>15 minutos</strong></td>
+</tr>
+<tr>
+<td><strong><em>Review</strong></em></td>
+<td>4 horas</td>
+</tr>
+<tr>
+<td><strong><em>Retrospective</strong></em></td>
+<td>3 horas</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong><em>Product Owner</em>:</strong> ordena el <em>Product Backlog</em> y busca el máximo valor. <strong><em>Scrum Master</em>:</strong> ayuda a aplicar Scrum.</li>
+<li><strong>Kanban:</strong> tablero, flujo continuo y <strong>límite del trabajo en curso</strong>.</li>
+<li><strong>XP</strong> (<em>programación extrema</em>): <strong>programación en parejas</strong>, pruebas primero e integración continua.</li>
+<li><strong>TDD:</strong> prueba que falla, código que la pasa y refactorización.</li>
+</ul>
+<h2 id="7-integracion-y-entrega-continuas" class="tema-h2">7 · Integración y entrega continuas</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Práctica</th>
+<th>Qué se automatiza</th>
+</tr>
+<tr>
+<td><strong>Integración continua</strong> (CI)</td>
+<td>Unir cambios a menudo, <strong>compilar y probar</strong></td>
+</tr>
+<tr>
+<td><strong>Entrega continua</strong> (CD)</td>
+<td>Dejar el software <strong>listo</strong>; el paso a producción <strong>se aprueba</strong></td>
+</tr>
+<tr>
+<td><strong>Despliegue continuo</strong> (CD)</td>
+<td>También el paso a <strong>producción</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Herramientas:</strong> <strong>Jenkins</strong>, GitLab CI/CD, GitHub Actions, Azure Pipelines y CircleCI.</li>
+<li><strong>Calidad del código:</strong> <strong>SonarQube</strong>. <strong>Infraestructura como código:</strong> Terraform y Ansible.</li>
+<li><strong>DevOps:</strong> desarrollo y operaciones trabajan juntos.</li>
+<li><strong>Despliegue azul/verde:</strong> dos entornos y se cambia de uno a otro. <strong>Canario:</strong> primero, a unos pocos usuarios.</li>
+</ul>
+<h2 id="8-pruebas-tipos-segun-metrica-v3" class="tema-h2">8 · Pruebas: tipos según Métrica v3</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo (Métrica v3)</th>
+<th>Qué comprueba</th>
+</tr>
+<tr>
+<td><strong>Unitarias</strong></td>
+<td>Cada <strong>componente</strong> por separado</td>
+</tr>
+<tr>
+<td><strong>De integración</strong></td>
+<td>Que los componentes <strong>interactúan</strong> bien por sus <strong>interfaces</strong></td>
+</tr>
+<tr>
+<td><strong>Del sistema</strong></td>
+<td>El sistema completo</td>
+</tr>
+<tr>
+<td><strong>De implantación</strong></td>
+<td>El funcionamiento en el entorno de operación</td>
+</tr>
+<tr>
+<td><strong>De aceptación</strong></td>
+<td>Que <strong>el usuario</strong> lo da por bueno</td>
+</tr>
+<tr>
+<td><strong>De regresión</strong></td>
+<td>Que un cambio <strong>no estropea</strong> lo que ya funcionaba</td>
+</tr>
+</table></div>
+<p><strong>Alfa:</strong> en el entorno de quien desarrolla. <strong>Beta:</strong> con usuarios, en su propio entorno.</p>
+<h2 id="9-pruebas-tecnicas-y-pruebas-del-sistema" class="tema-h2">9 · Pruebas: técnicas y pruebas del sistema</h2>
+<ul class="tema-lista">
+<li><strong>Caja blanca:</strong> se conoce el <strong>código</strong>. Cobertura de sentencias, ramas y caminos.</li>
+<li><strong>Caja negra:</strong> solo <strong>entradas y salidas</strong>. Clases de equivalencia y <strong>valores límite</strong>.</li>
+<li><strong>Estáticas:</strong> sin ejecutar (revisiones). <strong>Dinámicas:</strong> ejecutando.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Prueba del sistema</th>
+<th>Qué mide</th>
+</tr>
+<tr>
+<td><strong>Rendimiento</strong></td>
+<td>Que los <strong>tiempos de respuesta</strong> cumplen lo especificado</td>
+</tr>
+<tr>
+<td><strong>Volumen</strong></td>
+<td>Con grandes cantidades de datos</td>
+</tr>
+<tr>
+<td><strong>Sobrecarga</strong> (estrés)</td>
+<td>En el límite de los recursos</td>
+</tr>
+<tr>
+<td><strong>Disponibilidad</strong></td>
+<td>Que se recupera tras un fallo sin dañar los datos</td>
+</tr>
+<tr>
+<td><strong>Facilidad de uso</strong></td>
+<td>Que se adapta a los usuarios</td>
+</tr>
+<tr>
+<td><strong>Humo</strong> (<em>smoke</em>)</td>
+<td>Lo básico, antes de seguir</td>
+</tr>
+</table></div>
+<p><strong>Complejidad ciclomática (McCabe):</strong> número de caminos independientes. En un módulo, <strong>decisiones + 1</strong>.</p>
+<h2 id="10-herramientas-de-prueba" class="tema-h2">10 · Herramientas de prueba</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Para</th>
+</tr>
+<tr>
+<td><strong>JUnit</strong>, NUnit, pytest</td>
+<td>Unitarias</td>
+</tr>
+<tr>
+<td><strong>Mockito</strong></td>
+<td>Objetos simulados</td>
+</tr>
+<tr>
+<td><strong>Selenium</strong>, Cypress, Playwright</td>
+<td>Interfaz <strong>web</strong></td>
+</tr>
+<tr>
+<td><strong>Cucumber</strong></td>
+<td>BDD: pruebas en lenguaje natural (<em>Gherkin</em>)</td>
+</tr>
+<tr>
+<td><strong>JMeter</strong>, Gatling</td>
+<td><strong>Carga y estrés</strong></td>
+</tr>
+<tr>
+<td><strong>Postman</strong>, SoapUI</td>
+<td>API y servicios web</td>
+</tr>
+<tr>
+<td><strong>TestLink</strong></td>
+<td>Gestión de casos de prueba</td>
+</tr>
+<tr>
+<td><strong>Avocado</strong></td>
+<td>Pruebas automáticas en Linux</td>
+</tr>
+</table></div>
+<p><strong>OneTrust</strong> no es de pruebas: sirve para gestionar la privacidad.</p>
+  </div>
+</article>

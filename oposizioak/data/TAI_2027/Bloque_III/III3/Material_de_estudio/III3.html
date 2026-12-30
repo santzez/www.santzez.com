@@ -1,0 +1,270 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.3</div>
+    <h1 class="tema-cabecera__titulo">SQL, procedimientos y disparadores</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-sql-y-sus-sublenguajes">1 · SQL y sus sublenguajes</a></li>
+<li><a href="#2-definir-tablas">2 · Definir tablas</a></li>
+<li><a href="#3-manejar-los-datos">3 · Manejar los datos</a></li>
+<li><a href="#4-consultas">4 · Consultas</a></li>
+<li><a href="#5-combinar-tablas">5 · Combinar tablas</a></li>
+<li><a href="#6-permisos-y-vistas">6 · Permisos y vistas</a></li>
+<li><a href="#7-transacciones-y-aislamiento">7 · Transacciones y aislamiento</a></li>
+<li><a href="#8-procedimientos-almacenados-y-funciones">8 · Procedimientos almacenados y funciones</a></li>
+<li><a href="#9-disparadores">9 · Disparadores</a></li>
+<li><a href="#10-funciones-de-texto-de-oracle">10 · Funciones de texto de Oracle</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-sql-y-sus-sublenguajes" class="tema-h2">1 · SQL y sus sublenguajes</h2>
+<p>SQL es un lenguaje <strong>declarativo</strong>: se pide qué datos se quieren, no cómo buscarlos. Es estándar ANSI desde 1986 e ISO desde 1987 (<strong>ISO/IEC 9075</strong>).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Grupo</th>
+<th>Para qué</th>
+<th>Órdenes</th>
+</tr>
+<tr>
+<td><strong>DDL</strong></td>
+<td>Definir la estructura</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td>
+</tr>
+<tr>
+<td><strong>DML</strong></td>
+<td>Manejar los datos</td>
+<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> y <code>SELECT</code></td>
+</tr>
+<tr>
+<td><strong>DCL</strong></td>
+<td>Permisos</td>
+<td><code>GRANT</code>, <code>REVOKE</code> y <code>DENY</code> (SQL Server)</td>
+</tr>
+<tr>
+<td><strong>TCL</strong></td>
+<td>Transacciones</td>
+<td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td>
+</tr>
+</table></div>
+<p>Algunos autores separan <code>SELECT</code> en un grupo propio, <strong>DQL</strong>. El examen de 2024 lo da como DML.</p>
+<h2 id="2-definir-tablas" class="tema-h2">2 · Definir tablas</h2>
+<pre class="tema-codigo"><code>CREATE TABLE empleado (
+  id      INTEGER PRIMARY KEY,
+  nombre  VARCHAR(50) NOT NULL,
+  salario DECIMAL(8,2) CHECK (salario &gt; 0),
+  dpto    INTEGER REFERENCES departamento(id)
+);
+ALTER TABLE empleado ADD email VARCHAR(100);</code></pre>
+<p><strong>Restricciones:</strong> <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, <code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code> y <code>DEFAULT</code>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Borra</th>
+<th>¿<code>WHERE</code>?</th>
+<th>Grupo</th>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Filas</td>
+<td><strong>Sí</strong></td>
+<td>DML</td>
+</tr>
+<tr>
+<td><code>TRUNCATE</code></td>
+<td><strong>Todas</strong> las filas; la tabla sigue</td>
+<td>No</td>
+<td>DDL</td>
+</tr>
+<tr>
+<td><code>DROP</code></td>
+<td>La tabla <strong>entera</strong>, con sus datos</td>
+<td>No</td>
+<td>DDL</td>
+</tr>
+</table></div>
+<p>En Oracle, <code>TRUNCATE</code> <strong>no se puede deshacer</strong> con <code>ROLLBACK</code>.</p>
+<h2 id="3-manejar-los-datos" class="tema-h2">3 · Manejar los datos</h2>
+<pre class="tema-codigo"><code>INSERT INTO empleado (id, nombre, salario) VALUES (1, 'Ane', 2000);
+UPDATE empleado SET salario = salario * 1.02 WHERE dpto = 3;
+DELETE FROM empleado WHERE id = 1;</code></pre>
+<p><strong>Sin <code>WHERE</code>, <code>UPDATE</code> y <code>DELETE</code> afectan a toda la tabla.</strong></p>
+<h2 id="4-consultas" class="tema-h2">4 · Consultas</h2>
+<pre class="tema-codigo"><code>SELECT dpto, COUNT(*), AVG(salario)
+FROM empleado
+WHERE salario &gt; 1000
+GROUP BY dpto
+HAVING COUNT(*) &gt; 5
+ORDER BY dpto DESC;</code></pre>
+<ul class="tema-lista">
+<li><strong>Orden lógico:</strong> <code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code>.</li>
+<li><strong><code>WHERE</code></strong> filtra <strong>filas</strong>; <strong><code>HAVING</code></strong> filtra <strong>grupos</strong>.</li>
+<li><strong>Agregación:</strong> <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code> y <code>MIN</code>. <code>COUNT(*)</code> cuenta filas; <code>COUNT(columna)</code>, las no nulas.</li>
+<li><strong><code>DISTINCT</code>:</strong> quita repetidos.</li>
+<li><strong><code>LIKE</code>:</strong> <code>%</code>, cero o más caracteres; <code>_</code>, <strong>uno</strong>.</li>
+<li><strong><code>BETWEEN a AND b</code>:</strong> incluye los extremos.</li>
+<li><strong>Nulos:</strong> se comparan con <code>IS NULL</code>, no con <code>= NULL</code>.</li>
+</ul>
+<h2 id="5-combinar-tablas" class="tema-h2">5 · Combinar tablas</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Combinación</th>
+<th>Devuelve</th>
+</tr>
+<tr>
+<td><code>INNER JOIN</code></td>
+<td>Solo las filas con pareja</td>
+</tr>
+<tr>
+<td><code>LEFT JOIN</code></td>
+<td>Todas las de la <strong>izquierda</strong>, con nulos si no hay pareja</td>
+</tr>
+<tr>
+<td><code>RIGHT JOIN</code></td>
+<td>Todas las de la derecha</td>
+</tr>
+<tr>
+<td><code>FULL JOIN</code></td>
+<td>Todas las de ambas</td>
+</tr>
+<tr>
+<td><code>CROSS JOIN</code></td>
+<td>Producto cartesiano: filas de A × filas de B</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Conjunto</th>
+<th>Devuelve</th>
+</tr>
+<tr>
+<td><code>UNION</code></td>
+<td>Unión, <strong>sin</strong> repetidos</td>
+</tr>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>Unión, <strong>con</strong> repetidos</td>
+</tr>
+<tr>
+<td><code>INTERSECT</code></td>
+<td>Lo común</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code> (en Oracle, también <code>MINUS</code>, el tradicional)</td>
+<td>Lo de la primera que no está en la segunda</td>
+</tr>
+</table></div>
+<p><strong>Subconsultas:</strong> <code>IN</code>, <code>EXISTS</code>, <code>ANY</code> y <code>ALL</code>.</p>
+<h2 id="6-permisos-y-vistas" class="tema-h2">6 · Permisos y vistas</h2>
+<pre class="tema-codigo"><code>GRANT SELECT, INSERT ON empleado TO ana WITH GRANT OPTION;
+REVOKE INSERT ON empleado FROM ana CASCADE;
+CREATE VIEW caros AS SELECT * FROM empleado WHERE salario &gt; 3000;</code></pre>
+<ul class="tema-lista">
+<li><strong><code>WITH GRANT OPTION</code>:</strong> quien recibe el permiso puede darlo a otros.</li>
+<li><strong><code>DENY</code></strong> (Transact-SQL): prohíbe un permiso, aunque llegue por un grupo. Suele imponerse a <code>GRANT</code>.</li>
+</ul>
+<h2 id="7-transacciones-y-aislamiento" class="tema-h2">7 · Transacciones y aislamiento</h2>
+<ul class="tema-lista">
+<li><strong><code>COMMIT</code></strong> confirma. <strong><code>ROLLBACK</code></strong> deshace todo o hasta un punto. <strong><code>SAVEPOINT</code></strong> marca ese punto.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nivel de aislamiento</th>
+<th>Lectura sucia</th>
+<th>No repetible</th>
+<th>Fantasma</th>
+</tr>
+<tr>
+<td><strong>Read uncommitted</strong></td>
+<td>Posible</td>
+<td>Posible</td>
+<td>Posible</td>
+</tr>
+<tr>
+<td><strong>Read committed</strong></td>
+<td>Evita</td>
+<td>Posible</td>
+<td>Posible</td>
+</tr>
+<tr>
+<td><strong>Repeatable read</strong></td>
+<td>Evita</td>
+<td>Evita</td>
+<td>Posible</td>
+</tr>
+<tr>
+<td><strong>Serializable</strong></td>
+<td>Evita</td>
+<td>Evita</td>
+<td>Evita</td>
+</tr>
+</table></div>
+<p>Son las garantías <strong>mínimas</strong> del estándar. Un producto puede ser más estricto: PostgreSQL evita también los fantasmas en <em>repeatable read</em>.</p>
+<h2 id="8-procedimientos-almacenados-y-funciones" class="tema-h2">8 · Procedimientos almacenados y funciones</h2>
+<p>Programas guardados en la base de datos.</p>
+<ul class="tema-lista">
+<li><strong>Lenguajes:</strong> <strong>PL/SQL</strong> (Oracle), <strong>T-SQL</strong> (SQL Server), <strong>PL/pgSQL</strong> (PostgreSQL). El estándar es <strong>SQL/PSM</strong>.</li>
+<li><strong>Ventajas:</strong> menos tráfico de red, reutilización y seguridad: se puede dar permiso para ejecutarlos sin darlo sobre las tablas.</li>
+<li><strong>Inconveniente:</strong> dependen del producto.</li>
+<li><strong>Parámetros:</strong> <code>IN</code> (entrada), <code>OUT</code> (salida) e <code>INOUT</code> (ambos).</li>
+<li><strong>Función:</strong> devuelve un valor y puede usarse en un <code>SELECT</code>. <strong>Procedimiento:</strong> se llama con <code>CALL</code> o <code>EXEC</code>.</li>
+</ul>
+<p><strong>Cursor:</strong> recorre el resultado fila a fila: <code>DECLARE</code>, <code>OPEN</code>, <code>FETCH</code> y <code>CLOSE</code>.</p>
+<h2 id="9-disparadores" class="tema-h2">9 · Disparadores</h2>
+<p>Un <strong>disparador</strong> (<em>trigger</em>) se ejecuta <strong>solo</strong> cuando ocurre un evento.</p>
+<pre class="tema-codigo"><code>CREATE TRIGGER validar_salario
+BEFORE UPDATE OF salario ON empleado
+FOR EACH ROW
+...</code></pre>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Parte</th>
+<th>Opciones</th>
+</tr>
+<tr>
+<td><strong>Momento</strong></td>
+<td><code>BEFORE</code>, <code>AFTER</code> e <code>INSTEAD OF</code> (típico de las vistas)</td>
+</tr>
+<tr>
+<td><strong>Evento</strong></td>
+<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>; algunos gestores admiten otros</td>
+</tr>
+<tr>
+<td><strong>Alcance</strong></td>
+<td><code>FOR EACH ROW</code> (cada fila) o <code>FOR EACH STATEMENT</code> (una vez)</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Orden de las palabras:</strong> nombre, momento, evento, <code>ON</code> tabla.</li>
+<li><strong>Valores:</strong> <code>OLD</code> y <code>NEW</code>. En SQL Server son las tablas <code>deleted</code> e <code>inserted</code>.</li>
+<li><strong>Si el disparador produce un error no controlado, se cancela</strong> la operación que lo lanzó.</li>
+<li><strong>SQL Server</strong> tiene tres tipos: <strong>DML, DDL y LOGON</strong>. No tiene <code>BEFORE</code>.</li>
+</ul>
+<p><strong>Eventos programados:</strong> se ejecutan por <strong>tiempo</strong>, no por un cambio. MySQL los crea con <code>CREATE EVENT</code>; Oracle usa <code>DBMS_SCHEDULER</code>, y SQL Server, el Agente SQL.</p>
+<h2 id="10-funciones-de-texto-de-oracle" class="tema-h2">10 · Funciones de texto de Oracle</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Función</th>
+<th>Ejemplo</th>
+<th>Resultado</th>
+</tr>
+<tr>
+<td><code>INSTR(texto, busca, desde, vez)</code></td>
+<td><code>INSTR('Corporate Floor','or',3,2)</code></td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>SUBSTR(texto, desde, cuántos)</code></td>
+<td><code>SUBSTR('Oposición',1,3)</code></td>
+<td><code>Opo</code></td>
+</tr>
+<tr>
+<td><code>NVL(valor, otro)</code></td>
+<td><code>NVL(NULL, 0)</code></td>
+<td><code>0</code></td>
+</tr>
+</table></div>
+<p>Las posiciones empiezan en <strong>1</strong>; en <code>INSTR</code>, una negativa busca desde el final. En <code>INSTR</code>, el tercer argumento es desde dónde buscar y el cuarto, qué aparición.</p>
+  </div>
+</article>

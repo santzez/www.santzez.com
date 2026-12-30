@@ -1,0 +1,271 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.1</div>
+    <h1 class="tema-cabecera__titulo">Modelado de datos y normalización</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-fases-del-diseno-de-una-base-de-datos">1 · Fases del diseño de una base de datos</a></li>
+<li><a href="#2-modelo-entidad-relacion">2 · Modelo entidad/relación</a></li>
+<li><a href="#3-relaciones">3 · Relaciones</a></li>
+<li><a href="#4-e-r-extendido">4 · E/R extendido</a></li>
+<li><a href="#5-modelo-relacional">5 · Modelo relacional</a></li>
+<li><a href="#6-del-e-r-a-las-tablas">6 · Del E/R a las tablas</a></li>
+<li><a href="#7-normalizacion">7 · Normalización</a></li>
+<li><a href="#8-diseno-fisico">8 · Diseño físico</a></li>
+<li><a href="#9-anomalias-de-concurrencia">9 · Anomalías de concurrencia</a></li>
+<li><a href="#10-diccionario-y-otras-tecnicas">10 · Diccionario y otras técnicas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-fases-del-diseno-de-una-base-de-datos" class="tema-h2">1 · Fases del diseño de una base de datos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Fase</th>
+<th>Qué se obtiene</th>
+<th>Depende de</th>
+</tr>
+<tr>
+<td><strong>Conceptual</strong></td>
+<td>Modelo entidad/relación (E/R)</td>
+<td>Nada: ni del tipo de base de datos ni del producto</td>
+</tr>
+<tr>
+<td><strong>Lógico</strong></td>
+<td>Tablas, claves y normalización</td>
+<td>Del <strong>tipo</strong> de base de datos (relacional)</td>
+</tr>
+<tr>
+<td><strong>Físico</strong></td>
+<td>Tipos de datos, índices, particiones, espacios</td>
+<td>Del <strong>producto</strong> (Oracle, PostgreSQL…)</td>
+</tr>
+</table></div>
+<p>En Métrica v3, el modelo conceptual y el lógico se hacen en el <strong>análisis</strong> (ASI); el físico, en el <strong>diseño</strong> (DSI).</p>
+<h2 id="2-modelo-entidad-relacion" class="tema-h2">2 · Modelo entidad/relación</h2>
+<p>Lo propuso <strong>Peter Chen</strong> en 1976. El <strong>E/R extendido</strong> añade la generalización, la agregación y otros conceptos.</p>
+<ul class="tema-lista">
+<li><strong>Entidad:</strong> objeto, real o abstracto, del que se quiere guardar información.</li>
+<li><strong>Relación:</strong> asociación entre entidades.</li>
+<li><strong>Atributo:</strong> propiedad de una entidad o de una relación. Se define sobre <strong>un solo dominio</strong>.</li>
+<li><strong>Dominio:</strong> conjunto de valores posibles. Tiene <strong>existencia propia</strong>, aunque no lo use ninguna entidad.</li>
+<li><strong>Ocurrencia:</strong> cada elemento concreto de una entidad.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Elemento</th>
+<th>Dibujo en la notación de Chen</th>
+</tr>
+<tr>
+<td>Entidad fuerte</td>
+<td>Rectángulo</td>
+</tr>
+<tr>
+<td>Entidad <strong>débil</strong></td>
+<td>Rectángulo <strong>doble</strong></td>
+</tr>
+<tr>
+<td>Relación</td>
+<td>Rombo</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td>Elipse</td>
+</tr>
+<tr>
+<td>Atributo <strong>clave</strong></td>
+<td>Nombre <strong>subrayado</strong></td>
+</tr>
+<tr>
+<td>Atributo <strong>multivaluado</strong></td>
+<td>Elipse <strong>doble</strong></td>
+</tr>
+<tr>
+<td>Atributo <strong>derivado</strong></td>
+<td>Elipse <strong>discontinua</strong></td>
+</tr>
+</table></div>
+<p><strong>Tipos de atributo:</strong> simple o compuesto (dirección), de un valor o multivaluado (teléfonos), almacenado o derivado (la edad, desde la fecha de nacimiento).</p>
+<h2 id="3-relaciones" class="tema-h2">3 · Relaciones</h2>
+<ul class="tema-lista">
+<li><strong>Grado:</strong> número de entidades que participan. Unaria o <strong>reflexiva</strong> (1), binaria (2), ternaria (3).</li>
+<li><strong>Tipo de correspondencia:</strong> número <strong>máximo</strong> de ocurrencias: <strong>1:1</strong>, <strong>1:N</strong> o <strong>M:N</strong>.</li>
+<li><strong>Cardinalidad:</strong> número <strong>mínimo y máximo</strong> con que participa cada entidad: (0,1), (1,1), (0,n), (1,n).</li>
+<li><strong>Participación:</strong> <strong>obligatoria</strong> si el mínimo es 1; <strong>opcional</strong> si es 0.</li>
+</ul>
+<p><strong>Entidad débil:</strong> necesita otra.</p>
+<ul class="tema-lista">
+<li><strong>Dependencia en existencia:</strong> desaparece si desaparece la fuerte.</li>
+<li><strong>Dependencia en identificación:</strong> además, usa la clave de la fuerte para identificarse. Ejemplo: el ejemplar 3 del libro 25.</li>
+</ul>
+<h2 id="4-e-r-extendido" class="tema-h2">4 · E/R extendido</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Concepto</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong>Generalización</strong></td>
+<td>Sube: varios <strong>subtipos</strong> forman un <strong>supertipo</strong></td>
+</tr>
+<tr>
+<td><strong>Especialización</strong></td>
+<td>Baja: un supertipo se divide en subtipos, que <strong>heredan</strong> sus atributos y relaciones</td>
+</tr>
+<tr>
+<td><strong>Agregación</strong></td>
+<td>Trata varias entidades y su relación como <strong>una sola entidad</strong></td>
+</tr>
+<tr>
+<td><strong>Asociación</strong></td>
+<td>Relaciona entidades de <strong>dominios independientes</strong> que coinciden de forma puntual</td>
+</tr>
+</table></div>
+<p>Una jerarquía puede ser <strong>total</strong> (todo supertipo es de algún subtipo) o <strong>parcial</strong>, y <strong>exclusiva</strong> (de un solo subtipo) o <strong>solapada</strong>.</p>
+<h2 id="5-modelo-relacional" class="tema-h2">5 · Modelo relacional</h2>
+<p>Lo propuso <strong>Edgar F. Codd</strong> en 1970.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Término formal</th>
+<th>En la práctica</th>
+</tr>
+<tr>
+<td>Relación</td>
+<td>Tabla</td>
+</tr>
+<tr>
+<td>Tupla</td>
+<td>Fila</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td>Columna</td>
+</tr>
+<tr>
+<td><strong>Grado</strong></td>
+<td>Número de <strong>columnas</strong></td>
+</tr>
+<tr>
+<td><strong>Cardinalidad</strong></td>
+<td>Número de <strong>filas</strong></td>
+</tr>
+</table></div>
+<p><strong>Claves:</strong></p>
+<ul class="tema-lista">
+<li><strong>Superclave:</strong> identifica cada fila, aunque le sobren columnas.</li>
+<li><strong>Candidata:</strong> superclave <strong>mínima</strong>.</li>
+<li><strong>Primaria:</strong> la candidata elegida. No admite nulos ni repetidos.</li>
+<li><strong>Alternativa:</strong> cada candidata no elegida.</li>
+<li><strong>Ajena o foránea:</strong> apunta a la clave primaria (o única) de otra tabla o de la misma.</li>
+</ul>
+<p><strong>Reglas de integridad:</strong></p>
+<ul class="tema-lista">
+<li><strong>De entidad:</strong> ninguna parte de la clave primaria puede ser nula.</li>
+<li><strong>Referencial:</strong> la clave ajena tiene un valor que existe o es nula.</li>
+</ul>
+<p><strong>Al borrar o modificar la fila referenciada:</strong> <code>NO ACTION</code> o <code>RESTRICT</code> (lo impiden; <code>NO ACTION</code> puede comprobarlo al final de la transacción), <code>CASCADE</code> (se propaga), <code>SET NULL</code> y <code>SET DEFAULT</code>.</p>
+<h2 id="6-del-e-r-a-las-tablas" class="tema-h2">6 · Del E/R a las tablas</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>En el E/R</th>
+<th>En el modelo relacional</th>
+</tr>
+<tr>
+<td>Entidad</td>
+<td>Una tabla</td>
+</tr>
+<tr>
+<td>Relación <strong>1:N</strong></td>
+<td>La clave del lado 1 pasa al lado <strong>N</strong> como clave ajena</td>
+</tr>
+<tr>
+<td>Relación <strong>M:N</strong></td>
+<td><strong>Tabla nueva</strong> con las dos claves</td>
+</tr>
+<tr>
+<td>Relación <strong>1:1</strong></td>
+<td>Clave ajena única en una de las dos, o una sola tabla</td>
+</tr>
+<tr>
+<td>Atributo multivaluado</td>
+<td>Tabla nueva</td>
+</tr>
+<tr>
+<td>Entidad débil en identificación</td>
+<td>Su clave incluye la de la fuerte</td>
+</tr>
+<tr>
+<td>Generalización</td>
+<td>Una tabla para todo, una por subtipo, o una para el supertipo y otra por subtipo</td>
+</tr>
+</table></div>
+<h2 id="7-normalizacion" class="tema-h2">7 · Normalización</h2>
+<p>Divide las tablas para evitar <strong>redundancias</strong> y <strong>anomalías</strong> al insertar, modificar o borrar.</p>
+<ul class="tema-lista">
+<li><strong>Dependencia funcional X → Y:</strong> a cada valor de X le corresponde <strong>un solo valor</strong> de Y.</li>
+<li><strong>Completa:</strong> Y depende de <strong>toda</strong> X, no de una parte.</li>
+<li><strong>Transitiva:</strong> Z depende de X <strong>a través</strong> de Y.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Forma</th>
+<th>Exige</th>
+</tr>
+<tr>
+<td><strong>1FN</strong></td>
+<td>Valores atómicos, sin grupos repetitivos</td>
+</tr>
+<tr>
+<td><strong>2FN</strong></td>
+<td>1FN y ningún atributo no principal depende de <strong>una parte</strong> de una clave candidata</td>
+</tr>
+<tr>
+<td><strong>3FN</strong></td>
+<td>2FN y sin dependencias <strong>transitivas</strong> de atributos no principales</td>
+</tr>
+<tr>
+<td><strong>FNBC</strong></td>
+<td>Todo determinante identifica la fila completa: es <strong>superclave</strong> (suele decirse «clave candidata»)</td>
+</tr>
+<tr>
+<td><strong>4FN</strong></td>
+<td>Sin dependencias <strong>multivaluadas</strong> no triviales, salvo las que parten de una superclave</td>
+</tr>
+<tr>
+<td><strong>5FN</strong></td>
+<td>Sin dependencias <strong>de reunión</strong> (<em>join</em>) no triviales, salvo las que se deducen de las claves</td>
+</tr>
+</table></div>
+<p><strong>Atributo principal:</strong> el que forma parte de alguna clave candidata.</p>
+<p><strong>Regla para recordar</strong> (no es la definición formal): «cada dato depende de la clave (1FN), de toda la clave (2FN) y de nada más que la clave (3FN)».</p>
+<p>Cada forma incluye las anteriores. Si todas las claves candidatas tienen <strong>una sola columna</strong> y la tabla está en 1FN, ya está en <strong>2FN</strong>.</p>
+<p><strong>Ejemplo.</strong> <code>PEDIDO(num_pedido, cod_producto, nombre_producto, cantidad)</code>, con clave <code>(num_pedido, cod_producto)</code>:</p>
+<ul class="tema-lista">
+<li><code>nombre_producto</code> depende solo de <code>cod_producto</code>: no está en 2FN.</li>
+<li>Solución: <code>LÍNEA(num_pedido, cod_producto, cantidad)</code> y <code>PRODUCTO(cod_producto, nombre_producto)</code>.</li>
+</ul>
+<h2 id="8-diseno-fisico" class="tema-h2">8 · Diseño físico</h2>
+<ul class="tema-lista">
+<li><strong>Desnormalizar:</strong> repetir datos a propósito para leer más deprisa. Aumenta el riesgo de incoherencias.</li>
+<li><strong>Índices:</strong> suelen acelerar las búsquedas, pero añaden trabajo a las escrituras.</li>
+<li><strong>Particionado:</strong> dividir una tabla grande. <strong>Horizontal</strong>, por filas; <strong>vertical</strong>, por columnas.</li>
+<li><strong>Vistas:</strong> consultas con nombre. Las <strong>materializadas</strong> guardan el resultado.</li>
+</ul>
+<h2 id="9-anomalias-de-concurrencia" class="tema-h2">9 · Anomalías de concurrencia</h2>
+<p>No son anomalías de diseño: aparecen al ejecutar transacciones a la vez.</p>
+<ul class="tema-lista">
+<li><strong>Lectura sucia:</strong> leer datos sin confirmar.</li>
+<li><strong>Lectura no repetible:</strong> una fila cambia entre dos lecturas.</li>
+<li><strong>Lectura fantasma:</strong> aparecen o desaparecen filas.</li>
+</ul>
+<p>Los niveles de aislamiento están en el tema III.3.</p>
+<h2 id="10-diccionario-y-otras-tecnicas" class="tema-h2">10 · Diccionario y otras técnicas</h2>
+<ul class="tema-lista">
+<li><strong>Diccionario de datos:</strong> describe cada dato: nombre, tipo, significado y uso.</li>
+<li><strong>DFD</strong> (diagrama de flujo de datos): <strong>procesos, almacenes, entidades externas y flujos</strong>. Modela las funciones, no los datos.</li>
+<li><strong>Diagrama de estructura de datos:</strong> representa registros y sus relaciones.</li>
+<li><strong>Matriz entidad/proceso:</strong> cruza los datos con los procesos que los crean, leen, modifican o borran (CRUD).</li>
+</ul>
+  </div>
+</article>

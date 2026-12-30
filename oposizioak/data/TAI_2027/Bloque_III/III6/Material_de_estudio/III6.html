@@ -1,0 +1,281 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.6</div>
+    <h1 class="tema-cabecera__titulo">Cliente/servidor y servicios web</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-cliente-servidor">1 · Cliente/servidor</a></li>
+<li><a href="#2-capas-y-niveles">2 · Capas y niveles</a></li>
+<li><a href="#3-sistemas-distribuidos">3 · Sistemas distribuidos</a></li>
+<li><a href="#4-soa">4 · SOA</a></li>
+<li><a href="#5-servicios-web-soap">5 · Servicios web SOAP</a></li>
+<li><a href="#6-normas-ws">6 · Normas WS-*</a></li>
+<li><a href="#7-rest">7 · REST</a></li>
+<li><a href="#8-soap-y-rest">8 · SOAP y REST</a></li>
+<li><a href="#9-otras-api">9 · Otras API</a></li>
+<li><a href="#10-mensajeria">10 · Mensajería</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-cliente-servidor" class="tema-h2">1 · Cliente/servidor</h2>
+<ul class="tema-lista">
+<li><strong>Cliente:</strong> <strong>pide</strong> un servicio. <strong>Servidor:</strong> espera peticiones y <strong>responde</strong>.</li>
+<li><strong>Middleware:</strong> software <strong>intermedio</strong> que los comunica: de mensajes, de objetos, de bases de datos o de transacciones.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Cliente</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong>Ligero</strong> (<em>thin</em>)</td>
+<td>Solo la presentación; la lógica está en el servidor</td>
+</tr>
+<tr>
+<td><strong>Pesado</strong> (<em>fat</em>)</td>
+<td>También parte de la lógica</td>
+</tr>
+</table></div>
+<p><strong>Ventajas:</strong> datos centralizados, control y escalabilidad. <strong>Inconvenientes:</strong> el servidor puede ser un punto único de fallo y saturarse.</p>
+<p><strong>Entre iguales</strong> (<em>P2P</em>): cada nodo es cliente y servidor a la vez.</p>
+<h2 id="2-capas-y-niveles" class="tema-h2">2 · Capas y niveles</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Capa</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>Presentación</strong></td>
+<td>La interfaz</td>
+</tr>
+<tr>
+<td><strong>Negocio</strong></td>
+<td>Las reglas</td>
+</tr>
+<tr>
+<td><strong>Datos</strong></td>
+<td>Guardar y recuperar</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Capa</strong> (<em>layer</em>): división <strong>lógica</strong>. <strong>Nivel</strong> (<em>tier</em>): división <strong>física</strong>, en máquinas distintas.</li>
+<li><strong>Dos niveles:</strong> cliente y base de datos. <strong>Tres niveles:</strong> cliente, servidor de aplicaciones y base de datos.</li>
+<li><strong>MVC:</strong> <strong>modelo</strong> (datos y reglas), <strong>vista</strong> (interfaz) y <strong>controlador</strong> (atiende la petición).</li>
+</ul>
+<h2 id="3-sistemas-distribuidos" class="tema-h2">3 · Sistemas distribuidos</h2>
+<p>Varias máquinas que trabajan como <strong>un solo sistema</strong>.</p>
+<ul class="tema-lista">
+<li><strong>Transparencia:</strong> no se nota dónde están los recursos.</li>
+<li><strong>Escalabilidad:</strong> se amplía añadiendo máquinas.</li>
+<li><strong>Concurrencia:</strong> varias procesan a la vez.</li>
+<li><strong>Tolerancia a fallos</strong> y <strong>apertura</strong> (interfaces estándar).</li>
+</ul>
+<p><strong>Escalar:</strong> <strong>vertical</strong>, una máquina más potente; <strong>horizontal</strong>, más máquinas, normalmente con un <strong>balanceador</strong>.</p>
+<p><strong>Llamadas remotas:</strong> <strong>RPC</strong> (procedimientos), <strong>RMI</strong> (objetos Java), <strong>CORBA</strong> (objetos en varios lenguajes, de la OMG) y <strong>gRPC</strong>.</p>
+<h2 id="4-soa" class="tema-h2">4 · SOA</h2>
+<p><strong>Arquitectura orientada a servicios:</strong> la aplicación se compone de servicios reutilizables y poco acoplados.</p>
+<ul class="tema-lista">
+<li><strong>Tres papeles:</strong> <strong>proveedor</strong>, <strong>consumidor</strong> y <strong>registro</strong>.</li>
+<li><strong>ESB</strong> (<em>bus</em> de servicios): conecta, transforma y encamina mensajes.</li>
+<li><strong>Orquestación:</strong> un coordinador dirige (<strong>BPEL</strong>). <strong>Coreografía:</strong> cada servicio sabe qué hacer.</li>
+</ul>
+<h2 id="5-servicios-web-soap" class="tema-h2">5 · Servicios web SOAP</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Pieza</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>SOAP</strong></td>
+<td>Protocolo de <strong>mensajes</strong> en XML</td>
+</tr>
+<tr>
+<td><strong>WSDL</strong></td>
+<td><strong>Describe</strong> el servicio</td>
+</tr>
+<tr>
+<td><strong>UDDI</strong></td>
+<td><strong>Directorio</strong> para publicar y encontrar servicios</td>
+</tr>
+<tr>
+<td><strong>WSIL</strong></td>
+<td><strong>Alternativa</strong> a UDDI: la descripción se busca en el propio servidor</td>
+</tr>
+</table></div>
+<p><strong>SOAP 1.2</strong> es la última versión (W3C). Puede ir sobre HTTP, SMTP u otros.</p>
+<pre class="tema-codigo"><code>&lt;env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope"&gt;
+  &lt;env:Header&gt; … &lt;/env:Header&gt;
+  &lt;env:Body&gt; … &lt;/env:Body&gt;
+&lt;/env:Envelope&gt;</code></pre>
+<ul class="tema-lista">
+<li><strong>Envelope</strong> (sobre): obligatorio. <strong>Header</strong> (cabecera): opcional. <strong>Body</strong> (cuerpo): obligatorio. <strong>Fault</strong>: los errores, dentro del cuerpo.</li>
+<li><strong>Tipo de contenido:</strong> <code>application/soap+xml</code> en la 1.2; <code>text/xml</code> en la 1.1.</li>
+</ul>
+<p><strong>WSDL 2.0:</strong> parte <strong>abstracta</strong> (<code>types</code>, <code>interface</code>) y parte <strong>concreta</strong> (<code>binding</code>, <code>service</code>, <code>endpoint</code>). En la 1.1, <code>interface</code> era <code>portType</code> y <code>endpoint</code> era <code>port</code>.</p>
+<h2 id="6-normas-ws" class="tema-h2">6 · Normas WS-*</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Norma</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>WS-Security</strong></td>
+<td>Firma, cifrado y tokens en el mensaje</td>
+</tr>
+<tr>
+<td><strong>WS-Trust</strong></td>
+<td>Emitir y validar tokens</td>
+</tr>
+<tr>
+<td><strong>WS-SecureConversation</strong></td>
+<td><strong>Contextos de seguridad</strong> y claves derivadas</td>
+</tr>
+<tr>
+<td><strong>WS-Policy</strong></td>
+<td>Requisitos del servicio</td>
+</tr>
+<tr>
+<td><strong>WS-Addressing</strong></td>
+<td>Direcciones dentro del mensaje</td>
+</tr>
+<tr>
+<td><strong>WS-Federation</strong></td>
+<td>Identidad entre organizaciones</td>
+</tr>
+<tr>
+<td><strong>WS-ReliableMessaging</strong></td>
+<td>Entrega fiable</td>
+</tr>
+<tr>
+<td><strong>WS-I</strong></td>
+<td><strong>Organización</strong> que fomentaba la interoperabilidad; no es una norma</td>
+</tr>
+</table></div>
+<p>WS-Policy y WS-Addressing son del <strong>W3C</strong>; las demás de la tabla, de <strong>OASIS</strong> (WS-I acabó integrada en OASIS).</p>
+<h2 id="7-rest" class="tema-h2">7 · REST</h2>
+<p><strong>Estilo de arquitectura</strong>, no un protocolo. Lo definió <strong>Roy Fielding</strong> en su tesis de 2000.</p>
+<ul class="tema-lista">
+<li><strong>Cliente/servidor.</strong></li>
+<li><strong>Sin estado:</strong> cada petición lleva todo lo necesario.</li>
+<li><strong>Con caché.</strong></li>
+<li><strong>Interfaz uniforme:</strong> recursos identificados por <strong>URI</strong>.</li>
+<li><strong>Por capas.</strong></li>
+<li><strong>Código bajo demanda</strong> (opcional).</li>
+</ul>
+<p>Suele usar <strong>HTTP</strong> con <strong>JSON</strong> o XML. <strong>No necesita UDDI.</strong> <strong>HATEOAS:</strong> la respuesta incluye enlaces a las acciones siguientes.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Método</th>
+<th>Acción</th>
+<th>¿Seguro?</th>
+<th>¿Idempotente?</th>
+</tr>
+<tr>
+<td><strong>GET</strong></td>
+<td>Leer</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Procesar datos; a menudo, crear</td>
+<td>No</td>
+<td><strong>No</strong> se garantiza</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Crear o sustituir entero</td>
+<td>No</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td>Cambiar una parte</td>
+<td>No</td>
+<td>No se garantiza</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Borrar</td>
+<td>No</td>
+<td><strong>Sí</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Seguro:</strong> no pretende cambiar nada. <strong>Idempotente:</strong> repetirlo tiene el mismo efecto previsto que hacerlo una vez.</li>
+</ul>
+<h2 id="8-soap-y-rest" class="tema-h2">8 · SOAP y REST</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>SOAP</th>
+<th>REST</th>
+</tr>
+<tr>
+<td><strong>Qué es</strong></td>
+<td>Protocolo</td>
+<td>Estilo</td>
+</tr>
+<tr>
+<td><strong>Formato</strong></td>
+<td>XML</td>
+<td>JSON, XML y otros</td>
+</tr>
+<tr>
+<td><strong>Descripción</strong></td>
+<td>WSDL</td>
+<td>OpenAPI (opcional)</td>
+</tr>
+<tr>
+<td><strong>Seguridad</strong></td>
+<td>WS-Security y TLS</td>
+<td>TLS, OAuth 2.0 y JWT</td>
+</tr>
+<tr>
+<td><strong>Peso</strong></td>
+<td>Mayor</td>
+<td>Menor</td>
+</tr>
+</table></div>
+<h2 id="9-otras-api" class="tema-h2">9 · Otras API</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tecnología</th>
+<th>Clave</th>
+</tr>
+<tr>
+<td><strong>OpenAPI</strong> (antes, Swagger)</td>
+<td>Describe API HTTP en JSON o YAML</td>
+</tr>
+<tr>
+<td><strong>GraphQL</strong></td>
+<td>El cliente pide <strong>los campos exactos</strong>, normalmente en una sola dirección</td>
+</tr>
+<tr>
+<td><strong>gRPC</strong></td>
+<td>Llamadas remotas sobre <strong>HTTP/2</strong>, con <em>Protocol Buffers</em></td>
+</tr>
+<tr>
+<td><strong>WebSocket</strong></td>
+<td>Comunicación en <strong>los dos sentidos</strong> por una conexión abierta</td>
+</tr>
+<tr>
+<td><strong>Webhook</strong></td>
+<td>El servidor <strong>avisa</strong> con una petición HTTP</td>
+</tr>
+<tr>
+<td><strong>OData</strong></td>
+<td>Consultas normalizadas sobre REST</td>
+</tr>
+</table></div>
+<p><strong>Pasarela de API</strong> (<em>API gateway</em>): entrada única que autentica, limita y encamina.</p>
+<h2 id="10-mensajeria" class="tema-h2">10 · Mensajería</h2>
+<ul class="tema-lista">
+<li><strong>Síncrona:</strong> se espera la respuesta. <strong>Asíncrona:</strong> no se espera.</li>
+<li><strong>Cola:</strong> cada mensaje lo procesa <strong>un</strong> consumidor. <strong>Publicación/suscripción:</strong> lo reciben <strong>todos</strong> los suscritos a ese tema.</li>
+<li><strong>Protocolos:</strong> <strong>AMQP</strong> (RabbitMQ), <strong>MQTT</strong> (dispositivos IoT) y <strong>STOMP</strong>. <strong>Kafka</strong> usa un protocolo propio.</li>
+</ul>
+  </div>
+</article>

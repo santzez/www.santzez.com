@@ -1,0 +1,366 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.5</div>
+    <h1 class="tema-cabecera__titulo">Jakarta EE y .NET</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-la-plataforma-java">1 · La plataforma Java</a></li>
+<li><a href="#2-de-java-ee-a-jakarta-ee">2 · De Java EE a Jakarta EE</a></li>
+<li><a href="#3-componentes-de-jakarta-ee">3 · Componentes de Jakarta EE</a></li>
+<li><a href="#4-persistencia-en-java">4 · Persistencia en Java</a></li>
+<li><a href="#5-xml-en-java">5 · XML en Java</a></li>
+<li><a href="#6-la-plataforma-net">6 · La plataforma .NET</a></li>
+<li><a href="#7-ensamblados-y-objetos-de-net">7 · Ensamblados y objetos de .NET</a></li>
+<li><a href="#8-componentes-de-net">8 · Componentes de .NET</a></li>
+<li><a href="#9-seguridad">9 · Seguridad</a></li>
+<li><a href="#10-interfaces-y-equivalencias">10 · Interfaces y equivalencias</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-la-plataforma-java" class="tema-h2">1 · La plataforma Java</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>JVM</strong></td>
+<td>Máquina virtual: ejecuta el <em>bytecode</em> (<code>.class</code>)</td>
+</tr>
+<tr>
+<td><strong>JRE</strong></td>
+<td>JVM y bibliotecas, para <strong>ejecutar</strong></td>
+</tr>
+<tr>
+<td><strong>JDK</strong></td>
+<td>Lo anterior y el compilador <code>javac</code>, para <strong>desarrollar</strong></td>
+</tr>
+<tr>
+<td><strong>JIT</strong></td>
+<td>Compila el <em>bytecode</em> a código máquina <strong>durante la ejecución</strong></td>
+</tr>
+<tr>
+<td><strong>Recolector de basura</strong> (<em>GC</em>)</td>
+<td>Libera la memoria de los objetos que ya no se usan</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Edición</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>Java SE</strong></td>
+<td>Base y escritorio</td>
+</tr>
+<tr>
+<td><strong>Java EE / Jakarta EE</strong></td>
+<td>Aplicaciones de empresa en servidor</td>
+</tr>
+<tr>
+<td><strong>Java ME</strong></td>
+<td>Dispositivos pequeños</td>
+</tr>
+</table></div>
+<p><strong>Empaquetado:</strong> <code>.jar</code> (clases o biblioteca), <strong><code>.war</code></strong> (aplicación <strong>web</strong>) y <strong><code>.ear</code></strong> (aplicación completa, con varios módulos).</p>
+<h2 id="2-de-java-ee-a-jakarta-ee" class="tema-h2">2 · De Java EE a Jakarta EE</h2>
+<ul class="tema-lista">
+<li>Oracle cedió Java EE a la <strong>Fundación Eclipse</strong> en 2017.</li>
+<li>Desde <strong>Jakarta EE 9</strong> los paquetes de la plataforma pasan de <code>javax.*</code> a <strong><code>jakarta.*</code></strong>. Los de Java SE, como <code>javax.sql</code>, no cambian.</li>
+<li>La versión actual es <strong>Jakarta EE 11</strong>, que admite <strong>Java 17 o superior</strong> e incorpora <strong>Jakarta Data</strong>. La 12 está en desarrollo.</li>
+<li><strong>Perfiles:</strong> <em>Platform</em> (completo), <em>Web Profile</em> y <em>Core Profile</em> (microservicios).</li>
+</ul>
+<p>Es una <strong>especificación</strong>: la implementan servidores como <strong>WildFly, GlassFish, Payara, WebLogic, WebSphere/Open Liberty o TomEE</strong>. <strong>Tomcat</strong> es un contenedor web: no implementa la plataforma completa.</p>
+<h2 id="3-componentes-de-jakarta-ee" class="tema-h2">3 · Componentes de Jakarta EE</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Capa</th>
+<th>Tecnología</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>Web</strong></td>
+<td><strong>Servlet</strong></td>
+<td>Clase Java que atiende peticiones HTTP</td>
+</tr>
+<tr>
+<td><strong>Web</strong></td>
+<td><strong>Pages</strong> (JSP)</td>
+<td>HTML con código Java; se convierte en un servlet</td>
+</tr>
+<tr>
+<td><strong>Web</strong></td>
+<td><strong>Faces</strong> (JSF)</td>
+<td>Interfaces por componentes</td>
+</tr>
+<tr>
+<td><strong>Negocio</strong></td>
+<td><strong>Enterprise Beans</strong> (EJB)</td>
+<td>Lógica con transacciones y seguridad</td>
+</tr>
+<tr>
+<td><strong>Negocio</strong></td>
+<td><strong>CDI</strong></td>
+<td>Inyección de dependencias</td>
+</tr>
+<tr>
+<td><strong>Servicios</strong></td>
+<td><strong>RESTful Web Services</strong> (JAX-RS)</td>
+<td>API REST</td>
+</tr>
+<tr>
+<td><strong>Mensajes</strong></td>
+<td><strong>Messaging</strong> (JMS)</td>
+<td>Mensajería desacoplada, sobre todo <strong>asíncrona</strong></td>
+</tr>
+<tr>
+<td><strong>Datos</strong></td>
+<td><strong>Persistence</strong> (JPA)</td>
+<td>Objetos y tablas</td>
+</tr>
+<tr>
+<td><strong>Datos</strong></td>
+<td><strong>Transactions</strong> (JTA)</td>
+<td>Transacciones</td>
+</tr>
+</table></div>
+<p><strong>EJB:</strong></p>
+<ul class="tema-lista">
+<li><strong>De sesión:</strong> <strong><em>stateless</strong></em> (sin estado), <strong><em>stateful</strong></em> (con estado por cliente) y <strong><em>singleton</strong></em> (uno por aplicación).</li>
+<li><strong>Dirigidos por mensajes</strong> (<em>MDB</em>): reciben mensajes asíncronos.</li>
+</ul>
+<h2 id="4-persistencia-en-java" class="tema-h2">4 · Persistencia en Java</h2>
+<p><strong>JDBC:</strong> API para acceder a bases de datos con SQL.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo de controlador JDBC</th>
+<th>Cómo funciona</th>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Puente JDBC-<strong>ODBC</strong></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>API <strong>nativa</strong> del fabricante, en parte Java</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Protocolo de red con <strong><em>middleware</strong></em></td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>Java puro</strong>, directo a la base de datos. Es el habitual</td>
+</tr>
+</table></div>
+<p><strong>JPA</strong> (<em>Jakarta Persistence</em>): especificación de <strong>ORM</strong> (asocia objetos con tablas).</p>
+<ul class="tema-lista">
+<li>Necesita un <strong>proveedor</strong>: <strong>Hibernate</strong> o EclipseLink.</li>
+<li>Normalmente, <strong>entidad</strong> = tabla e <strong>instancia</strong> = fila. Se marca con <code>@Entity</code>, y la clave, con <code>@Id</code> (o <code>@EmbeddedId</code>, si es compuesta).</li>
+<li>Relaciones: <code>@OneToOne</code>, <code>@OneToMany</code>, <code>@ManyToOne</code> y <code>@ManyToMany</code>.</li>
+<li>Su lenguaje de consulta es <strong>JPQL</strong>. El <code>EntityManager</code> gestiona las entidades.</li>
+</ul>
+<h2 id="5-xml-en-java" class="tema-h2">5 · XML en Java</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>API</th>
+<th>Cómo lee el XML</th>
+</tr>
+<tr>
+<td><strong>DOM</strong></td>
+<td>Carga todo el árbol en memoria</td>
+</tr>
+<tr>
+<td><strong>SAX</strong></td>
+<td>Por <strong>eventos</strong>: el analizador empuja (<em>push</em>)</td>
+</tr>
+<tr>
+<td><strong>StAX</strong></td>
+<td>Por eventos, pero <strong>la aplicación pide</strong> (<em>pull</em>)</td>
+</tr>
+<tr>
+<td><strong>JAXB</strong></td>
+<td>Convierte entre XML y objetos</td>
+</tr>
+</table></div>
+<h2 id="6-la-plataforma-net" class="tema-h2">6 · La plataforma .NET</h2>
+<ul class="tema-lista">
+<li>Es <strong>gratuita, multiplataforma y de código abierto</strong>. La mantienen Microsoft y la comunidad.</li>
+<li><strong>.NET Framework:</strong> la versión antigua, solo para Windows (la última es la 4.8.1). <strong>.NET</strong> (antes, .NET Core) es la actual.</li>
+<li><strong>Lenguajes:</strong> <strong>C#, F# y Visual Basic</strong>.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Pieza</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>CLR</strong></td>
+<td>Ejecuta el código: memoria, excepciones y <strong>recolector de basura</strong></td>
+</tr>
+<tr>
+<td><strong>CIL</strong> (antes, MSIL)</td>
+<td>Código <strong>intermedio</strong></td>
+</tr>
+<tr>
+<td><strong>JIT</strong></td>
+<td>De CIL a código máquina</td>
+</tr>
+<tr>
+<td><strong>CTS</strong> / <strong>CLS</strong></td>
+<td>Sistema común de tipos / reglas comunes entre lenguajes</td>
+</tr>
+<tr>
+<td><strong>BCL</strong></td>
+<td>Biblioteca de clases base</td>
+</tr>
+<tr>
+<td><strong>NuGet</strong></td>
+<td><strong>Gestor de paquetes</strong></td>
+</tr>
+<tr>
+<td><strong>MSBuild</strong></td>
+<td>Compila los proyectos</td>
+</tr>
+<tr>
+<td><strong>Kestrel</strong></td>
+<td>Servidor web de ASP.NET Core</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Versión</th>
+<th>Tipo</th>
+<th>Fin del soporte</th>
+</tr>
+<tr>
+<td><strong>.NET 11</strong> (noviembre de 2026)</td>
+<td>STS, dos años</td>
+<td>14-11-2028</td>
+</tr>
+<tr>
+<td><strong>.NET 10</strong> (noviembre de 2025)</td>
+<td><strong>LTS</strong>, tres años</td>
+<td>14-11-2028</td>
+</tr>
+</table></div>
+<p>Sale una versión cada noviembre: las <strong>pares son LTS</strong>; las impares, STS. .NET 8 y .NET 9 ya no tienen soporte.</p>
+<h2 id="7-ensamblados-y-objetos-de-net" class="tema-h2">7 · Ensamblados y objetos de .NET</h2>
+<ul class="tema-lista">
+<li><strong>Ensamblado:</strong> unidad de despliegue. Es un archivo <strong><code>.dll</code></strong> o <strong><code>.exe</code></strong>, con código CIL y un <strong>manifiesto</strong>.</li>
+<li><strong>Solo se carga en memoria si se necesita.</strong></li>
+<li><strong>GAC</strong> (caché global de ensamblados): los comparte entre aplicaciones, solo en <strong>.NET Framework</strong>.</li>
+<li><strong>POCO</strong> (<em>Plain Old CLR Object</em>): clase sencilla que no depende de ningún marco. El glosario de Microsoft la limita a <strong>propiedades o campos públicos</strong>, sin métodos. En Java se llama <strong>POJO</strong>.</li>
+<li><strong><code>async</code> / <code>await</code>:</strong> programación asíncrona. <strong>LINQ:</strong> consultas dentro del lenguaje.</li>
+</ul>
+<h2 id="8-componentes-de-net" class="tema-h2">8 · Componentes de .NET</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tecnología</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>ASP.NET Core</strong></td>
+<td>Aplicaciones y API web</td>
+</tr>
+<tr>
+<td><strong>Razor</strong></td>
+<td><strong>Sintaxis de plantillas</strong>: HTML con C#. Con <code>@</code> se pasa <strong>de HTML a C#</strong>. Las vistas se procesan en el servidor</td>
+</tr>
+<tr>
+<td><strong>Blazor</strong></td>
+<td>Interfaces web con C#, en el servidor o en el navegador (WebAssembly)</td>
+</tr>
+<tr>
+<td><strong>Entity Framework Core</strong></td>
+<td><strong>ORM</strong>: el equivalente a JPA</td>
+</tr>
+<tr>
+<td><strong>ADO.NET</strong></td>
+<td>Acceso a datos con SQL: el equivalente a JDBC</td>
+</tr>
+<tr>
+<td><strong>.NET MAUI</strong></td>
+<td>Aplicaciones nativas para <strong>Android, iOS, macOS y Windows</strong>, con C# y XAML</td>
+</tr>
+<tr>
+<td><strong>WPF</strong> y <strong>Windows Forms</strong></td>
+<td>Escritorio, solo Windows</td>
+</tr>
+<tr>
+<td><strong>SignalR</strong></td>
+<td>Comunicación en tiempo real</td>
+</tr>
+</table></div>
+<h2 id="9-seguridad" class="tema-h2">9 · Seguridad</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Jakarta EE</th>
+<th>.NET</th>
+</tr>
+<tr>
+<td><strong>Autenticación y permisos</strong></td>
+<td>Jakarta Security, Authentication y Authorization</td>
+<td>ASP.NET Core Identity</td>
+</tr>
+<tr>
+<td><strong>En el código</strong></td>
+<td><code>@RolesAllowed</code>, <code>@PermitAll</code>, <code>@DenyAll</code></td>
+<td><code>[Authorize]</code>, <code>[AllowAnonymous]</code></td>
+</tr>
+<tr>
+<td><strong>En la configuración</strong></td>
+<td><code>web.xml</code></td>
+<td>Políticas en <code>Program.cs</code></td>
+</tr>
+<tr>
+<td><strong>Tokens</strong></td>
+<td>JWT, OAuth 2.0 y OpenID Connect</td>
+<td>Los mismos</td>
+</tr>
+</table></div>
+<h2 id="10-interfaces-y-equivalencias" class="tema-h2">10 · Interfaces y equivalencias</h2>
+<ul class="tema-lista">
+<li><strong>Java:</strong> <strong>AWT</strong> (usa los controles del sistema), <strong>Swing</strong> (dibujados por Java) y <strong>JavaFX</strong> (con <strong>FXML</strong>).</li>
+<li><strong>.NET:</strong> Windows Forms, WPF, MAUI y Blazor. <strong>XAML</strong> describe la interfaz.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Java / Jakarta EE</th>
+<th>.NET</th>
+</tr>
+<tr>
+<td>JVM</td>
+<td>CLR</td>
+</tr>
+<tr>
+<td><em>Bytecode</em></td>
+<td>CIL</td>
+</tr>
+<tr>
+<td>JDBC</td>
+<td>ADO.NET</td>
+</tr>
+<tr>
+<td>JPA e Hibernate</td>
+<td>Entity Framework Core y NHibernate</td>
+</tr>
+<tr>
+<td>JSP</td>
+<td>Razor</td>
+</tr>
+<tr>
+<td>Maven Central</td>
+<td>NuGet</td>
+</tr>
+<tr>
+<td><code>.jar</code></td>
+<td><code>.dll</code></td>
+</tr>
+</table></div>
+<p><strong>Bibliotecas de Java:</strong> <strong>Log4j</strong>, <strong>HttpClient</strong> y <strong>Commons IO</strong> son de Apache. <strong>JUnit</strong> y <strong>Mockito</strong> sirven para pruebas y no son de Apache. <strong>Spring</strong> es un marco muy usado, ajeno a Jakarta EE.</p>
+  </div>
+</article>

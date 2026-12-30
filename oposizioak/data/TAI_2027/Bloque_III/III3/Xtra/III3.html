@@ -1,0 +1,145 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.3</div>
+    <h1 class="tema-cabecera__titulo">SQL, procedimientos y disparadores</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-datos-exactos">2. Datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>III.3 · SQL, procedimientos almacenados, eventos y disparadores.</strong> De media salen <strong>2,6 preguntas en la primera parte</strong> [Estimación, exámenes de 2019 a 2025]. Los <strong>disparadores</strong> han salido en los cuatro exámenes ordinarios menos el de 2022, y también en el extraordinario. La sintaxis básica también ayuda con las bases de datos del bloque IV.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Parte</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>Sublenguajes</td>
+<td>DDL, DML, DCL y TCL</td>
+</tr>
+<tr>
+<td>Consultas</td>
+<td><code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code> y <code>JOIN</code></td>
+</tr>
+<tr>
+<td>Transacciones</td>
+<td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code> y aislamiento</td>
+</tr>
+<tr>
+<td>Procedimientos</td>
+<td>PL/SQL, T-SQL y PL/pgSQL</td>
+</tr>
+<tr>
+<td>Disparadores</td>
+<td>Momento, evento y alcance</td>
+</tr>
+</table></div>
+<h2 id="2-datos-exactos" class="tema-h2">2. Datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+</tr>
+<tr>
+<td><strong>ISO/IEC 9075</strong></td>
+<td>Norma de SQL</td>
+</tr>
+<tr>
+<td><strong>4 niveles</strong></td>
+<td>Aislamiento: sin confirmar, confirmada, repetible y serializable</td>
+</tr>
+<tr>
+<td><strong>3 momentos</strong></td>
+<td><code>BEFORE</code>, <code>AFTER</code> e <code>INSTEAD OF</code></td>
+</tr>
+<tr>
+<td><strong>3 eventos</strong></td>
+<td><code>INSERT</code>, <code>UPDATE</code> y <code>DELETE</code>, los habituales</td>
+</tr>
+<tr>
+<td><strong>DML, DDL y LOGON</strong></td>
+<td>Tipos de disparador en SQL Server</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Primera posición de un texto en SQL</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong><code>DELETE</code> vacía filas; <code>TRUNCATE</code> vacía la tabla; <code>DROP</code> se la lleva.</strong></li>
+<li><strong><code>WHERE</code> antes de agrupar; <code>HAVING</code> después.</strong></li>
+<li><strong>Aislamiento: cada escalón del estándar quita un fallo:</strong> sucia, no repetible y fantasma.</li>
+<li><strong>Disparador: nombre, cuándo, qué, dónde.</strong> <code>CREATE TRIGGER t BEFORE UPDATE ON tabla</code>.</li>
+<li><strong><code>GRANT</code> da, <code>REVOKE</code> quita, <code>DENY</code> prohíbe.</strong></li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td><code>UNION</code>: sin repetidos</td>
+<td><code>UNION ALL</code>: con repetidos</td>
+</tr>
+<tr>
+<td><code>COUNT(*)</code>: todas las filas</td>
+<td><code>COUNT(col)</code>: las no nulas</td>
+</tr>
+<tr>
+<td><code>INNER JOIN</code>: solo parejas</td>
+<td><code>LEFT JOIN</code>: toda la izquierda</td>
+</tr>
+<tr>
+<td><code>SAVEPOINT</code>: marca</td>
+<td><code>ROLLBACK</code>: vuelve</td>
+</tr>
+<tr>
+<td><strong>Disparador:</strong> por un evento, como un cambio</td>
+<td><strong>Evento programado:</strong> por tiempo</td>
+</tr>
+<tr>
+<td><strong>Función:</strong> devuelve y va en un <code>SELECT</code></td>
+<td><strong>Procedimiento:</strong> se llama</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>«<code>DELETE</code> borra tablas»:</strong> borra <strong>filas</strong>.</li>
+<li><strong>«<code>TRUNCATE</code> es DML»:</strong> es <strong>DDL</strong>.</li>
+<li><strong>«<code>DROP</code> admite <code>WHERE</code>»:</strong> no.</li>
+<li><strong><code>CREATE NEW TRIGGER</code>, <code>ON TABLE</code> u <code>OF TABLE</code>:</strong> no existen así.</li>
+<li><strong>«El error de un disparador no cancela la operación»:</strong> la <strong>cancela</strong>, si el error no se controla.</li>
+<li><strong>«<em>Repeatable read</em> evita los fantasmas»:</strong> el estándar no lo exige.</li>
+<li><strong><code>columna = NULL</code>:</strong> nunca es verdadero; se usa <code>IS NULL</code>.</li>
+<li><strong>«SQL Server admite <code>BEFORE</code>»:</strong> usa <code>AFTER</code> (o <code>FOR</code>) e <code>INSTEAD OF</code>.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>SQL es declarativo y está normalizado por ANSI e ISO.</li>
+<li>DDL define, DML maneja, DCL da permisos y TCL controla transacciones.</li>
+<li><code>WHERE</code> filtra filas y <code>HAVING</code>, grupos.</li>
+<li>Los <code>JOIN</code> combinan tablas.</li>
+<li><code>COMMIT</code> confirma y <code>ROLLBACK</code> deshace.</li>
+<li>Hay cuatro niveles de aislamiento.</li>
+<li>Los procedimientos almacenados se ejecutan en el servidor.</li>
+<li>Un disparador se activa solo ante un evento.</li>
+<li>Puede actuar antes, después o en lugar de la operación.</li>
+<li>Los eventos programados dependen del reloj.</li>
+</ol>
+  </div>
+</article>

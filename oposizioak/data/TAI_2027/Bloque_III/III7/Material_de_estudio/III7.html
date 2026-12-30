@@ -1,0 +1,375 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">III.7</div>
+    <h1 class="tema-cabecera__titulo">Aplicaciones web: HTML, XML y scripts</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-aplicaciones-web">1 · Aplicaciones web</a></li>
+<li><a href="#2-html">2 · HTML</a></li>
+<li><a href="#3-css-y-diseno-adaptable">3 · CSS y diseño adaptable</a></li>
+<li><a href="#4-xml">4 · XML</a></li>
+<li><a href="#5-derivados-de-xml">5 · Derivados de XML</a></li>
+<li><a href="#6-javascript">6 · JavaScript</a></li>
+<li><a href="#7-bibliotecas-y-marcos">7 · Bibliotecas y marcos</a></li>
+<li><a href="#8-navegadores">8 · Navegadores</a></li>
+<li><a href="#9-desarrollo-multiplataforma">9 · Desarrollo multiplataforma</a></li>
+<li><a href="#10-lenguajes-de-script">10 · Lenguajes de script</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-aplicaciones-web" class="tema-h2">1 · Aplicaciones web</h2>
+<ul class="tema-lista">
+<li><strong>Front-end:</strong> se ejecuta en el <strong>navegador</strong>: HTML, CSS y JavaScript.</li>
+<li><strong>Back-end:</strong> se ejecuta en el <strong>servidor</strong>: PHP, Python, Java, C#, Ruby o Node.js.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Idea</th>
+</tr>
+<tr>
+<td><strong>Estática</strong></td>
+<td>El servidor envía archivos ya hechos</td>
+</tr>
+<tr>
+<td><strong>Dinámica</strong></td>
+<td>El contenido se genera al pedirlo</td>
+</tr>
+<tr>
+<td><strong>SPA</strong> (página única)</td>
+<td>Carga una vez y cambia el contenido con JavaScript</td>
+</tr>
+<tr>
+<td><strong>PWA</strong> (progresiva)</td>
+<td>Se instala y puede funcionar sin conexión, con un <em>service worker</em></td>
+</tr>
+<tr>
+<td><strong>SSR</strong> (en el servidor)</td>
+<td>El HTML llega ya montado</td>
+</tr>
+</table></div>
+<h2 id="2-html" class="tema-h2">2 · HTML</h2>
+<p>Lenguaje de <strong>marcas</strong> (no de programación). Lo mantiene el <strong>WHATWG</strong> como <em>HTML Living Standard</em>.</p>
+<pre class="tema-codigo"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Título&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hola&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul class="tema-lista">
+<li><strong><code>&lt;!DOCTYPE html&gt;</code></strong> va al principio, <strong>antes de <code>&lt;html&gt;</code></strong>.</li>
+<li><strong>Etiquetas semánticas:</strong> <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>section</code>, <code>aside</code> y <code>footer</code>.</li>
+<li><strong>Elementos vacíos, sin cierre:</strong> <code>br</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>link</code> y <code>meta</code>.</li>
+<li><strong>Formularios:</strong> <code>form</code> con <code>action</code> y <code>method</code>; <code>label</code>, <code>input</code>, <code>select</code>, <code>textarea</code> y <code>button</code>.</li>
+<li><strong>Multimedia y dibujo:</strong> <code>audio</code>, <code>video</code>, <code>canvas</code> (con JavaScript) y <code>svg</code> (vectorial).</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Evento</th>
+<th>Cuándo ocurre</th>
+</tr>
+<tr>
+<td><code>onclick</code></td>
+<td>Al hacer clic</td>
+</tr>
+<tr>
+<td><code>onmouseover</code></td>
+<td>Al <strong>poner</strong> el puntero encima</td>
+</tr>
+<tr>
+<td><code>onmouseout</code></td>
+<td>Al <strong>quitarlo</strong></td>
+</tr>
+<tr>
+<td><code>onmousedown</code></td>
+<td>Al pulsar el botón</td>
+</tr>
+<tr>
+<td><code>onchange</code></td>
+<td>Al cambiar el valor</td>
+</tr>
+<tr>
+<td><code>onsubmit</code></td>
+<td>Al enviar el formulario</td>
+</tr>
+<tr>
+<td><code>onload</code></td>
+<td>Al terminar de cargar</td>
+</tr>
+</table></div>
+<h2 id="3-css-y-diseno-adaptable" class="tema-h2">3 · CSS y diseño adaptable</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Selector</th>
+<th>Elige</th>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Los elementos <code>p</code></td>
+</tr>
+<tr>
+<td><code>.aviso</code></td>
+<td>Los de la <strong>clase</strong> <code>aviso</code></td>
+</tr>
+<tr>
+<td><code>#menu</code></td>
+<td>El de <strong>identificador</strong> <code>menu</code></td>
+</tr>
+<tr>
+<td><code>nav a</code></td>
+<td>Los enlaces dentro de <code>nav</code></td>
+</tr>
+<tr>
+<td><code>a:hover</code></td>
+<td>El enlace con el puntero encima</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Prioridad:</strong> estilo en línea &gt; <code>#id</code> &gt; <code>.clase</code> &gt; elemento. <code>!important</code> suele pasar por delante.</li>
+<li><strong>Modelo de caja</strong>, de dentro afuera: contenido, <code>padding</code>, <code>border</code> y <code>margin</code>.</li>
+<li><strong>Maquetación:</strong> <strong>Flexbox</strong> (una dimensión) y <strong>Grid</strong> (dos).</li>
+<li><strong>Adaptable</strong> (<em>responsive</em>): se ajusta a la pantalla con <strong><em>media queries</strong></em>, medidas relativas y <code>&lt;meta name="viewport"&gt;</code>.</li>
+</ul>
+<pre class="tema-codigo"><code>@media (max-width: 600px) { nav { display: none; } }</code></pre>
+<ul class="tema-lista">
+<li><strong>Preprocesadores:</strong> <strong>Sass, Less y Stylus</strong>. <strong>Bootstrap:</strong> biblioteca de estilos y componentes.</li>
+</ul>
+<h2 id="4-xml" class="tema-h2">4 · XML</h2>
+<p>Lenguaje de marcas <strong>extensible</strong>, del <strong>W3C</strong>: cada uno define sus etiquetas.</p>
+<pre class="tema-codigo"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- Esto es un comentario --&gt;
+&lt;libros&gt;
+  &lt;libro id="1"&gt;&lt;titulo&gt;SQL&lt;/titulo&gt;&lt;/libro&gt;
+&lt;/libros&gt;</code></pre>
+<p><strong>Bien formado:</strong></p>
+<ul class="tema-lista">
+<li><strong>Un solo elemento raíz.</strong></li>
+<li>Todas las etiquetas se cierran y se anidan bien.</li>
+<li>Distingue <strong>mayúsculas y minúsculas</strong>.</li>
+<li>Los atributos van <strong>entre comillas</strong>.</li>
+</ul>
+<p><strong>Válido:</strong> bien formado y, además, cumple su <strong>DTD</strong> (así lo define XML 1.0) o su esquema <strong>XSD</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>DTD</th>
+<th>XSD</th>
+</tr>
+<tr>
+<td><strong>Escrito en XML</strong></td>
+<td>No</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><strong>Tipos de datos</strong></td>
+<td>Muy pocos</td>
+<td><strong>Muchos</strong></td>
+</tr>
+</table></div>
+<p><strong>Entidades:</strong> <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;amp;</code>, <code>&amp;quot;</code> y <code>&amp;apos;</code>. <strong>CDATA:</strong> texto que no se analiza.</p>
+<h2 id="5-derivados-de-xml" class="tema-h2">5 · Derivados de XML</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tecnología</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>XSLT</strong></td>
+<td>Transforma XML en otro formato</td>
+</tr>
+<tr>
+<td><strong>XPath</strong></td>
+<td>Localiza nodos</td>
+</tr>
+<tr>
+<td><strong>XQuery</strong></td>
+<td>Consulta XML</td>
+</tr>
+<tr>
+<td><strong>XSL-FO</strong></td>
+<td>Da formato para imprimir</td>
+</tr>
+<tr>
+<td><strong>XLink</strong></td>
+<td>Enlaces entre recursos</td>
+</tr>
+<tr>
+<td><strong>XHTML</strong></td>
+<td>HTML con reglas de XML</td>
+</tr>
+<tr>
+<td><strong>SVG, MathML, RSS</strong></td>
+<td>Gráficos, fórmulas y noticias</td>
+</tr>
+<tr>
+<td><strong>XOP</strong></td>
+<td>Envía datos <strong>binarios</strong> junto al XML, en un <strong>paquete XOP</strong></td>
+</tr>
+<tr>
+<td><strong>UBL</strong></td>
+<td>Documentos de negocio, como facturas</td>
+</tr>
+</table></div>
+<p><strong>XHTML:</strong> etiquetas en <strong>minúscula</strong>, todo <strong>cerrado</strong>, atributos entre comillas, y <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code> presentes. HTML es más flexible.</p>
+<p><strong>JSON:</strong> formato ligero de datos, con objetos <code>{}</code> y listas <code>[]</code>. No admite comentarios.</p>
+<h2 id="6-javascript" class="tema-h2">6 · JavaScript</h2>
+<p>Lenguaje de <strong>script</strong>, interpretado y con <strong>tipado dinámico</strong>. El estándar es <strong>ECMAScript</strong> (ECMA-262). <strong>No tiene relación con Java.</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Declaración</th>
+<th>Alcance</th>
+<th>¿Se puede reasignar?</th>
+</tr>
+<tr>
+<td><code>var</code></td>
+<td>Función</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>let</code></td>
+<td><strong>Bloque</strong></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>const</code></td>
+<td><strong>Bloque</strong></td>
+<td><strong>No</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Una variable declarada con <code>let</code> o <code>var</code> sin valor es <code>undefined</code>.</li>
+<li><strong><code>123 == '123'</code></strong> es <strong><code>true</code></strong> (convierte). <strong><code>123 === '123'</code></strong> es <code>false</code>.</li>
+<li><code>isNaN("hola")</code> es <code>true</code>.</li>
+<li><strong>DOM:</strong> árbol del documento, que JavaScript puede cambiar: <code>document.getElementById("menu")</code>.</li>
+<li><strong>AJAX:</strong> pide datos sin recargar la página, con <code>XMLHttpRequest</code> o <strong><code>fetch</code></strong>.</li>
+<li><strong>Asincronía:</strong> <em>callbacks</em>, <strong>promesas</strong> y <code>async</code>/<code>await</code>.</li>
+<li><strong>TypeScript:</strong> amplía JavaScript con tipos opcionales; se traduce a JavaScript.</li>
+</ul>
+<h2 id="7-bibliotecas-y-marcos" class="tema-h2">7 · Bibliotecas y marcos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Lado</th>
+<th>Tecnología</th>
+</tr>
+<tr>
+<td><strong>Navegador</strong></td>
+<td><strong>React</strong> (biblioteca), <strong>Angular</strong> y <strong>Vue</strong> (marcos), <strong>jQuery</strong> (biblioteca)</td>
+</tr>
+<tr>
+<td><strong>Node.js</strong></td>
+<td>Express y NestJS</td>
+</tr>
+<tr>
+<td><strong>PHP</strong></td>
+<td>Laravel y Symfony</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td>Django y Flask</td>
+</tr>
+<tr>
+<td><strong>Ruby</strong></td>
+<td><strong>Ruby on Rails</strong> (MVC)</td>
+</tr>
+<tr>
+<td><strong>Java</strong></td>
+<td>Spring</td>
+</tr>
+<tr>
+<td><strong>.NET</strong></td>
+<td>ASP.NET Core</td>
+</tr>
+</table></div>
+<p><strong>Node.js:</strong> entorno para ejecutar JavaScript <strong>fuera del navegador</strong>, con el motor <strong>V8</strong>. Su gestor de paquetes es <strong>npm</strong>.</p>
+<p><strong>Gestores de contenidos (CMS):</strong> WordPress, Drupal y Joomla, en PHP.</p>
+<h2 id="8-navegadores" class="tema-h2">8 · Navegadores</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Motor</th>
+<th>Navegadores</th>
+<th>JavaScript</th>
+</tr>
+<tr>
+<td><strong>Blink</strong></td>
+<td>Chrome, Edge y Opera</td>
+<td>V8</td>
+</tr>
+<tr>
+<td><strong>Gecko</strong></td>
+<td><strong>Firefox</strong> (Mozilla)</td>
+<td>SpiderMonkey</td>
+</tr>
+<tr>
+<td><strong>WebKit</strong></td>
+<td>Safari</td>
+<td>JavaScriptCore</td>
+</tr>
+</table></div>
+<p><strong>Almacenamiento:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Mecanismo</th>
+<th>Duración</th>
+<th>¿Se envía al servidor?</th>
+</tr>
+<tr>
+<td><strong>Cookie</strong></td>
+<td>La que se fije</td>
+<td><strong>Sí</strong>, en cada petición que le corresponda</td>
+</tr>
+<tr>
+<td><strong>localStorage</strong></td>
+<td>Hasta que se borre</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>sessionStorage</strong></td>
+<td>Hasta cerrar la pestaña</td>
+<td>No</td>
+</tr>
+</table></div>
+<p><strong>CORS:</strong> el servidor autoriza a otros orígenes. Un <strong>origen</strong> es protocolo, dominio y puerto.</p>
+<h2 id="9-desarrollo-multiplataforma" class="tema-h2">9 · Desarrollo multiplataforma</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo de aplicación</th>
+<th>Ventaja</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td><strong>Nativa</strong></td>
+<td>Más rendimiento y acceso al dispositivo</td>
+<td>Kotlin (Android), Swift (iOS)</td>
+</tr>
+<tr>
+<td><strong>Híbrida</strong></td>
+<td>Tecnología web dentro de una aplicación</td>
+<td>Ionic, Cordova</td>
+</tr>
+<tr>
+<td><strong>Multiplataforma</strong></td>
+<td>Un código para varios sistemas</td>
+<td>Flutter (Dart), React Native, .NET MAUI</td>
+</tr>
+<tr>
+<td><strong>Web</strong></td>
+<td>No necesita instalación</td>
+<td>Cualquier web; una PWA, además, se puede instalar</td>
+</tr>
+</table></div>
+<h2 id="10-lenguajes-de-script" class="tema-h2">10 · Lenguajes de script</h2>
+<p>Suelen ser <strong>interpretados</strong> y sirven para automatizar.</p>
+<ul class="tema-lista">
+<li><strong>Servidor web:</strong> PHP, Python, Ruby, Perl y Node.js.</li>
+<li><strong>Sistema:</strong> Bash y PowerShell.</li>
+<li><strong>CGI:</strong> forma antigua de que el servidor web ejecute un programa por petición.</li>
+<li><strong>WebAssembly:</strong> código <strong>binario</strong> que ejecutan el navegador y otros entornos, compilado desde C, C++ o Rust.</li>
+</ul>
+  </div>
+</article>

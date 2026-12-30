@@ -1,0 +1,793 @@
+{
+  "id": "TAI27_III3",
+  "opeNombre": "TAI 2027",
+  "titulo": "SQL, procedimientos y disparadores",
+  "descripcion": "28 preguntas tipo test con explicación; 13 son de exámenes oficiales del INAP.",
+  "fuente": "Cuestionarios y plantillas definitivas del INAP (preguntas marcadas «Examen») y elaboración propia.",
+  "preguntas": [
+    {
+      "id": "TAI27_III3_001",
+      "opciones": [
+        {
+          "texto": "CREATE TRIGGER Validar_salario BEFORE UPDATE OF Salario ON Empleados",
+          "correcta": true
+        },
+        {
+          "texto": "CREATE NEW TRIGGER BEFORE UPDATE OF Salario ON Empleados",
+          "correcta": false
+        },
+        {
+          "texto": "CREATE TRIGGER Validar_salario IN Empleados BEFORE UPDATE OF Salario",
+          "correcta": false
+        },
+        {
+          "texto": "CREATE TRIGGER Validar_salario BEFORE UPDATE OF Salario OF TABLE Empleados",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Teniendo una base de datos relacional, con una tabla \"Empleados\" con campos {Id, Nombre, Puesto, Salario,....}, indique cuál sería una forma válida de comenzar la creación de un Trigger en ANSI SQL, si lo que se quiere validar es un cambio de valor del campo \"Salario\":",
+      "razonamiento": "El orden es nombre, momento, evento, columna y `ON` tabla. No se usan `NEW`, `OF TABLE` ni `IN`.",
+      "origen": "Examen OEP 2019 · primera parte, pregunta 42",
+      "dificultad": "Media",
+      "tipo": "Sintaxis",
+      "concepto": "Disparadores",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_002",
+      "opciones": [
+        {
+          "texto": "Utilizar la sentencia RECOVERPOINT y así definir un punto de salvaguarda dentro de una transacción.",
+          "correcta": false
+        },
+        {
+          "texto": "Utilizar la sentencia ROLLBACK y así definir un punto de salvaguarda dentro de una transacción",
+          "correcta": false
+        },
+        {
+          "texto": "Usar los comandos GRANT para dar permisos adecuados de administrador DBA sobre las tablas.",
+          "correcta": false
+        },
+        {
+          "texto": "Utilizar la sentencia SAVEPOINT y así definir un punto de salvaguarda dentro de una transacción.",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Si utilizamos el gestor de base de datos Oracle (v.10g), ¿qué podríamos hacer si dentro de una transacción de la base de datos se quiere establecer un punto de recuperación?",
+      "razonamiento": "`SAVEPOINT` crea el punto y `ROLLBACK TO` vuelve a él. `RECOVERPOINT` no existe.",
+      "origen": "Examen OEP 2019 · primera parte, pregunta 43",
+      "dificultad": "Fácil",
+      "tipo": "Orden",
+      "concepto": "Transacciones",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_003",
+      "opciones": [
+        {
+          "texto": "La sentencia UPDATE modifica los valores de un conjunto de registros existentes en una tabla.",
+          "correcta": false
+        },
+        {
+          "texto": "La sentencia INSERT agrega uno o más registros a una tabla en una base de datos relacional.",
+          "correcta": false
+        },
+        {
+          "texto": "Sentencia DELETE sirve para borrar en forma sencilla distintos objetos como por ejemplo base de datos, tablas o índices.",
+          "correcta": true
+        },
+        {
+          "texto": "La sentencia GRANT se utiliza para dar permisos a un usuario.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Con respecto a las sentencias del lenguaje SQL, indique la respuesta INCORRECTA:",
+      "razonamiento": "`DELETE` borra filas. Las bases de datos, tablas e índices se borran con `DROP`.",
+      "origen": "Examen OEP 2020-2022 · primera parte, pregunta 22",
+      "dificultad": "Fácil",
+      "tipo": "Orden",
+      "concepto": "Sublenguajes",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_004",
+      "opciones": [
+        {
+          "texto": "DELETE",
+          "correcta": true
+        },
+        {
+          "texto": "DROP TABLE",
+          "correcta": false
+        },
+        {
+          "texto": "REMOVE",
+          "correcta": false
+        },
+        {
+          "texto": "ERASE",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En SQL, ¿cómo se pueden eliminar los datos en una tabla, pero no la propia definición de la tabla?",
+      "razonamiento": "`DELETE` sin `WHERE` vacía la tabla y conserva su definición. `DROP TABLE` borra todo; las otras dos no existen en SQL.",
+      "origen": "Examen OEP 2020-2022 · primera parte, pregunta 43",
+      "dificultad": "Fácil",
+      "tipo": "Orden",
+      "concepto": "Sublenguajes",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_005",
+      "opciones": [
+        {
+          "texto": "El comando SELECT es un comando DML.",
+          "correcta": true
+        },
+        {
+          "texto": "Permiten crear nuevas bases de datos, añadiendo y eliminando elementos.",
+          "correcta": false
+        },
+        {
+          "texto": "El comando TRUNCATE es un comando DML.",
+          "correcta": false
+        },
+        {
+          "texto": "DML es acrónimo de Data Manager Language.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Referente a los comandos DML del lenguaje SQL, señale la respuesta correcta:",
+      "razonamiento": "`SELECT` se incluye en DML. DML es *Data Manipulation Language*; crear bases de datos y `TRUNCATE` son DDL.",
+      "origen": "Examen OEP 2023-2024 · primera parte, pregunta 37",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Sublenguajes",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_006",
+      "opciones": [
+        {
+          "texto": "Es un comando DCL.",
+          "correcta": false
+        },
+        {
+          "texto": "Puede ser ejecutado por disparadores (triggers).",
+          "correcta": false
+        },
+        {
+          "texto": "Utiliza WHERE para condiciones de filtrado.",
+          "correcta": false
+        },
+        {
+          "texto": "Se utiliza para eliminar la estructura de una tabla junto con cualquier dato almacenado en ella.",
+          "correcta": true
+        }
+      ],
+      "pregunta": "Referente al comando DROP de SQL, es correcto decir:",
+      "razonamiento": "`DROP` es DDL, elimina la estructura y los datos y no admite `WHERE`. Algunos gestores lo permiten en disparadores, con límites.",
+      "origen": "Examen OEP 2023-2024 · primera parte, pregunta 38",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Sublenguajes",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_007",
+      "opciones": [
+        {
+          "texto": "Son procedimientos que se ejecutan o activan cada vez que ocurre un evento determinado sobre una tabla determinada.",
+          "correcta": false
+        },
+        {
+          "texto": "Los eventos que se pueden asociar a la ejecución de un trigger son: INSERT, UPDATE, DELETE.",
+          "correcta": false
+        },
+        {
+          "texto": "Un error durante la ejecución de cualquier trigger no cancela automáticamente la operación que lo disparó, la cancelación hay que programarla.",
+          "correcta": true
+        },
+        {
+          "texto": "Puede decidirse que se activen antes o después de un evento determinado.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Señale la respuesta INCORRECTA referente a los disparadores o triggers de una base de datos:",
+      "razonamiento": "Es la incorrecta: un error no controlado en el disparador cancela la operación que lo lanzó.",
+      "origen": "Examen OEP 2023-2024 · primera parte, pregunta 39",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Disparadores",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_008",
+      "opciones": [
+        {
+          "texto": "TCL.",
+          "correcta": false
+        },
+        {
+          "texto": "DQL.",
+          "correcta": false
+        },
+        {
+          "texto": "DML.",
+          "correcta": false
+        },
+        {
+          "texto": "DCL.",
+          "correcta": true
+        }
+      ],
+      "pregunta": "¿A qué tipo de comandos SQL pertenece la instrucción DENY en Transact-SQL?",
+      "razonamiento": "`DENY` niega un permiso: es control de datos, como `GRANT` y `REVOKE`.",
+      "origen": "Examen OEP 2025 · primera parte, pregunta 42",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Permisos",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_009",
+      "opciones": [
+        {
+          "texto": "SAVEPOINT",
+          "correcta": false
+        },
+        {
+          "texto": "DELETE",
+          "correcta": false
+        },
+        {
+          "texto": "ROLLBACK",
+          "correcta": true
+        },
+        {
+          "texto": "RETURNBACK",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En SQL, si se quiere restituir todas las modificaciones de datos realizadas desde el inicio de una transacción, o desde un punto de retorno, se debe usar la sentencia:",
+      "razonamiento": "`ROLLBACK` deshace la transacción o vuelve hasta un punto guardado con `SAVEPOINT`.",
+      "origen": "Examen OEP 2025 · primera parte, pregunta 43",
+      "dificultad": "Fácil",
+      "tipo": "Orden",
+      "concepto": "Transacciones",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_010",
+      "opciones": [
+        {
+          "texto": "CREATE TRIGGER Validar_cambio BEFORE UPDATE OF TABLE Departamento",
+          "correcta": false
+        },
+        {
+          "texto": "CREATE TRIGGER Validar_cambio BEFORE UPDATE ON Departamento",
+          "correcta": true
+        },
+        {
+          "texto": "CREATE TRIGGER Validar_cambio ON TABLE Departamento BEFORE UPDATE",
+          "correcta": false
+        },
+        {
+          "texto": "CREATE NEW TRIGGER Validar_cambio OF Departamento BEFORE UPDATE",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En una base de datos relacional existe una tabla \"Departamento\". Si lo que se quiere validar es un cambio antes del evento, indique cuál sería una forma válida de comenzar la creación de un Trigger en el estándar ANSI SQL:",
+      "razonamiento": "Momento, evento y `ON` tabla, en ese orden. No se escribe `TABLE` ni `NEW`.",
+      "origen": "Examen OEP 2025 · primera parte, pregunta 44",
+      "dificultad": "Media",
+      "tipo": "Sintaxis",
+      "concepto": "Disparadores",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_011",
+      "opciones": [
+        {
+          "texto": "DML, DMC y AFTER.",
+          "correcta": false
+        },
+        {
+          "texto": "DML, DMZ y FTL.",
+          "correcta": false
+        },
+        {
+          "texto": "DML, DDL y EXTENDS.",
+          "correcta": false
+        },
+        {
+          "texto": "DML, DDL y LOGON.",
+          "correcta": true
+        }
+      ],
+      "pregunta": "¿Qué tipos de disparadores o triggers contempla SQL Server?",
+      "razonamiento": "DML, por cambios en los datos; DDL, por cambios en la estructura, y LOGON, al iniciar sesión.",
+      "origen": "Examen OEP 2025 extraordinario · primera parte, pregunta 38",
+      "dificultad": "Media",
+      "tipo": "Dato",
+      "concepto": "Disparadores",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_012",
+      "opciones": [
+        {
+          "texto": "La lectura confirmada no protege contra la lectura sucia, ni contra la lectura no repetible, ni contra la lectura fantasma.",
+          "correcta": false
+        },
+        {
+          "texto": "La lectura no confirmada protege contra la lectura sucia, pero no contra la lectura no repetible, ni contra la lectura fantasma.",
+          "correcta": false
+        },
+        {
+          "texto": "La lectura repetible protege contra la lectura sucia y la lectura no repetible, pero no contra la lectura fantasma.",
+          "correcta": true
+        },
+        {
+          "texto": "Serializable protege contra la lectura sucia y la lectura fantasma, pero no contra la lectura no repetible.",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En relación a los niveles de aislamiento de transacción que se definen mediante ANSI SQL, indique cuál de las siguientes sentencias es correcta:",
+      "razonamiento": "En el estándar, repeatable read evita la sucia y la no repetible. La no confirmada no evita ninguna; la confirmada evita la sucia, y serializable, las tres.",
+      "origen": "Examen OEP 2025 extraordinario · primera parte, pregunta 39",
+      "dificultad": "Difícil",
+      "tipo": "Concepto",
+      "concepto": "Aislamiento",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_III3_013",
+      "opciones": [
+        {
+          "texto": "2",
+          "correcta": false
+        },
+        {
+          "texto": "14",
+          "correcta": true
+        },
+        {
+          "texto": "13",
+          "correcta": false
+        },
+        {
+          "texto": "5",
+          "correcta": false
+        }
+      ],
+      "pregunta": "En el sistema gestor de base de datos Oracle, indique qué valor numérico devolverá la ejecución de la siguiente sentencia: SELECT INSTR('Corporate Floor','or', 3, 2) \"Prueba\" FROM DUAL;",
+      "razonamiento": "Busca «or» desde la posición 3 y devuelve la segunda aparición: la primera está en la 5 y la segunda, en la 14.",
+      "origen": "Examen OEP 2025 extraordinario · primera parte, pregunta 40",
+      "dificultad": "Difícil",
+      "tipo": "Cálculo",
+      "concepto": "Funciones de Oracle",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "TAI27_III3_014",
+      "opciones": [
+        {
+          "texto": "`WHERE`",
+          "correcta": false
+        },
+        {
+          "texto": "`HAVING`",
+          "correcta": true
+        },
+        {
+          "texto": "`DISTINCT`",
+          "correcta": false
+        },
+        {
+          "texto": "`ORDER BY`",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué cláusula filtra los grupos formados por GROUP BY?",
+      "razonamiento": "`WHERE` filtra las filas antes de agrupar.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Sintaxis",
+      "concepto": "Consultas",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_015",
+      "opciones": [
+        {
+          "texto": "`INNER JOIN`",
+          "correcta": false
+        },
+        {
+          "texto": "`LEFT JOIN`",
+          "correcta": true
+        },
+        {
+          "texto": "`CROSS JOIN`",
+          "correcta": false
+        },
+        {
+          "texto": "`INTERSECT`",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Se quieren todos los departamentos, también los que no tienen empleados. ¿Qué se usa? `FROM departamento d … empleado e ON e.dpto = d.id`",
+      "razonamiento": "Mantiene todas las filas de la izquierda y pone nulos donde no hay pareja.",
+      "origen": "Elaboración propia",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Combinar tablas",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_016",
+      "opciones": [
+        {
+          "texto": "20",
+          "correcta": true
+        },
+        {
+          "texto": "5",
+          "correcta": false
+        },
+        {
+          "texto": "4",
+          "correcta": false
+        },
+        {
+          "texto": "9",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Cuántas filas devuelve un CROSS JOIN entre una tabla de 5 filas y otra de 4?",
+      "razonamiento": "Es el producto cartesiano: 5 × 4.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Cálculo",
+      "concepto": "Combinar tablas",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_017",
+      "opciones": [
+        {
+          "texto": "`WHERE NOT dpto`",
+          "correcta": false
+        },
+        {
+          "texto": "`WHERE dpto = NULL`",
+          "correcta": false
+        },
+        {
+          "texto": "`WHERE dpto LIKE NULL`",
+          "correcta": false
+        },
+        {
+          "texto": "`WHERE dpto IS NULL`",
+          "correcta": true
+        }
+      ],
+      "pregunta": "¿Cómo se buscan los empleados sin departamento asignado?",
+      "razonamiento": "Comparar con `= NULL` da «desconocido», así que no devuelve filas.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Sintaxis",
+      "concepto": "Consultas",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_018",
+      "opciones": [
+        {
+          "texto": "Las filas ordenadas por la clave",
+          "correcta": false
+        },
+        {
+          "texto": "Las filas sin duplicados",
+          "correcta": true
+        },
+        {
+          "texto": "Las filas con sus duplicados",
+          "correcta": false
+        },
+        {
+          "texto": "Solo las filas comunes",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué devuelve UNION frente a UNION ALL?",
+      "razonamiento": "`UNION ALL` conserva los repetidos y suele ser más rápido. Lo común es `INTERSECT`.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Combinar tablas",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_019",
+      "opciones": [
+        {
+          "texto": "`LIKE '%a%'`",
+          "correcta": false
+        },
+        {
+          "texto": "`LIKE 'a_%'`",
+          "correcta": false
+        },
+        {
+          "texto": "`LIKE '_a%'`",
+          "correcta": true
+        },
+        {
+          "texto": "`LIKE '*a'`",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué patrón encuentra los nombres cuya segunda letra es «a»?",
+      "razonamiento": "`_` es un carácter exacto y `%`, cualquier número de caracteres.",
+      "origen": "Elaboración propia",
+      "dificultad": "Media",
+      "tipo": "Sintaxis",
+      "concepto": "Consultas",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_020",
+      "opciones": [
+        {
+          "texto": "Conceder a otros el permiso recibido",
+          "correcta": true
+        },
+        {
+          "texto": "Retirar permisos a otros usuarios",
+          "correcta": false
+        },
+        {
+          "texto": "Ver la contraseña del administrador",
+          "correcta": false
+        },
+        {
+          "texto": "Ejecutar órdenes sin transacción",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué permite WITH GRANT OPTION?",
+      "razonamiento": "Se añade al final de `GRANT`.",
+      "origen": "Elaboración propia",
+      "dificultad": "Media",
+      "tipo": "Orden",
+      "concepto": "Permisos",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_021",
+      "opciones": [
+        {
+          "texto": "Read committed",
+          "correcta": false
+        },
+        {
+          "texto": "Repeatable read",
+          "correcta": false
+        },
+        {
+          "texto": "Serializable",
+          "correcta": true
+        },
+        {
+          "texto": "Read uncommitted",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Según el estándar SQL, ¿qué nivel de aislamiento debe evitar los tres fenómenos: lectura sucia, no repetible y fantasma?",
+      "razonamiento": "Es el más estricto. Algunos gestores, como PostgreSQL, evitan los fantasmas ya en *repeatable read*.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Aislamiento",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_022",
+      "opciones": [
+        {
+          "texto": "Antes de la operación",
+          "correcta": false
+        },
+        {
+          "texto": "Después de la operación",
+          "correcta": false
+        },
+        {
+          "texto": "Al iniciar sesión",
+          "correcta": false
+        },
+        {
+          "texto": "En lugar de la operación",
+          "correcta": true
+        }
+      ],
+      "pregunta": "¿Cuándo se ejecuta un disparador INSTEAD OF?",
+      "razonamiento": "Es típico de las vistas que no se pueden modificar directamente.",
+      "origen": "Elaboración propia",
+      "dificultad": "Media",
+      "tipo": "Concepto",
+      "concepto": "Disparadores",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_023",
+      "opciones": [
+        {
+          "texto": "Diez",
+          "correcta": false
+        },
+        {
+          "texto": "Una",
+          "correcta": true
+        },
+        {
+          "texto": "Ninguna",
+          "correcta": false
+        },
+        {
+          "texto": "Dos, antes y después",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Un UPDATE modifica 10 filas. ¿Cuántas veces se ejecuta un disparador FOR EACH STATEMENT?",
+      "razonamiento": "Con `FOR EACH ROW` se ejecutaría diez veces.",
+      "origen": "Elaboración propia",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Disparadores",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_024",
+      "opciones": [
+        {
+          "texto": "T-SQL",
+          "correcta": false
+        },
+        {
+          "texto": "PL/SQL",
+          "correcta": true
+        },
+        {
+          "texto": "PL/pgSQL",
+          "correcta": false
+        },
+        {
+          "texto": "HQL",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué lenguaje usan los procedimientos almacenados de Oracle?",
+      "razonamiento": "T-SQL es de SQL Server, y PL/pgSQL, de PostgreSQL.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Dato",
+      "concepto": "Procedimientos",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_025",
+      "opciones": [
+        {
+          "texto": "Funcionan igual en todos los gestores",
+          "correcta": false
+        },
+        {
+          "texto": "Reducen el tráfico entre la aplicación y el servidor",
+          "correcta": true
+        },
+        {
+          "texto": "No necesitan permisos de ejecución",
+          "correcta": false
+        },
+        {
+          "texto": "Evitan tener que hacer copias de seguridad",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Cuál es una ventaja de los procedimientos almacenados?",
+      "razonamiento": "La lógica se ejecuta en el servidor. Su inconveniente es que dependen del producto.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Concepto",
+      "concepto": "Procedimientos",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_026",
+      "opciones": [
+        {
+          "texto": "Una vista",
+          "correcta": false
+        },
+        {
+          "texto": "Un disparador",
+          "correcta": false
+        },
+        {
+          "texto": "Un evento",
+          "correcta": true
+        },
+        {
+          "texto": "Un cursor",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Una tarea debe borrar cada noche los registros antiguos en MySQL. ¿Qué objeto conviene?",
+      "razonamiento": "Los eventos se ejecutan por tiempo; los disparadores, por un cambio en los datos.",
+      "origen": "Elaboración propia",
+      "dificultad": "Media",
+      "tipo": "Caso",
+      "concepto": "Eventos",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_027",
+      "opciones": [
+        {
+          "texto": "5",
+          "correcta": true
+        },
+        {
+          "texto": "8",
+          "correcta": false
+        },
+        {
+          "texto": "3",
+          "correcta": false
+        },
+        {
+          "texto": "0",
+          "correcta": false
+        }
+      ],
+      "pregunta": "Una tabla tiene 8 filas, y 3 tienen el correo nulo. ¿Qué devuelve SELECT COUNT(correo)?",
+      "razonamiento": "`COUNT(columna)` no cuenta los nulos. `COUNT(*)` devolvería 8.",
+      "origen": "Elaboración propia",
+      "dificultad": "Media",
+      "tipo": "Cálculo",
+      "concepto": "Consultas",
+      "prioridad": "Media"
+    },
+    {
+      "id": "TAI27_III3_028",
+      "opciones": [
+        {
+          "texto": "Cambia todas las filas de la tabla",
+          "correcta": true
+        },
+        {
+          "texto": "Cambia solo la primera fila",
+          "correcta": false
+        },
+        {
+          "texto": "Da un error de sintaxis",
+          "correcta": false
+        },
+        {
+          "texto": "Añade una fila con ese salario",
+          "correcta": false
+        }
+      ],
+      "pregunta": "¿Qué hace UPDATE empleado SET salario = 2000, sin WHERE?",
+      "razonamiento": "Lo mismo pasa con `DELETE FROM empleado`: vacía la tabla.",
+      "origen": "Elaboración propia",
+      "dificultad": "Fácil",
+      "tipo": "Caso",
+      "concepto": "Manejar los datos",
+      "prioridad": "Media"
+    }
+  ]
+}
