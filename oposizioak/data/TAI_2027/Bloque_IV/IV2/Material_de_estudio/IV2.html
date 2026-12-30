@@ -1,0 +1,578 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.2</div>
+    <h1 class="tema-cabecera__titulo">Bases de datos, almacenamiento, backup y virtualización</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-administracion-de-bases-de-datos">1 · Administración de bases de datos</a></li>
+<li><a href="#2-ordenes-de-administracion-por-sgbd">2 · Órdenes de administración por SGBD</a></li>
+<li><a href="#3-tipos-de-copia-de-una-base-de-datos">3 · Tipos de copia de una base de datos</a></li>
+<li><a href="#4-sistemas-de-almacenamiento-das-nas-y-san">4 · Sistemas de almacenamiento: DAS, NAS y SAN</a></li>
+<li><a href="#5-raid">5 · RAID</a></li>
+<li><a href="#6-virtualizacion-del-almacenamiento">6 · Virtualización del almacenamiento</a></li>
+<li><a href="#7-copias-de-seguridad-tipos">7 · Copias de seguridad: tipos</a></li>
+<li><a href="#8-politicas-de-copia-y-recuperacion">8 · Políticas de copia y recuperación</a></li>
+<li><a href="#9-sistemas-y-ordenes-de-copia">9 · Sistemas y órdenes de copia</a></li>
+<li><a href="#10-backup-de-sistemas-fisicos-y-virtuales">10 · Backup de sistemas físicos y virtuales</a></li>
+<li><a href="#11-virtualizacion-de-sistemas">11 · Virtualización de sistemas</a></li>
+<li><a href="#12-virtualizacion-de-puestos-de-usuario">12 · Virtualización de puestos de usuario</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-administracion-de-bases-de-datos" class="tema-h2">1 · Administración de bases de datos</h2>
+<p>El <strong>administrador de la base de datos (DBA)</strong> se encarga de:</p>
+<ul class="tema-lista">
+<li><strong>Instalar, configurar y actualizar</strong> el SGBD.</li>
+<li><strong>Usuarios y permisos</strong>, con el mínimo privilegio.</li>
+<li><strong>Copias de seguridad y recuperación.</strong></li>
+<li><strong>Rendimiento:</strong> índices, estadísticas, planes de ejecución y memoria.</li>
+<li><strong>Espacio, disponibilidad</strong> (réplicas, clúster) y <strong>auditoría</strong>.</li>
+</ul>
+<p><strong>Usuarios y permisos en SQL:</strong></p>
+<ul class="tema-lista">
+<li><code>GRANT</code> concede y <code>REVOKE</code> retira. Son del lenguaje de control de datos (DCL).</li>
+<li><code>WITH GRANT OPTION</code> permite al usuario conceder a otros lo que ha recibido.</li>
+<li>Un <strong>rol</strong> agrupa permisos para asignarlos juntos.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>SGBD</th>
+<th>Puerto TCP por defecto</th>
+<th>Ver la versión</th>
+<th>Copia lógica</th>
+<th>Copia física</th>
+</tr>
+<tr>
+<td><strong>Oracle</strong></td>
+<td>1521</td>
+<td><code>SELECT * FROM V$VERSION</code></td>
+<td><code>expdp</code> / <code>impdp</code> (Data Pump)</td>
+<td><strong>RMAN</strong></td>
+</tr>
+<tr>
+<td><strong>MySQL / MariaDB</strong></td>
+<td>3306</td>
+<td><code>SELECT VERSION()</code></td>
+<td><code>mysqldump</code></td>
+<td>Copia de los ficheros de datos</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td>5432</td>
+<td><code>SELECT version()</code></td>
+<td><code>pg_dump</code> / <code>pg_restore</code></td>
+<td><code>pg_basebackup</code></td>
+</tr>
+<tr>
+<td><strong>SQL Server</strong></td>
+<td>1433</td>
+<td><code>SELECT @@VERSION</code></td>
+<td>Exportación (bcp, BACPAC)</td>
+<td><code>BACKUP DATABASE</code></td>
+</tr>
+</table></div>
+<h2 id="2-ordenes-de-administracion-por-sgbd" class="tema-h2">2 · Órdenes de administración por SGBD</h2>
+<h3 class="tema-h3">MySQL</h3>
+<p>En MySQL, una cuenta es <strong>usuario + equipo</strong> desde el que se conecta: <code>'ana'@'10.0.0.5'</code>. El comodín <code>%</code> significa cualquier equipo.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong><code>SELECT user,host FROM mysql.user;</code></strong></td>
+<td>Cuentas y equipo desde el que pueden entrar</td>
+</tr>
+<tr>
+<td><code>SHOW PROCESSLIST;</code></td>
+<td>Conexiones activas en este momento</td>
+</tr>
+<tr>
+<td><code>CREATE USER 'ana'@'localhost' IDENTIFIED BY '…';</code></td>
+<td>Crea una cuenta</td>
+</tr>
+<tr>
+<td><code>GRANT SELECT ON biblio.* TO 'ana'@'localhost';</code></td>
+<td>Da permiso de lectura sobre una base de datos</td>
+</tr>
+<tr>
+<td><code>mysqldump -u root -p biblio &gt; biblio.sql</code></td>
+<td>Copia lógica de una base de datos</td>
+</tr>
+<tr>
+<td><code>mysql -u root -p biblio &lt; biblio.sql</code></td>
+<td>Restaura la copia. La base de datos debe existir, salvo que el volcado incluya <code>CREATE DATABASE</code></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><code>mysqldump --all-databases</code> copia todas las bases de datos, y <code>--single-transaction</code> da una copia coherente de tablas InnoDB sin bloquearlas.</li>
+<li>El <strong>registro binario</strong> (<em>binlog</em>), que se lee con <code>mysqlbinlog</code>, permite recuperar hasta un momento concreto, aplicando los cambios posteriores a la copia.</li>
+</ul>
+<h3 class="tema-h3">Oracle</h3>
+<ul class="tema-lista">
+<li><strong>ARCHIVELOG:</strong> archiva los <em>redo log</em> llenos. Permite copiar con la base de datos abierta y recuperar hasta un momento concreto.</li>
+<li><strong>NOARCHIVELOG:</strong> no los archiva. RMAN solo puede copiar, de forma completa o incremental, con la base de datos <strong>montada tras un cierre ordenado</strong>, y no se puede volver a un momento concreto.</li>
+<li>Las vistas <code>V$</code> muestran el estado de la instancia: <code>V$VERSION</code>, <code>V$SESSION</code>, <code>V$DATABASE</code>. <code>ALL_USERS</code> lista los usuarios visibles.</li>
+</ul>
+<p><strong>RMAN</strong> (<em>Recovery Manager</em>):</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><code>BACKUP DATABASE;</code></td>
+<td>Copia completa. <strong>No sirve de base</strong> para las incrementales</td>
+</tr>
+<tr>
+<td><code>BACKUP INCREMENTAL LEVEL 0 DATABASE;</code></td>
+<td>Base de las incrementales</td>
+</tr>
+<tr>
+<td><code>BACKUP INCREMENTAL LEVEL 1 DATABASE;</code></td>
+<td>Cambios desde la última de nivel 0 <strong>o 1</strong> (diferencial, por defecto)</td>
+</tr>
+<tr>
+<td><code>BACKUP INCREMENTAL LEVEL 1 CUMULATIVE DATABASE;</code></td>
+<td>Cambios desde la última de nivel <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>LIST BACKUP;</code></td>
+<td>Copias existentes</td>
+</tr>
+<tr>
+<td><strong><code>LIST SCRIPT NAMES;</code></strong></td>
+<td>Nombres de los scripts guardados, globales y locales</td>
+</tr>
+<tr>
+<td><code>RESTORE DATABASE;</code> y <code>RECOVER DATABASE;</code></td>
+<td>Restaura los ficheros y después aplica los cambios registrados</td>
+</tr>
+</table></div>
+<p><strong>Cuidado:</strong> lo que RMAN llama incremental <em>differential</em> es una incremental normal. La diferencial clásica equivale a su <em>cumulative</em>.</p>
+<h3 class="tema-h3">PostgreSQL</h3>
+<ul class="tema-lista">
+<li><code>pg_dump</code> hace una copia coherente sin bloquear a los usuarios. <code>pg_restore</code> restaura los formatos de archivo; un volcado en texto se carga con <code>psql</code>.</li>
+<li><code>pg_dumpall</code> exporta todas las bases de datos y los objetos globales, como roles y <em>tablespaces</em>. <code>pg_basebackup</code> hace la copia física.</li>
+<li><code>pg_hba.conf</code> controla quién se conecta, desde dónde y con qué método.</li>
+<li><code>VACUUM</code> recupera el espacio de las filas borradas u obsoletas para reutilizarlo; normalmente no lo devuelve al sistema operativo. <code>VACUUM FULL</code> sí, pero bloquea la tabla.</li>
+</ul>
+<h3 class="tema-h3">SQL Server</h3>
+<ul class="tema-lista">
+<li><strong>Modelos de recuperación:</strong> <strong>simple</strong> (sin copias del registro), <strong>completo</strong> (con ellas, permite volver a un momento concreto) y <strong>registro masivo</strong> (admite copias del registro, pero con límites para volver a un momento concreto).</li>
+<li><code>BACKUP DATABASE biblio TO DISK = 'D:\biblio.bak'</code> hace la copia completa; con <code>WITH DIFFERENTIAL</code>, la diferencial. <code>BACKUP LOG</code> copia el registro de transacciones.</li>
+<li>Al restaurar varias copias seguidas se usa <code>RESTORE … WITH NORECOVERY</code> en todas <strong>menos en la última</strong>.</li>
+</ul>
+<h2 id="3-tipos-de-copia-de-una-base-de-datos" class="tema-h2">3 · Tipos de copia de una base de datos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Lógica</strong></td>
+<td>Sentencias o datos exportados. Es portable, pero más lenta de restaurar</td>
+</tr>
+<tr>
+<td><strong>Física</strong></td>
+<td>Los propios ficheros de datos. Es más rápida con bases de datos grandes</td>
+</tr>
+<tr>
+<td><strong>En frío</strong></td>
+<td>Con la base de datos <strong>parada</strong></td>
+</tr>
+<tr>
+<td><strong>En caliente</strong></td>
+<td>Con la base de datos <strong>en servicio</strong></td>
+</tr>
+<tr>
+<td><strong>PITR</strong> (<em>point-in-time recovery</em>)</td>
+<td>Copia completa más registros de transacciones, para volver a un momento exacto</td>
+</tr>
+</table></div>
+<h2 id="4-sistemas-de-almacenamiento-das-nas-y-san" class="tema-h2">4 · Sistemas de almacenamiento: DAS, NAS y SAN</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>DAS</th>
+<th>NAS</th>
+<th>SAN</th>
+</tr>
+<tr>
+<td>Significado</td>
+<td><em>Direct Attached Storage</em></td>
+<td><em>Network Attached Storage</em></td>
+<td><em>Storage Area Network</em></td>
+</tr>
+<tr>
+<td>Conexión</td>
+<td>Directa a un servidor</td>
+<td>Red local (LAN)</td>
+<td><strong>Red dedicada</strong> al almacenamiento</td>
+</tr>
+<tr>
+<td>Acceso por</td>
+<td>Bloques</td>
+<td><strong>Ficheros</strong></td>
+<td><strong>Bloques</strong> (lo habitual)</td>
+</tr>
+<tr>
+<td>Protocolos</td>
+<td>SATA, SAS, NVMe</td>
+<td><strong>NFS</strong> (2049), <strong>SMB/CIFS</strong> (445)</td>
+<td><strong>Fibre Channel</strong>, <strong>iSCSI</strong> (3260), FCoE</td>
+</tr>
+<tr>
+<td>El servidor lo ve como</td>
+<td>Disco local</td>
+<td>Carpeta compartida</td>
+<td>Disco local (LUN)</td>
+</tr>
+<tr>
+<td>Coste y dificultad</td>
+<td>Bajos</td>
+<td>Medios</td>
+<td>Altos</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Almacenamiento de objetos:</strong> datos con metadatos e identificador, por HTTP. Es habitual en la nube (por ejemplo, Amazon S3).</li>
+<li><strong>LUN:</strong> unidad lógica que la cabina ofrece a un servidor.</li>
+<li><strong>Zoning:</strong> en los switches Fibre Channel, qué equipos se ven. <strong>LUN masking:</strong> en la cabina, qué servidor ve cada LUN.</li>
+<li><strong>Multipath:</strong> varios caminos hasta la misma LUN, para tolerar fallos.</li>
+<li>En iSCSI, el servidor que pide es el <strong><em>initiator</strong></em> y el que ofrece el disco, el <strong><em>target</strong></em>.</li>
+</ul>
+<h2 id="5-raid" class="tema-h2">5 · RAID</h2>
+<p>Capacidades para N discos iguales, sin contar los de reserva.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nivel</th>
+<th>Técnica</th>
+<th>Discos mín.</th>
+<th>Capacidad útil (N discos)</th>
+<th>Fallos que tolera</th>
+</tr>
+<tr>
+<td><strong>0</strong></td>
+<td>División en bandas (<em>striping</em>)</td>
+<td>2</td>
+<td>N</td>
+<td><strong>Ninguno</strong></td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Espejo (<em>mirroring</em>)</td>
+<td>2</td>
+<td>1 disco (con 2)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Paridad <strong>dedicada</strong>, acceso en paralelo</td>
+<td>3</td>
+<td>N − 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Paridad <strong>dedicada</strong>, por bloques</td>
+<td>3</td>
+<td>N − 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Paridad <strong>distribuida</strong>, acceso independiente</td>
+<td>3</td>
+<td><strong>N − 1</strong></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td><strong>Doble</strong> paridad distribuida</td>
+<td>4</td>
+<td><strong>N − 2</strong></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>Espejos divididos en bandas</td>
+<td>4</td>
+<td>N / 2</td>
+<td>1 por pareja</td>
+</tr>
+</table></div>
+<p><strong>Ejemplos con 5 discos de 6 TB:</strong> RAID 0 = 30 TB · RAID 5 = (5 − 1) × 6 = <strong>24 TB</strong> · RAID 6 = (5 − 2) × 6 = <strong>18 TB</strong>.</p>
+<ul class="tema-lista">
+<li><strong><em>Hot spare</em>:</strong> disco de reserva que entra solo cuando falla otro.</li>
+<li>En Linux, el RAID por software se crea con <code>mdadm --create /dev/md0 --level=5 --raid-devices=3 /dev/sd[bcd]1</code> y se consulta en <code>/proc/mdstat</code>.</li>
+<li><strong>RAID no es una copia de seguridad:</strong> no protege de borrados, cifrado malicioso ni incendios.</li>
+</ul>
+<h2 id="6-virtualizacion-del-almacenamiento" class="tema-h2">6 · Virtualización del almacenamiento</h2>
+<p>Presenta el almacenamiento físico como unidades lógicas, sin depender de dónde están los discos.</p>
+<ul class="tema-lista">
+<li><strong><em>Thin provisioning</strong></em> (aprovisionamiento ligero): el espacio físico se asigna <strong>a medida que se escriben los datos</strong>. Se puede ofrecer más del que hay, así que hay que vigilar la ocupación.</li>
+<li><strong><em>Thick provisioning</em>:</strong> todo el espacio se reserva al crear el volumen.</li>
+<li><strong>Deduplicación:</strong> los datos repetidos se guardan una vez y se sustituyen por referencias.</li>
+<li><strong>Niveles</strong> (<em>tiering</em>): los datos más usados van a los discos rápidos.</li>
+<li><strong>SDS</strong> (almacenamiento definido por software): Ceph, vSAN, Storage Spaces Direct.</li>
+<li><strong>LVM</strong> en Linux está en el tema IV.1.</li>
+</ul>
+<p><strong>Instantánea (<em>snapshot</em>):</strong> captura del estado de unos datos en un momento concreto.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th><em>Snapshot</em></th>
+<th>Copia de seguridad</th>
+</tr>
+<tr>
+<td>Qué es</td>
+<td>Estado en un momento</td>
+<td>Copia para restaurar tras una pérdida</td>
+</tr>
+<tr>
+<td>Dónde está</td>
+<td>Normalmente, en el <strong>mismo sistema</strong></td>
+<td>Debe estar en <strong>otro medio o lugar</strong></td>
+</tr>
+<tr>
+<td>Rapidez</td>
+<td>Casi inmediata</td>
+<td>Más lenta</td>
+</tr>
+<tr>
+<td>Si falla el almacenamiento</td>
+<td>Se pierde</td>
+<td>Se conserva</td>
+</tr>
+</table></div>
+<h2 id="7-copias-de-seguridad-tipos" class="tema-h2">7 · Copias de seguridad: tipos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Qué copia</th>
+<th>Para restaurar hace falta</th>
+</tr>
+<tr>
+<td><strong>Completa</strong></td>
+<td>Todo</td>
+<td>La completa</td>
+</tr>
+<tr>
+<td><strong>Diferencial</strong></td>
+<td>Lo cambiado desde la última <strong>completa</strong></td>
+<td>La completa y <strong>la última</strong> diferencial</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>Lo cambiado desde la última copia, <strong>del tipo que sea</strong></td>
+<td>La completa y <strong>todas</strong> las incrementales</td>
+</tr>
+<tr>
+<td><strong>Espejo</strong> (<em>mirror</em>)</td>
+<td>Réplica exacta: lo borrado en origen se borra en la copia</td>
+<td>La réplica</td>
+</tr>
+<tr>
+<td><strong>Completa sintética</strong></td>
+<td>Se forma uniendo la completa anterior y las incrementales</td>
+<td>La sintética</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>La que menos ocupa y antes termina:</strong> la incremental. <strong>La que antes se restaura:</strong> la completa.</li>
+<li><strong>Ejemplo:</strong> completa el domingo y fallo el jueves, antes de la copia de ese día.
+<ul class="tema-lista">
+<li>Con diferenciales: domingo + <strong>miércoles</strong>.</li>
+<li>Con incrementales: domingo + <strong>lunes + martes + miércoles</strong>.</li>
+</ul></li>
+</ul>
+<h2 id="8-politicas-de-copia-y-recuperacion" class="tema-h2">8 · Políticas de copia y recuperación</h2>
+<ul class="tema-lista">
+<li><strong>Regla 3-2-1:</strong> <strong>3</strong> copias de los datos (el original y dos respaldos), en <strong>2</strong> medios distintos, con <strong>1</strong> fuera de la sede.</li>
+<li><strong>RPO</strong> (<em>Recovery Point Objective</em>): hasta qué momento hay que recuperar los datos. Fija <strong>cuántos datos</strong> se pueden perder, medidos en tiempo, y por tanto la frecuencia de las copias.</li>
+<li><strong>RTO</strong> (<em>Recovery Time Objective</em>): <strong>cuánto tiempo</strong> puede durar la recuperación.</li>
+<li><strong>Ejemplo:</strong> RPO de 1 hora y RTO de 4 horas: se pierde como máximo la última hora de cambios y el servicio vuelve en 4 horas.</li>
+<li><strong>Rotación abuelo-padre-hijo (GFS):</strong> copias diarias, semanales y mensuales con distinta retención.</li>
+<li><strong>Copia inmutable:</strong> no se puede modificar ni borrar durante un plazo. <strong>Copia desconectada</strong> (<em>offline</em>): está fuera de la red. Las dos protegen frente al <em>ransomware</em>.</li>
+</ul>
+<p><strong>ENS (RD 311/2022), medida mp.info.6 «Copias de seguridad»,</strong> dimensión de <strong>disponibilidad</strong>:</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nivel</th>
+<th>Qué exige</th>
+</tr>
+<tr>
+<td><strong>Bajo</strong></td>
+<td>Hacer copias, con periodicidad y <strong>plazos de retención</strong> fijados en la normativa interna, y tener procedimientos: frecuencia, almacenamiento en el propio lugar y en otros, y control de acceso a las copias</td>
+</tr>
+<tr>
+<td><strong>Medio</strong></td>
+<td>Lo anterior y <strong>R1</strong>: probar regularmente la copia y la restauración</td>
+</tr>
+<tr>
+<td><strong>Alto</strong></td>
+<td>Lo anterior y <strong>R2</strong>: al menos una copia separada, en un lugar diferente</td>
+</tr>
+</table></div>
+<h2 id="9-sistemas-y-ordenes-de-copia" class="tema-h2">9 · Sistemas y órdenes de copia</h2>
+<p><strong>Soportes:</strong> disco, nube y <strong>cinta</strong> (LTO), que es barata, dura mucho y se puede guardar desconectada.</p>
+<ul class="tema-lista">
+<li><strong>VTL</strong> (<em>Virtual Tape Library</em>): emula una biblioteca de cintas <strong>sobre discos</strong>. Permite eliminar las cintas sin cambiar el programa de copias.</li>
+</ul>
+<p><strong>Linux:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong><code>tar -czf copia.tar.gz /srv/app/</code></strong></td>
+<td>Crea una copia comprimida con <strong>gzip</strong></td>
+</tr>
+<tr>
+<td><code>tar -xzf copia.tar.gz -C /destino</code></td>
+<td>La extrae en otra carpeta</td>
+</tr>
+<tr>
+<td><code>tar -tzf copia.tar.gz</code></td>
+<td>Lista su contenido</td>
+</tr>
+<tr>
+<td><code>tar -cjf</code> / <code>tar -cJf</code></td>
+<td>Comprime con bzip2 / con xz</td>
+</tr>
+<tr>
+<td><code>rsync -a --delete origen/ destino/</code></td>
+<td>Sincroniza y borra en destino lo que ya no está en origen</td>
+</tr>
+<tr>
+<td><code>dd if=/dev/sda of=/copia/sda.img</code></td>
+<td>Imagen de un disco completo</td>
+</tr>
+</table></div>
+<p><strong><code>tar</code>:</strong> <code>c</code> crea, <code>x</code> extrae, <code>t</code> lista, <code>z</code> gzip, <code>j</code> bzip2, <code>J</code> xz, <code>f</code> fichero. <strong>Primero el archivo, después el origen.</strong></p>
+<p><strong>Windows:</strong></p>
+<ul class="tema-lista">
+<li><strong><code>wbadmin</code></strong> es la orden de Copias de seguridad de Windows Server: <code>wbadmin start backup</code>, <code>wbadmin get versions</code>. Con <code>-allCritical</code> incluye los volúmenes necesarios para una recuperación <em>bare metal</em>.</li>
+<li><strong>VSS</strong> (<em>Volume Shadow Copy Service</em>) permite copiar ficheros abiertos de forma coherente. Tiene tres componentes: <em>requester</em> (el programa de copias), <em>writer</em> (la aplicación) y <em>provider</em> (crea la instantánea).</li>
+<li><strong>IIS, con AppCmd:</strong> <code>appcmd add backup "Nombre"</code> crea una copia de la configuración (no del contenido de los sitios web), <code>appcmd list backup</code> las lista y <code>appcmd restore backup "Nombre"</code> la restaura.</li>
+</ul>
+<p><strong>Programas:</strong> Bacula, Amanda, Veeam, Veritas NetBackup, Commvault.</p>
+<h2 id="10-backup-de-sistemas-fisicos-y-virtuales" class="tema-h2">10 · Backup de sistemas físicos y virtuales</h2>
+<p><strong>Sistemas físicos:</strong></p>
+<ul class="tema-lista">
+<li>Lo habitual es instalar un <strong>agente</strong> en cada servidor.</li>
+<li><strong><em>Bare metal</em>:</strong> copia de todo el sistema para restaurarlo en una máquina vacía, sin instalar antes el sistema operativo. Se arranca desde un medio de recuperación.</li>
+</ul>
+<p><strong>Máquinas virtuales:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Método</th>
+<th>Cómo funciona</th>
+<th>Ventaja</th>
+</tr>
+<tr>
+<td><strong>Con agente</strong> en la máquina</td>
+<td>Como un servidor físico</td>
+<td>Facilita la coherencia de las aplicaciones</td>
+</tr>
+<tr>
+<td><strong>Sin agente</strong>, desde el hipervisor</td>
+<td>Hace una instantánea y copia los discos virtuales</td>
+<td>No necesita un agente de copia en cada máquina ni apagarla</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Se copia la máquina entera (disco y configuración), que se puede restaurar <strong>en otro servidor</strong>.</li>
+<li>Muchos programas recuperan también <strong>ficheros sueltos</strong> desde la imagen.</li>
+<li>El <strong>seguimiento de bloques cambiados</strong> (CBT en VMware) permite hacer incrementales sin leer todo el disco.</li>
+<li><strong>Coherencia:</strong> <em>crash-consistent</em> (como tras un corte de luz) o <em>application-consistent</em> (con las aplicaciones avisadas, por ejemplo con VSS).</li>
+<li>Las instantáneas se <strong>eliminan</strong> al terminar: si se acumulan, ocupan espacio y restan rendimiento.</li>
+</ul>
+<p>En <strong>Hyper-V</strong> se llaman puntos de control: <strong>de producción</strong> (por defecto, con VSS y sin la memoria) y <strong>estándar</strong> (con el estado de la memoria).</p>
+<h2 id="11-virtualizacion-de-sistemas" class="tema-h2">11 · Virtualización de sistemas</h2>
+<p>El <strong>hipervisor</strong> (o monitor de máquinas virtuales, VMM) reparte el hardware físico entre varias máquinas virtuales. El servidor es el <strong><em>host</strong></em> y cada máquina, un <strong><em>guest</strong></em>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Tipo 1 (nativo, <em>bare metal</em>)</th>
+<th>Tipo 2 (alojado, <em>hosted</em>)</th>
+</tr>
+<tr>
+<td>Se ejecuta sobre</td>
+<td><strong>El hardware</strong></td>
+<td><strong>Un sistema operativo</strong> anfitrión</td>
+</tr>
+<tr>
+<td>Rendimiento habitual</td>
+<td>Mayor</td>
+<td>Menor</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>Centros de datos</td>
+<td>Puestos de trabajo y pruebas</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td><strong>VMware ESXi</strong>, Microsoft <strong>Hyper-V</strong>, Xen, Citrix Hypervisor (XenServer)</td>
+<td><strong>VirtualBox</strong>, VMware <strong>Workstation</strong> y Fusion, Parallels Desktop</td>
+</tr>
+</table></div>
+<p><strong>Técnicas:</strong></p>
+<ul class="tema-lista">
+<li><strong>Virtualización completa:</strong> el sistema invitado funciona <strong>sin modificarse</strong>.</li>
+<li><strong>Paravirtualización:</strong> el invitado se modifica para colaborar con el hipervisor.</li>
+<li><strong>Asistida por hardware:</strong> el procesador ayuda (Intel <strong>VT-x</strong>, AMD-V).</li>
+</ul>
+<p><strong>Ventajas:</strong> aprovecha mejor el hardware, reduce servidores y consumo, aísla sistemas, y facilita el despliegue y la recuperación. <strong>Inconvenientes:</strong> un fallo del servidor afecta a todas sus máquinas, y hay que controlar licencias y recursos. <strong>No obliga a comprar hardware específico</strong>, aunque el equipo debe cumplir los requisitos del hipervisor: Hyper-V, por ejemplo, exige un procesador con SLAT.</p>
+<p><strong>Funciones habituales:</strong></p>
+<ul class="tema-lista">
+<li><strong>Migración en vivo:</strong> mueve una máquina encendida a otro servidor (vMotion en VMware, <em>Live Migration</em> en Hyper-V).</li>
+<li><strong>Alta disponibilidad:</strong> si cae un servidor, sus máquinas arrancan en otro.</li>
+<li><strong>Plantillas y clones:</strong> para desplegar rápido.</li>
+<li><strong>Discos virtuales:</strong> VMDK (VMware), VHDX (Hyper-V), VDI (VirtualBox) y QCOW2 (QEMU).</li>
+</ul>
+<p>Los <strong>contenedores</strong> comparten el núcleo del anfitrión en lugar de virtualizar el hardware. Se tratan en el tema IV.3.</p>
+<h2 id="12-virtualizacion-de-puestos-de-usuario" class="tema-h2">12 · Virtualización de puestos de usuario</h2>
+<p><strong>VDI</strong> (<em>Virtual Desktop Infrastructure</em>): los escritorios se alojan en <strong>servidores centrales</strong> y el usuario accede por la red.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>VDI persistente</th>
+<th>VDI no persistente</th>
+</tr>
+<tr>
+<td>Escritorio</td>
+<td><strong>El mismo</strong> cada vez</td>
+<td>Uno cualquiera del grupo</td>
+</tr>
+<tr>
+<td>Cambios del usuario</td>
+<td>Se conservan</td>
+<td>Se descartan: el escritorio vuelve a su estado original</td>
+</tr>
+<tr>
+<td>Coste y espacio</td>
+<td>Mayores</td>
+<td>Menores</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Broker de conexión:</strong> asigna a cada usuario su escritorio.</li>
+<li><strong>Cliente ligero</strong> (<em>thin client</em>): equipo mínimo que solo muestra el escritorio remoto.</li>
+<li><strong>Requisito:</strong> conexión constante con el servidor mientras se usa.</li>
+<li><strong>Protocolos:</strong> RDP (3389), ICA/HDX (Citrix), PCoIP y Blast (VMware/Omnissa).</li>
+</ul>
+<p><strong>Otras formas:</strong></p>
+<ul class="tema-lista">
+<li><strong>Escritorio por sesiones:</strong> varios usuarios comparten <strong>un mismo</strong> Windows Server (<em>RD Session Host</em>). En el VDI clásico, cada uno usa una máquina virtual. <strong>RDS</strong> es la plataforma de Microsoft que admite las dos formas.</li>
+<li><strong>Aplicaciones virtualizadas:</strong> se publica solo la aplicación (RemoteApp).</li>
+<li><strong>DaaS:</strong> el VDI como servicio en la nube, por ejemplo Azure Virtual Desktop.</li>
+</ul>
+<p><strong>Ventajas:</strong> los datos se quedan en el centro de datos, si se controlan el portapapeles y las unidades locales, y la administración y las copias se centralizan. <strong>Inconvenientes:</strong> depende de la red y la inversión inicial en servidores es alta.</p>
+  </div>
+</article>

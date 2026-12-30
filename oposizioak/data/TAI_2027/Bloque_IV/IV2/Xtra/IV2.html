@@ -1,0 +1,225 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.2</div>
+    <h1 class="tema-cabecera__titulo">Bases de datos, almacenamiento, backup y virtualización</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.2 · Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.</strong> De media salen <strong>2,8 preguntas en la primera parte y 2 en el supuesto</strong> [Estimación, exámenes de 2019 a 2025]. Se repiten <strong>regla 3-2-1, <em>thin provisioning</em>, <code>tar -czf</code>, NAS frente a SAN, <em>snapshot</em> frente a copia e hipervisor de tipo 1</strong>. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>1-3 · Bases de datos</td>
+<td>DBA, permisos, órdenes por SGBD</td>
+<td><code>V$VERSION</code> en Oracle; <code>mysql.user</code> en MySQL</td>
+</tr>
+<tr>
+<td>4 · Almacenamiento</td>
+<td>DAS, NAS, SAN</td>
+<td>NAS = ficheros · SAN = bloques</td>
+</tr>
+<tr>
+<td>5 · RAID</td>
+<td>Niveles y capacidad</td>
+<td>RAID 5 = N − 1 · RAID 6 = N − 2</td>
+</tr>
+<tr>
+<td>6 · Virtualización del almacenamiento</td>
+<td><em>Thin</em>, deduplicación, <em>snapshot</em></td>
+<td><em>Thin</em> = espacio según se usa</td>
+</tr>
+<tr>
+<td>7 · Tipos de copia</td>
+<td>Completa, diferencial, incremental</td>
+<td>Diferencial: desde la última <strong>completa</strong></td>
+</tr>
+<tr>
+<td>8 · Políticas</td>
+<td>3-2-1, RPO, RTO, ENS</td>
+<td>1 copia <strong>fuera</strong></td>
+</tr>
+<tr>
+<td>9 · Órdenes</td>
+<td><code>tar</code>, <code>rsync</code>, <code>wbadmin</code>, AppCmd, VTL</td>
+<td><code>tar -czf</code> archivo origen</td>
+</tr>
+<tr>
+<td>10 · Físicos y virtuales</td>
+<td>Agente, sin agente, <em>bare metal</em></td>
+<td>La máquina virtual se copia entera</td>
+</tr>
+<tr>
+<td>11 · Virtualización</td>
+<td>Hipervisores 1 y 2</td>
+<td>Tipo 1: sobre el hardware</td>
+</tr>
+<tr>
+<td>12 · Puestos</td>
+<td>VDI, RDS, DaaS</td>
+<td>Persistente: el mismo escritorio</td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>3-2-1</strong></td>
+<td>3 copias (original y 2 respaldos), 2 medios distintos, 1 fuera</td>
+<td>8 · Políticas</td>
+</tr>
+<tr>
+<td><strong>5 discos de 6 TB</strong></td>
+<td>RAID 5 = 24 TB · RAID 6 = 18 TB</td>
+<td>5 · RAID</td>
+</tr>
+<tr>
+<td><strong>3 / 4 discos</strong></td>
+<td>Mínimo de RAID 5 / RAID 6 y 10</td>
+<td>5 · RAID</td>
+</tr>
+<tr>
+<td><strong>1 / 2 fallos</strong></td>
+<td>Los que toleran RAID 5 / RAID 6</td>
+<td>5 · RAID</td>
+</tr>
+<tr>
+<td><strong>1521 · 3306 · 5432 · 1433</strong></td>
+<td>Puertos por defecto: Oracle · MySQL · PostgreSQL · SQL Server</td>
+<td>1 · Bases de datos</td>
+</tr>
+<tr>
+<td><strong>3260 · 2049 · 445</strong></td>
+<td>iSCSI · NFS · SMB</td>
+<td>4 · Almacenamiento</td>
+</tr>
+<tr>
+<td><strong>3389</strong></td>
+<td>RDP</td>
+<td>12 · Puestos</td>
+</tr>
+<tr>
+<td><strong>Nivel 0 y nivel 1</strong></td>
+<td>Incrementales de RMAN</td>
+<td>2 · Oracle</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong><code>tar</code>:</strong> <strong>c</strong>rea, e<strong>x</strong>trae, lis<strong>t</strong>a · <strong>z</strong> = gzip, <strong>j</strong> = bzip2, <strong>J</strong> = xz · <strong>f</strong> = fichero, y va seguido del nombre del archivo.</li>
+<li><strong>Dif</strong>erencial: <strong>dos</strong> piezas para restaurar. <strong>Inc</strong>remental: la completa <strong>y toda la cadena</strong>.</li>
+<li><strong>RPO</strong> = <strong>p</strong>érdida de datos (mira hacia atrás) · <strong>RTO</strong> = <strong>t</strong>iempo de recuperación (mira hacia delante).</li>
+<li><strong>NA</strong>S = <em>Network Attached</em>, <strong>fi</strong>cheros · <strong>SA</strong>N = <em>Storage Area</em>, <strong>bl</strong>oques.</li>
+<li><strong>RAID:</strong> 0 nada · 1 espejo · 5 una paridad · 6 dos paridades.</li>
+<li><strong>Tipo 1 = primer piso:</strong> directamente sobre el hardware. <strong>Tipo 2 = segundo piso:</strong> encima de un sistema operativo.</li>
+<li><strong>AppCmd:</strong> <code>add</code>, <code>list</code> y <code>restore</code> backup.</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td>Diferencial: desde la última <strong>completa</strong></td>
+<td>Incremental: desde la última copia, <strong>sea cual sea</strong></td>
+</tr>
+<tr>
+<td><em>Snapshot</em>: estado en un momento, en el mismo sistema</td>
+<td>Copia: en otro medio o lugar</td>
+</tr>
+<tr>
+<td><em>Thin</em>: asigna al escribir</td>
+<td><em>Thick</em>: reserva todo al principio</td>
+</tr>
+<tr>
+<td>RAID 4: paridad en un disco</td>
+<td>RAID 5: paridad repartida</td>
+</tr>
+<tr>
+<td>SAN: <em>Storage Area Network</em></td>
+<td>NAS: <em>Network Attached Storage</em></td>
+</tr>
+<tr>
+<td><strong>VTL</strong>: biblioteca de cintas virtual</td>
+<td><strong>VDI</strong>: escritorios virtuales</td>
+</tr>
+<tr>
+<td>ESXi, Hyper-V, Xen: tipo 1</td>
+<td>VirtualBox, VMware Workstation, Parallels: tipo 2</td>
+</tr>
+<tr>
+<td>VDI clásico: una máquina virtual por usuario</td>
+<td>Escritorio por sesiones: varios usuarios en un Windows Server</td>
+</tr>
+<tr>
+<td><code>mysql.user</code>: cuentas <strong>definidas</strong></td>
+<td><code>SHOW PROCESSLIST</code>: conexiones <strong>activas</strong></td>
+</tr>
+<tr>
+<td><code>ALL_USERS</code>: vista de Oracle</td>
+<td><code>mysql.user</code>: tabla de MySQL</td>
+</tr>
+<tr>
+<td>RMAN <em>differential</em>: desde la última de nivel 0 o 1</td>
+<td>RMAN <em>cumulative</em>: desde la de nivel 0</td>
+</tr>
+<tr>
+<td>RMAN <code>BACKUP DATABASE</code>: completa, no sirve de base</td>
+<td>RMAN nivel 0: base de las incrementales</td>
+</tr>
+<tr>
+<td>ARCHIVELOG: copia con la base de datos abierta</td>
+<td>NOARCHIVELOG: solo tras un cierre ordenado</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>3-2-1 con «2 medios iguales» o «1 copia interna»:</strong> falso.</li>
+<li><strong><code>tar -xzf</code>:</strong> extrae, no crea.</li>
+<li><strong><code>tar</code> con el origen delante del archivo:</strong> mal; tras la <code>f</code> va el nombre del archivo.</li>
+<li><strong><code>tar -cjf</code> para un <code>.tar.gz</code>:</strong> mal, <code>j</code> es bzip2.</li>
+<li><strong>SAN = <em>Storage Attached Network</em>, NAS = <em>Network Area Storage</em>:</strong> siglas cambiadas.</li>
+<li><strong>«Virtualizar obliga a invertir en hardware específico»:</strong> falso, aunque hay que cumplir los requisitos del hipervisor.</li>
+<li><strong>«La copia que borra en destino lo borrado en origen» es la diferencial:</strong> falso, es el espejo.</li>
+<li><strong><code>appcmd create backup</code> o <code>show backup</code>:</strong> no existen; son <code>add</code> y <code>list</code>.</li>
+<li><strong>«RAID sustituye a la copia»:</strong> falso.</li>
+<li><strong>VDI sin conexión al servidor:</strong> falso, tiene que ser constante mientras se usa.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>El DBA gestiona usuarios, permisos, rendimiento, copias y recuperación.</li>
+<li>La copia lógica exporta datos; la física copia los ficheros.</li>
+<li>Los registros de transacciones permiten volver a un momento exacto.</li>
+<li>DAS es local, NAS sirve ficheros por la LAN y SAN suele servir bloques por una red dedicada.</li>
+<li>RAID 5 pierde un disco de capacidad y RAID 6, dos.</li>
+<li><em>Thin provisioning</em> asigna el espacio bajo demanda.</li>
+<li>Diferencial: completa y la última. Incremental: completa y todas.</li>
+<li>Regla 3-2-1; RPO es la pérdida de datos admisible y RTO, el tiempo de recuperación. El ENS exige probar la restauración desde el nivel medio.</li>
+<li>Hipervisor de tipo 1 sobre el hardware; de tipo 2 sobre un sistema operativo.</li>
+<li>VDI: escritorios en servidores centrales, persistentes o no.</li>
+</ol>
+  </div>
+</article>
