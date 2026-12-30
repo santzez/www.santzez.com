@@ -1,0 +1,218 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.9</div>
+    <h1 class="tema-cabecera__titulo">Seguridad en redes</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.9 · Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario.</strong> De media salen <strong>2 preguntas en la primera parte y 1,8 en el supuesto</strong> [Estimación, exámenes de 2019 a 2025]. Se repiten <strong>las órdenes del cortafuegos (<code>netsh advfirewall</code>, <code>firewall-cmd</code>), los protocolos de VPN, los engaños (<em>pharming</em>, <em>vishing</em>) y las herramientas del CCN-CERT</strong>. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>1 · Principios</td>
+<td>Capas, segmentación, ENS</td>
+<td>Denegar por defecto</td>
+</tr>
+<tr>
+<td>2 · Cortafuegos</td>
+<td>Tipos, DMZ, NAT</td>
+<td>WAF: solo tráfico web</td>
+</tr>
+<tr>
+<td>3 · Intrusiones</td>
+<td>IDS, IPS, SIEM, <em>honeypot</em></td>
+<td>IDS avisa; IPS bloquea</td>
+</tr>
+<tr>
+<td>4 · Linux</td>
+<td>firewalld, iptables, ufw</td>
+<td><code>--permanent</code> y <code>--reload</code></td>
+</tr>
+<tr>
+<td>5 · Windows</td>
+<td><code>netsh advfirewall</code></td>
+<td><code>set</code> + perfil + <code>state on</code></td>
+</tr>
+<tr>
+<td>6 · Acceso remoto</td>
+<td>2FA, AAA, portal cautivo</td>
+<td>Dos categorías distintas</td>
+</tr>
+<tr>
+<td>7 · VPN</td>
+<td>L2TP, IPsec, WireGuard</td>
+<td>L2TP no cifra solo</td>
+</tr>
+<tr>
+<td>8 · Puesto</td>
+<td><em>Phishing</em>, EDR, BitLocker</td>
+<td><em>Pharming</em>: altera el DNS</td>
+</tr>
+<tr>
+<td>9 · CCN-CERT</td>
+<td>EMMA, MARIA</td>
+<td>EMMA: control de la red</td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>UDP 500 · 4500</strong></td>
+<td>IKE · IPsec a través de NAT</td>
+<td>7 · VPN</td>
+</tr>
+<tr>
+<td><strong>50 · 51</strong></td>
+<td>Protocolos IP de ESP · AH</td>
+<td>7 · VPN</td>
+</tr>
+<tr>
+<td><strong>TCP 1723 y GRE</strong> (protocolo IP 47)</td>
+<td>PPTP</td>
+<td>7 · VPN</td>
+</tr>
+<tr>
+<td><strong>UDP 1701</strong></td>
+<td>L2TP y L2F</td>
+<td>7 · VPN</td>
+</tr>
+<tr>
+<td><strong>UDP 1194</strong></td>
+<td>OpenVPN (admite TCP)</td>
+<td>7 · VPN</td>
+</tr>
+<tr>
+<td><strong>TCP 443</strong></td>
+<td>SSTP</td>
+<td>7 · VPN</td>
+</tr>
+<tr>
+<td><strong>UDP 1812 y 1813 · TCP 49</strong></td>
+<td>RADIUS · TACACS+</td>
+<td>6 · Acceso remoto</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Perfiles del Firewall de Windows: dominio, privado y público</td>
+<td>5 · Windows</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong>I</strong>D<strong>S</strong> = <strong>s</strong>olo avisa · <strong>I</strong>P<strong>S</strong> = <strong>p</strong>ara el ataque.</li>
+<li><strong>NBA</strong> = <strong>comportamiento</strong> de red · <strong>WIPS</strong> = <strong>W</strong>i-Fi · <strong>HIPS</strong> = un <strong><em>host</strong></em>.</li>
+<li><strong>V</strong>ishing = <strong>v</strong>oz · <strong>SM</strong>ishing = <strong>SM</strong>S · <strong>Ph</strong>arming = <strong>D</strong>NS · <strong>Whal</strong>ing = pez gordo.</li>
+<li><strong>AH</strong> autentica · <strong>ESP</strong> <strong>esconde</strong> (cifra).</li>
+<li><strong>SNAT</strong> = origen (<em>source</em>) · <strong>DNAT</strong> = destino.</li>
+<li><strong>drop</strong> calla · <strong>block</strong> contesta que no · <strong>trusted</strong> acepta todo.</li>
+<li><code>--permanent</code> <strong>guarda</strong> · <code>--reload</code> <strong>aplica</strong>.</li>
+<li>Windows: <strong><code>set currentprofile state on</code></strong> activa · <strong><code>show currentprofile</code></strong> consulta.</li>
+<li><strong>E</strong>MMA = <strong>e</strong>n la red · <strong>MARIA</strong> = <strong>m</strong>uchos antivirus.</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td>IDS: suele ver una copia; avisa</td>
+<td>IPS: suele estar en línea; puede bloquear</td>
+</tr>
+<tr>
+<td>WAF: protege la web</td>
+<td>Cortafuegos de red: IP y puertos</td>
+</tr>
+<tr>
+<td><em>Phishing</em>: engaña para que pinche</td>
+<td><em>Pharming</em>: redirige aunque escriba bien</td>
+</tr>
+<tr>
+<td>Reject: responde</td>
+<td>Drop: no responde</td>
+</tr>
+<tr>
+<td>INPUT: hacia el equipo</td>
+<td>FORWARD: de paso</td>
+</tr>
+<tr>
+<td>Acceso remoto: un usuario</td>
+<td>Sitio a sitio: dos sedes</td>
+</tr>
+<tr>
+<td>Modo transporte: mantiene la cabecera IP</td>
+<td>Modo túnel: mete el paquete entero en otro</td>
+</tr>
+<tr>
+<td>L2TP: túnel sin cifrar</td>
+<td>L2TP/IPsec: cifrado</td>
+</tr>
+<tr>
+<td>Antivirus: firmas</td>
+<td>EDR: comportamiento y respuesta</td>
+</tr>
+<tr>
+<td>RADIUS: UDP, acceso a la red</td>
+<td>TACACS+: TCP, administrar equipos</td>
+</tr>
+<tr>
+<td>SIEM: relaciona registros</td>
+<td><em>Honeypot</em>: señuelo</td>
+</tr>
+<tr>
+<td>DMZ: servidores publicados</td>
+<td>Red interna: bases de datos y puestos</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong><code>netsh advfirewall set allprofiles on</code>:</strong> falta <code>state</code>. Es <strong><code>set allprofiles state on</code></strong>.</li>
+<li><strong><code>netsh advfirewall get currentprofile</code>:</strong> no existe <code>get</code>. Es <strong><code>show</code></strong>.</li>
+<li><strong><code>firewall-cmd --list-ports</code> para ver HTTPS:</strong> si está abierto como <strong>servicio</strong>, sale en <strong><code>--list-services</code></strong>.</li>
+<li><strong>«P2TP» y «KSEC»:</strong> no son protocolos de VPN. Sí lo son PPTP, L2F y L2TP.</li>
+<li><strong>«L2TP cifra»:</strong> no por sí solo; necesita IPsec.</li>
+<li><strong>«AH cifra»:</strong> no. Cifra <strong>ESP</strong>.</li>
+<li><strong>«Dos contraseñas son doble factor»:</strong> no, son la misma categoría.</li>
+<li><strong>«La llamada SIP falla solo con el exterior»:</strong> piense en el <strong>NAT</strong>.</li>
+<li><strong>«Cerrar siempre el puerto 80»:</strong> se recomienda dejarlo para <strong>redirigir a HTTPS</strong>.</li>
+<li><strong>«La DMZ puede entrar libremente en la red interna»:</strong> no; está prohibido por defecto.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>Defensa en profundidad, mínimo privilegio y denegar por defecto.</li>
+<li>Un cortafuegos con estado recuerda las conexiones; un WAF protege aplicaciones web.</li>
+<li>La DMZ aísla los servidores publicados de la red interna.</li>
+<li>El IDS avisa, el IPS bloquea, el SIEM relaciona registros y el <em>honeypot</em> es un señuelo.</li>
+<li>En firewalld, <code>--permanent</code> guarda y <code>--reload</code> aplica; <code>--list-services</code> consulta.</li>
+<li>En Windows, <code>netsh advfirewall set allprofiles state on</code> activa todos los perfiles.</li>
+<li>El doble factor combina dos categorías: saber, tener o ser.</li>
+<li>PPTP, L2F y L2TP son de capa 2; IPsec y WireGuard, de capa 3.</li>
+<li>En IPsec, AH autentica, ESP cifra e IKE negocia; el modo túnel protege el paquete entero.</li>
+<li>El <em>pharming</em> altera la resolución de nombres; el EDR vigila el comportamiento del equipo.</li>
+</ol>
+  </div>
+</article>

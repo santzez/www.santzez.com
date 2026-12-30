@@ -1,0 +1,741 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.9</div>
+    <h1 class="tema-cabecera__titulo">Seguridad en redes</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-principios-de-seguridad-en-red">1 · Principios de seguridad en red</a></li>
+<li><a href="#2-cortafuegos">2 · Cortafuegos</a></li>
+<li><a href="#3-deteccion-y-prevencion-de-intrusiones">3 · Detección y prevención de intrusiones</a></li>
+<li><a href="#4-cortafuegos-en-linux">4 · Cortafuegos en Linux</a></li>
+<li><a href="#5-firewall-de-windows">5 · Firewall de Windows</a></li>
+<li><a href="#6-acceso-remoto-seguro">6 · Acceso remoto seguro</a></li>
+<li><a href="#7-redes-privadas-virtuales-vpn">7 · Redes privadas virtuales (VPN)</a></li>
+<li><a href="#8-seguridad-en-el-puesto-del-usuario">8 · Seguridad en el puesto del usuario</a></li>
+<li><a href="#9-herramientas-del-ccn-cert-que-se-preguntan">9 · Herramientas del CCN-CERT que se preguntan</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-principios-de-seguridad-en-red" class="tema-h2">1 · Principios de seguridad en red</h2>
+<ul class="tema-lista">
+<li><strong>Defensa en profundidad:</strong> varias capas de protección. Si falla una, queda la siguiente.</li>
+<li><strong>Mínimo privilegio:</strong> cada usuario y equipo, solo con el acceso que necesita.</li>
+<li><strong>Denegar por defecto:</strong> se prohíbe todo y se abre solo lo necesario.</li>
+<li><strong>Segmentación:</strong> dividir la red (VLAN, subredes, zonas) para que un ataque no se extienda. El atacante que salta de un equipo a otro hace un <strong>movimiento lateral</strong>.</li>
+<li><strong>Confianza cero</strong> (<em>zero trust</em>): <strong>no se confía en nadie por estar dentro de la red</strong>. Cada acceso se comprueba.</li>
+</ul>
+<p><strong>Medidas del ENS (RD 311/2022):</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Medida</th>
+<th>Qué pide</th>
+</tr>
+<tr>
+<td><strong>mp.com.1</strong></td>
+<td><strong>Perímetro seguro:</strong> todo el tráfico con el exterior pasa por un sistema de protección. Se aplica en todas las categorías</td>
+</tr>
+<tr>
+<td><strong>mp.com.2</strong></td>
+<td>Confidencialidad: <strong>VPN cifradas</strong> al salir del dominio de seguridad propio</td>
+</tr>
+<tr>
+<td><strong>mp.com.3</strong></td>
+<td>Integridad y autenticidad: comprobar el otro extremo. En niveles medio y alto, también VPN cifradas</td>
+</tr>
+<tr>
+<td><strong>mp.com.4</strong></td>
+<td><strong>Separar los flujos</strong> de información en segmentos; la red inalámbrica, en uno propio. Desde categoría <strong>media</strong></td>
+</tr>
+<tr>
+<td><strong>op.mon.1</strong></td>
+<td>Herramientas de <strong>detección o prevención de intrusiones</strong></td>
+</tr>
+<tr>
+<td><strong>op.exp.6</strong></td>
+<td>Protección frente a <strong>código dañino</strong> en puestos, servidores y perímetro. En categoría alta, <strong>EDR</strong></td>
+</tr>
+<tr>
+<td><strong>op.acc.6</strong></td>
+<td>Autenticación. Desde <strong>zonas no controladas</strong>, como Internet, <strong>doble factor</strong>. El acceso remoto debe estar <strong>autorizado y cifrado</strong></td>
+</tr>
+<tr>
+<td><strong>mp.eq.1 a mp.eq.4</strong></td>
+<td>Puesto despejado, bloqueo por inactividad, portátiles y otros dispositivos</td>
+</tr>
+</table></div>
+<h2 id="2-cortafuegos" class="tema-h2">2 · Cortafuegos</h2>
+<p>Un <strong>cortafuegos</strong> (<em>firewall</em>) permite o bloquea el tráfico según unas <strong>reglas</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Qué mira</th>
+<th>Capa</th>
+</tr>
+<tr>
+<td><strong>Filtrado de paquetes</strong> (sin estado)</td>
+<td>IP, puerto y protocolo de cada paquete suelto</td>
+<td>3 y 4</td>
+</tr>
+<tr>
+<td><strong>Con estado</strong> (<em>stateful</em>)</td>
+<td>Además, <strong>la conexión a la que pertenece</strong>: deja pasar las respuestas</td>
+<td>3 y 4</td>
+</tr>
+<tr>
+<td><strong>De aplicación</strong> (proxy)</td>
+<td>El contenido del protocolo; corta la conexión en dos</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Nueva generación</strong> (<strong>NGFW</strong>)</td>
+<td>Aplicaciones, usuarios, IPS e inspección de TLS</td>
+<td>Hasta la 7</td>
+</tr>
+<tr>
+<td><strong>WAF</strong></td>
+<td><strong>Solo tráfico web</strong> (HTTP): inyección SQL, XSS</td>
+<td>7</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>UTM:</strong> un equipo que reúne cortafuegos, antivirus, filtro web, IPS y VPN.</li>
+<li><strong>De red:</strong> protege una red. <strong>De host:</strong> protege un equipo (firewalld, Firewall de Windows).</li>
+<li><strong>Orden de las reglas:</strong> en muchos cortafuegos, como <strong>iptables</strong>, se leen en orden y decide <strong>la primera que coincide</strong>; si ninguna lo hace, se aplica la política por defecto. En el <strong>Firewall de Windows</strong>, una regla que <strong>bloquea</strong> gana a otra que permite.</li>
+<li><strong>Rechazar</strong> (<em>reject</em>) avisa al origen; <strong>descartar</strong> (<em>drop</em>) no responde.</li>
+<li><strong>Clúster de cortafuegos:</strong> <strong>activo-pasivo</strong> (uno espera) o <strong>activo-activo</strong> (trabajan los dos).</li>
+</ul>
+<h3 class="tema-h3">Zona desmilitarizada (DMZ)</h3>
+<p>Subred <strong>entre Internet y la red interna</strong> para los <strong>servidores que dan servicio al exterior</strong>: web, correo, DNS público, proxy inverso. Si atacan uno, <strong>no llegan directamente a la red interna</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tráfico</th>
+<th>Regla habitual</th>
+</tr>
+<tr>
+<td>Internet → DMZ</td>
+<td>Solo los puertos publicados</td>
+</tr>
+<tr>
+<td>Internet → red interna</td>
+<td><strong>Prohibido</strong></td>
+</tr>
+<tr>
+<td>Red interna → DMZ e Internet</td>
+<td>Permitido lo necesario</td>
+</tr>
+<tr>
+<td><strong>DMZ → red interna</strong></td>
+<td><strong>Prohibido</strong>, salvo excepciones concretas (por ejemplo, web → base de datos)</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Con un cortafuegos:</strong> tres interfaces (Internet, DMZ y red interna).</li>
+<li><strong>Con dos cortafuegos:</strong> la DMZ queda entre los dos. Es más seguro, sobre todo si son de fabricantes distintos.</li>
+<li><strong>Las bases de datos</strong> van en la red interna, no en la DMZ.</li>
+<li><strong><em>Bastion host</em>:</strong> equipo expuesto y muy reforzado para resistir ataques.</li>
+</ul>
+<h3 class="tema-h3">NAT</h3>
+<ul class="tema-lista">
+<li><strong>SNAT:</strong> cambia la IP de <strong>origen</strong>. <strong>Masquerade</strong> es un SNAT con IP pública variable. <strong>DNAT:</strong> cambia la de <strong>destino</strong>; se usa para publicar un servidor interno.</li>
+<li><strong>NAT y voz IP:</strong> <strong>SIP</strong> escribe las direcciones IP <strong>dentro</strong> del mensaje, y el NAT no siempre las traduce: las llamadas con el exterior <strong>se cortan o se quedan sin audio</strong>. Se resuelve con <strong>STUN</strong>, <strong>TURN</strong> e <strong>ICE</strong>, o con un equipo de frontera (<strong>SBC</strong>).</li>
+</ul>
+<h2 id="3-deteccion-y-prevencion-de-intrusiones" class="tema-h2">3 · Detección y prevención de intrusiones</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Sistema</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong>IDS</strong></td>
+<td><strong>Detecta y avisa.</strong> Analiza una copia del tráfico</td>
+</tr>
+<tr>
+<td><strong>IPS</strong></td>
+<td><strong>Detecta y bloquea.</strong> Está <strong>en línea</strong>: el tráfico pasa por él</td>
+</tr>
+<tr>
+<td><strong>SIEM</strong></td>
+<td><strong>Reúne y relaciona</strong> los registros de muchos sistemas</td>
+</tr>
+<tr>
+<td><strong><em>Honeypot</strong></em></td>
+<td><strong>Señuelo</strong> para atraer atacantes y aprender de ellos. Una red de ellos es una <em>honeynet</em></td>
+</tr>
+<tr>
+<td><strong>NAC</strong></td>
+<td>Comprueba los equipos <strong>antes de dejarlos entrar</strong> en la red</td>
+</tr>
+<tr>
+<td><strong>DLP</strong></td>
+<td>Evita la <strong>fuga de datos</strong></td>
+</tr>
+<tr>
+<td><strong><em>Sandbox</strong></em></td>
+<td>Ejecuta archivos sospechosos en un entorno aislado</td>
+</tr>
+</table></div>
+<p><strong>Tipos de IDS e IPS</strong> según el NIST (SP 800-94):</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Vigila</th>
+</tr>
+<tr>
+<td><strong>De red</strong> (NIDS, NIPS)</td>
+<td>El tráfico de un segmento</td>
+</tr>
+<tr>
+<td><strong>Inalámbrico</strong> (WIPS)</td>
+<td>La red Wi-Fi</td>
+</tr>
+<tr>
+<td><strong>De comportamiento de red</strong> (<strong>NBA</strong>)</td>
+<td><strong>Flujos inusuales</strong>: ataques DoS, algunos tipos de <em>malware</em></td>
+</tr>
+<tr>
+<td><strong>De equipo</strong> (HIDS, HIPS)</td>
+<td>Un solo equipo: registros, archivos y procesos</td>
+</tr>
+</table></div>
+<p><strong>Métodos de detección:</strong> por <strong>firmas</strong> (patrones conocidos; le cuesta ver ataques nuevos), por <strong>anomalías</strong> (lo que se sale de lo normal; más falsos positivos) y por <strong>análisis de protocolos con estado</strong> (compara con el uso correcto del protocolo).</p>
+<ul class="tema-lista">
+<li><strong>Falso positivo:</strong> avisa sin haber ataque. <strong>Falso negativo:</strong> hay ataque y no avisa. Es el más peligroso.</li>
+<li><strong>Ejemplos:</strong> <strong>Snort</strong> y <strong>Suricata</strong> (IDS e IPS de red), <strong>Wazuh</strong> (HIDS y SIEM).</li>
+</ul>
+<p><strong>Denegación de servicio (DoS y DDoS):</strong> saturar un servicio. En la <strong>distribuida</strong>, desde muchos equipos (<em>botnet</em>). Se combate con filtrado en el operador, límites de peticiones y CDN.</p>
+<h2 id="4-cortafuegos-en-linux" class="tema-h2">4 · Cortafuegos en Linux</h2>
+<h3 class="tema-h3">firewalld (RHEL)</h3>
+<p>Trabaja con <strong>zonas</strong>: cada interfaz u origen pertenece a una, con sus servicios y puertos permitidos.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Zona</th>
+<th>Comportamiento</th>
+</tr>
+<tr>
+<td><strong>drop</strong></td>
+<td>Descarta todo lo entrante, <strong>sin responder</strong></td>
+</tr>
+<tr>
+<td><strong>block</strong></td>
+<td><strong>Rechaza</strong> todo lo entrante, avisando</td>
+</tr>
+<tr>
+<td><strong>public</strong></td>
+<td>Solo lo permitido. <strong>Suele ser la zona por defecto</strong> (se ve con <code>--get-default-zone</code>)</td>
+</tr>
+<tr>
+<td><strong>dmz</strong></td>
+<td>Equipos accesibles desde fuera</td>
+</tr>
+<tr>
+<td><strong>internal · work · home</strong></td>
+<td>Redes de más confianza</td>
+</tr>
+<tr>
+<td><strong>trusted</strong></td>
+<td><strong>Acepta todo</strong></td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><code>firewall-cmd --state</code></td>
+<td>Ver si funciona</td>
+</tr>
+<tr>
+<td><code>firewall-cmd --get-active-zones</code></td>
+<td>Zonas activas y sus interfaces</td>
+</tr>
+<tr>
+<td><strong><code>firewall-cmd --zone=public --list-services</code></strong></td>
+<td><strong>Servicios permitidos</strong> en la zona</td>
+</tr>
+<tr>
+<td><code>firewall-cmd --zone=public --list-ports</code></td>
+<td>Puertos abiertos</td>
+</tr>
+<tr>
+<td><code>firewall-cmd --zone=public --list-all</code></td>
+<td>Toda la configuración de la zona</td>
+</tr>
+<tr>
+<td><code>firewall-cmd --permanent --zone=public --add-service=https</code></td>
+<td>Permitir HTTPS de forma permanente</td>
+</tr>
+<tr>
+<td><code>firewall-cmd --permanent --add-port=8443/tcp</code></td>
+<td>Abrir un puerto</td>
+</tr>
+<tr>
+<td><code>firewall-cmd --permanent --remove-service=http</code></td>
+<td>Quitar un servicio</td>
+</tr>
+<tr>
+<td><strong><code>firewall-cmd --reload</code></strong></td>
+<td><strong>Aplicar</strong> lo permanente</td>
+</tr>
+<tr>
+<td><code>firewall-cmd --runtime-to-permanent</code></td>
+<td>Guardar lo que está activo</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Sin <code>--permanent</code></strong>, el cambio es <strong>inmediato, pero se pierde</strong> al recargar o reiniciar.</li>
+<li><strong>Con <code>--permanent</code></strong>, se guarda, pero <strong>no actúa hasta</strong> <code>--reload</code>.</li>
+</ul>
+<h3 class="tema-h3">iptables, nftables y ufw</h3>
+<p><strong>iptables</strong> organiza las reglas en <strong>tablas</strong> y <strong>cadenas</strong>:</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tabla</th>
+<th>Uso</th>
+<th>Cadenas principales</th>
+</tr>
+<tr>
+<td><strong>filter</strong> (por defecto)</td>
+<td>Permitir o bloquear</td>
+<td><strong>INPUT</strong> (hacia el equipo), <strong>OUTPUT</strong> (desde el equipo), <strong>FORWARD</strong> (de paso)</td>
+</tr>
+<tr>
+<td><strong>nat</strong></td>
+<td>Traducir direcciones</td>
+<td>PREROUTING (DNAT), POSTROUTING (SNAT)</td>
+</tr>
+<tr>
+<td><strong>mangle</strong></td>
+<td>Modificar paquetes</td>
+<td>Todas</td>
+</tr>
+<tr>
+<td><strong>raw</strong></td>
+<td>Excepciones al seguimiento de conexiones</td>
+<td>PREROUTING, OUTPUT</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Opción</th>
+<th>Significado</th>
+</tr>
+<tr>
+<td><code>-A</code> · <code>-I</code> · <code>-D</code></td>
+<td>Añadir al final · insertar al principio · borrar</td>
+</tr>
+<tr>
+<td><code>-L</code> · <code>-n</code> · <code>-v</code></td>
+<td>Listar · sin resolver nombres · con detalle</td>
+</tr>
+<tr>
+<td><code>-P</code></td>
+<td>Política por defecto de la cadena</td>
+</tr>
+<tr>
+<td><code>-F</code></td>
+<td>Vaciar las reglas</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>Tabla</td>
+</tr>
+<tr>
+<td><code>-p</code> · <code>--dport</code></td>
+<td>Protocolo · puerto de destino</td>
+</tr>
+<tr>
+<td><code>-s</code> · <code>-d</code></td>
+<td>Origen · destino</td>
+</tr>
+<tr>
+<td><code>-i</code> · <code>-o</code></td>
+<td>Interfaz de entrada · de salida</td>
+</tr>
+<tr>
+<td><code>-j</code></td>
+<td>Acción: <strong>ACCEPT</strong>, <strong>DROP</strong>, <strong>REJECT</strong>, LOG, SNAT, DNAT, MASQUERADE</td>
+</tr>
+</table></div>
+<pre class="tema-codigo"><code>iptables -P INPUT DROP
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A INPUT -p tcp -s 192.168.10.0/24 --dport 22 -j ACCEPT
+iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+iptables -t nat -L -n</code></pre>
+<ul class="tema-lista">
+<li>Las reglas se pierden al reiniciar si no se guardan (<code>iptables-save</code>).</li>
+<li><strong>nftables</strong> (orden <code>nft</code>) es el <strong>sucesor</strong> de iptables. Lo usa firewalld por debajo. Reglas: <code>nft list ruleset</code>.</li>
+<li><strong>ufw</strong> (Ubuntu): <code>ufw enable</code>, <code>ufw allow 22</code>, <code>ufw deny 23</code>, <code>ufw status verbose</code>.</li>
+</ul>
+<h2 id="5-firewall-de-windows" class="tema-h2">5 · Firewall de Windows</h2>
+<p>Tiene tres <strong>perfiles</strong>: <strong>dominio</strong> (se activa solo cuando el equipo, unido a un dominio, se autentica ante su controlador), <strong>privado</strong> y <strong>público</strong> (el de las redes no identificadas).</p>
+<p><strong>Por defecto:</strong> bloquea lo <strong>entrante</strong> no solicitado y permite lo <strong>saliente</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong><code>netsh advfirewall show currentprofile</code></strong></td>
+<td><strong>Ver</strong> el perfil activo</td>
+</tr>
+<tr>
+<td><code>netsh advfirewall show allprofiles</code></td>
+<td>Ver todos los perfiles</td>
+</tr>
+<tr>
+<td><strong><code>netsh advfirewall set currentprofile state on</code></strong></td>
+<td><strong>Activar</strong> en el perfil activo</td>
+</tr>
+<tr>
+<td><strong><code>netsh advfirewall set allprofiles state on</code></strong></td>
+<td><strong>Activar en todos</strong> los perfiles</td>
+</tr>
+<tr>
+<td><code>netsh advfirewall reset</code></td>
+<td>Volver a los valores por defecto</td>
+</tr>
+<tr>
+<td><code>netsh advfirewall export ruta</code></td>
+<td>Guardar la configuración</td>
+</tr>
+<tr>
+<td><code>netsh advfirewall firewall add rule name="Web" dir=in action=allow protocol=TCP localport=443</code></td>
+<td>Crear una regla de entrada</td>
+</tr>
+</table></div>
+<p><strong>La estructura es siempre <code>set</code> + perfil + <code>state on</code>.</strong> No existen <code>enable</code> ni <code>get</code>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>PowerShell</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><code>Get-NetFirewallProfile</code></td>
+<td>Ver los perfiles</td>
+</tr>
+<tr>
+<td><code>Set-NetFirewallProfile -All -Enabled True</code></td>
+<td>Activar todos</td>
+</tr>
+<tr>
+<td><code>New-NetFirewallRule -DisplayName "Web" -Direction Inbound -Protocol TCP -LocalPort 443 -Action Allow</code></td>
+<td>Crear una regla</td>
+</tr>
+</table></div>
+<p>Consola gráfica: <code>wf.msc</code>.</p>
+<h2 id="6-acceso-remoto-seguro" class="tema-h2">6 · Acceso remoto seguro</h2>
+<p><strong>Doble factor de autenticación (2FA o MFA):</strong> combinar <strong>dos categorías distintas</strong>:</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Factor</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td><strong>Algo que se sabe</strong></td>
+<td>Contraseña, PIN</td>
+</tr>
+<tr>
+<td><strong>Algo que se tiene</strong></td>
+<td>Móvil, tarjeta, llave de seguridad</td>
+</tr>
+<tr>
+<td><strong>Algo que se es</strong></td>
+<td>Huella, cara</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Contraseña + código por SMS</strong> es doble factor. <strong>Dos contraseñas, no.</strong></li>
+<li><strong>OTP:</strong> código de un solo uso. <strong>TOTP:</strong> cambia con el tiempo (aplicaciones del móvil).</li>
+<li>El SMS es el más débil: se puede robar duplicando la tarjeta (<em>SIM swapping</em>).</li>
+</ul>
+<p><strong>AAA:</strong> <strong>autenticación</strong> (quién es), <strong>autorización</strong> (qué puede hacer) y <strong>contabilidad</strong> o <em>accounting</em> (qué ha hecho).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th><strong>RADIUS</strong></th>
+<th><strong>TACACS+</strong></th>
+</tr>
+<tr>
+<td>Transporte</td>
+<td><strong>UDP</strong> 1812 y 1813</td>
+<td><strong>TCP</strong> 49</td>
+</tr>
+<tr>
+<td>Protege</td>
+<td>Solo la contraseña</td>
+<td>Todo el cuerpo del mensaje, con un método ya débil</td>
+</tr>
+<tr>
+<td>Uso típico</td>
+<td>Acceso a la red: Wi-Fi, VPN</td>
+<td>Administración de equipos de red</td>
+</tr>
+</table></div>
+<p><strong>Otras piezas:</strong></p>
+<ul class="tema-lista">
+<li><strong>SSH</strong> (22) y <strong>RDP</strong> (3389) no se publican directamente en Internet: se usan a través de una <strong>VPN</strong>, de una puerta de enlace de Escritorio remoto o de <strong>ZTNA</strong>, que da acceso solo a una aplicación concreta tras comprobar al usuario y al equipo.</li>
+<li><strong>Portal cautivo:</strong> <strong>página web que controla el acceso a una red</strong>, normalmente Wi-Fi. Pide identificarse o aceptar las condiciones.</li>
+<li><strong>Equipo de salto</strong> (<em>jump server</em>): único punto desde el que se administran los servidores.</li>
+<li><strong>HTTPS en un servidor publicado:</strong> se recomienda dejar abierto el puerto <strong>80 solo para redirigir a HTTPS</strong>, y activar HSTS.</li>
+</ul>
+<h2 id="7-redes-privadas-virtuales-vpn" class="tema-h2">7 · Redes privadas virtuales (VPN)</h2>
+<p>Una <strong>VPN</strong> crea un <strong>túnel</strong> a través de una red pública para comunicar equipos o sedes como si estuvieran en una red privada. Puede aportar <strong>confidencialidad, integridad y autenticación</strong>, según el protocolo: <strong>un túnel no cifra por sí mismo</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Une</th>
+</tr>
+<tr>
+<td><strong>De acceso remoto</strong></td>
+<td><strong>Un usuario</strong> con la red de la organización (teletrabajo)</td>
+</tr>
+<tr>
+<td><strong>Sitio a sitio</strong></td>
+<td><strong>Dos sedes</strong>, de cortafuegos a cortafuegos</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Túnel completo:</strong> todo el tráfico del usuario va por la VPN. <strong>Túnel dividido</strong> (<em>split tunneling</em>): solo el de la organización; el resto sale directo a Internet. Es más rápido, pero menos seguro.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Protocolo</th>
+<th>Capa</th>
+<th>Cifrado</th>
+<th>Puertos</th>
+</tr>
+<tr>
+<td><strong>PPTP</strong></td>
+<td><strong>Enlace (2)</strong></td>
+<td>MPPE (RC4). <strong>Inseguro, no usar</strong></td>
+<td>TCP 1723 y GRE</td>
+</tr>
+<tr>
+<td><strong>L2F</strong></td>
+<td><strong>Enlace (2)</strong></td>
+<td>No cifra. Histórico, de Cisco</td>
+<td>UDP 1701</td>
+</tr>
+<tr>
+<td><strong>L2TP</strong></td>
+<td><strong>Enlace (2)</strong></td>
+<td><strong>No cifra por sí solo</strong>: se une a <strong>IPsec</strong></td>
+<td>UDP 1701</td>
+</tr>
+<tr>
+<td><strong>IPsec</strong></td>
+<td><strong>Red (3)</strong></td>
+<td>Sí, con ESP</td>
+<td>UDP 500 y 4500; protocolos IP 50 y 51</td>
+</tr>
+<tr>
+<td><strong>WireGuard</strong></td>
+<td><strong>Red (3)</strong></td>
+<td>Sí: ChaCha20</td>
+<td>UDP, configurable</td>
+</tr>
+<tr>
+<td><strong>OpenVPN</strong></td>
+<td>Usa <strong>TLS</strong></td>
+<td>Sí</td>
+<td><strong>UDP 1194</strong> por defecto; admite TCP</td>
+</tr>
+<tr>
+<td><strong>SSTP</strong></td>
+<td>Usa <strong>TLS</strong>. De Microsoft</td>
+<td>Sí</td>
+<td><strong>TCP 443</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>L2TP</strong> nació de unir PPTP y L2F.</li>
+<li><strong>GRE</strong> encapsula, pero <strong>no cifra</strong>.</li>
+<li><strong>WireGuard</strong> funciona como una <strong>interfaz de red virtual dentro del núcleo de Linux</strong>. Es sencillo y rápido, y cada equipo se identifica con su clave pública.</li>
+<li><strong>MACsec</strong> (802.1AE) cifra en la capa 2 <strong>dentro de la red local</strong>; no es una VPN de acceso remoto.</li>
+<li><strong>VPN con TLS:</strong> atraviesan bien los cortafuegos, porque pueden usar el puerto 443.</li>
+<li><strong>MPLS</strong> separa el tráfico de cada cliente, pero <strong>no lo cifra</strong> (tema IV.6).</li>
+</ul>
+<h3 class="tema-h3">IPsec</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Pieza</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>AH</strong> (protocolo IP 51)</td>
+<td>Integridad y autenticación. <strong>No cifra</strong></td>
+</tr>
+<tr>
+<td><strong>ESP</strong> (protocolo IP 50)</td>
+<td><strong>Puede cifrar</strong> y dar integridad y autenticación, según se configure</td>
+</tr>
+<tr>
+<td><strong>IKE</strong> (UDP <strong>500</strong>, o 4500 con NAT)</td>
+<td><strong>Autentica</strong> a los extremos y <strong>negocia</strong> las claves y los algoritmos. La versión actual es <strong>IKEv2</strong></td>
+</tr>
+<tr>
+<td><strong>SA</strong></td>
+<td>Acuerdo de seguridad <strong>en un solo sentido</strong>: hacen falta dos</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Modo</th>
+<th>Protege</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>Transporte</strong></td>
+<td>La carga del paquete; se mantiene la cabecera IP original (AH protege también parte de ella)</td>
+<td>Entre dos equipos</td>
+</tr>
+<tr>
+<td><strong>Túnel</strong></td>
+<td><strong>El paquete entero</strong>, dentro de otro nuevo</td>
+<td><strong>Entre sedes</strong></td>
+</tr>
+</table></div>
+<p><strong>NAT-T:</strong> mete ESP en <strong>UDP 4500</strong> para atravesar un NAT. <strong>AH no es compatible con NAT</strong>, porque protege también las direcciones IP.</p>
+<h2 id="8-seguridad-en-el-puesto-del-usuario" class="tema-h2">8 · Seguridad en el puesto del usuario</h2>
+<h3 class="tema-h3">Amenazas</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Ataque</th>
+<th>En qué consiste</th>
+</tr>
+<tr>
+<td><strong><em>Phishing</strong></em></td>
+<td><strong>Correo</strong> que suplanta a una entidad para robar datos</td>
+</tr>
+<tr>
+<td><strong><em>Spear phishing</strong></em></td>
+<td><em>Phishing</em> <strong>dirigido</strong> a una persona o grupo concreto</td>
+</tr>
+<tr>
+<td><strong><em>Whaling</strong></em></td>
+<td>Dirigido a <strong>altos cargos</strong></td>
+</tr>
+<tr>
+<td><strong><em>Smishing</strong></em></td>
+<td>Por <strong>SMS</strong></td>
+</tr>
+<tr>
+<td><strong><em>Vishing</strong></em></td>
+<td>Por <strong>llamada telefónica</strong></td>
+</tr>
+<tr>
+<td><strong><em>QRishing</strong></em></td>
+<td>Con un <strong>código QR</strong> falso</td>
+</tr>
+<tr>
+<td><strong><em>Pharming</strong></em></td>
+<td><strong>Altera la resolución de nombres</strong> (archivo <em>hosts</em> o DNS): lleva a una web falsa <strong>aunque se escriba bien la dirección</strong></td>
+</tr>
+<tr>
+<td><strong><em>Baiting</strong></em></td>
+<td>Un cebo, como un USB abandonado</td>
+</tr>
+<tr>
+<td><strong><em>Watering hole</strong></em></td>
+<td>Infectar una web que la víctima visita</td>
+</tr>
+</table></div>
+<p>El <em>malware</em> (virus, gusano, troyano, <em>ransomware</em>, <em>keylogger</em>) está en el tema IV.5.</p>
+<h3 class="tema-h3">Protección</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Medida</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>Antivirus</strong></td>
+<td>Detecta código dañino, sobre todo por firmas</td>
+</tr>
+<tr>
+<td><strong>EDR</strong></td>
+<td><strong>Vigila el comportamiento</strong> del equipo, investiga y responde: aísla, detiene procesos</td>
+</tr>
+<tr>
+<td><strong>XDR</strong></td>
+<td>Como el EDR, uniendo también red, correo y nube</td>
+</tr>
+<tr>
+<td><strong>Cortafuegos personal</strong></td>
+<td>Filtra las conexiones del equipo</td>
+</tr>
+<tr>
+<td><strong>Bastionado</strong> (<em>hardening</em>)</td>
+<td><strong>Reducir la superficie de ataque</strong>: quitar lo que no se usa, cerrar puertos, cambiar claves por defecto</td>
+</tr>
+<tr>
+<td><strong>Lista blanca de aplicaciones</strong></td>
+<td>Solo se ejecuta lo autorizado: <strong>AppLocker</strong> en Windows</td>
+</tr>
+<tr>
+<td><strong>Cifrado de disco</strong></td>
+<td><strong>BitLocker</strong> (Windows, normalmente con el chip <strong>TPM</strong>), <strong>LUKS</strong> (Linux), <strong>FileVault</strong> (macOS)</td>
+</tr>
+<tr>
+<td><strong>Actualizaciones</strong></td>
+<td>Corrigen vulnerabilidades conocidas</td>
+</tr>
+<tr>
+<td><strong>Usuario sin privilegios</strong></td>
+<td>Trabajar sin cuenta de administrador. <strong>UAC</strong> pide permiso para los cambios</td>
+</tr>
+<tr>
+<td><strong>MDM</strong></td>
+<td>Gestionar móviles y portátiles: bloquear o borrar a distancia</td>
+</tr>
+<tr>
+<td><strong>Bloqueo de pantalla</strong></td>
+<td>Por inactividad (ENS, mp.eq.2)</td>
+</tr>
+<tr>
+<td><strong>Formación</strong></td>
+<td>Reconocer correos y llamadas falsas</td>
+</tr>
+</table></div>
+<p><strong>BYOD:</strong> usar dispositivos propios para el trabajo. Exige normas y separar los datos de la organización.</p>
+<p><strong>Si se sospecha una infección:</strong> desconectar el equipo de la red, <strong>no apagarlo</strong> sin indicación (se pierden pruebas de la memoria) y avisar al equipo de seguridad.</p>
+<h2 id="9-herramientas-del-ccn-cert-que-se-preguntan" class="tema-h2">9 · Herramientas del CCN-CERT que se preguntan</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>EMMA</strong></td>
+<td><strong>Visibilidad y control de acceso a la red</strong> (<strong>NAC</strong>)</td>
+</tr>
+<tr>
+<td><strong>MARIA</strong></td>
+<td>Análisis <strong>estático</strong> de código dañino con <strong>varios antivirus</strong>. Integrada en ADA</td>
+</tr>
+<tr>
+<td><strong>CARMEN</strong></td>
+<td>Detección de amenazas avanzadas (APT)</td>
+</tr>
+<tr>
+<td><strong>CLARA</strong></td>
+<td>Cumplimiento del ENS en equipos Windows y Linux</td>
+</tr>
+<tr>
+<td><strong>PILAR</strong></td>
+<td>Análisis de riesgos</td>
+</tr>
+<tr>
+<td><strong>REYES</strong></td>
+<td>Intercambio de información sobre amenazas</td>
+</tr>
+<tr>
+<td><strong>OLVIDO</strong></td>
+<td>Borrado seguro</td>
+</tr>
+</table></div>
+<p>Las dos primeras han salido en exámenes, en 2024 y en 2019. La lista completa está en el tema IV.5.</p>
+  </div>
+</article>
