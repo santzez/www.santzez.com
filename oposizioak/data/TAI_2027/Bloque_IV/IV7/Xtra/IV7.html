@@ -1,0 +1,258 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.7</div>
+    <h1 class="tema-cabecera__titulo">Modelos TCP/IP y OSI</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.7 · El modelo TCP/IP y el modelo de referencia de interconexión de sistemas abiertos (OSI) de ISO. Protocolos TCP/IP.</strong> Es uno de los temas con más preguntas del bloque IV: de media, <strong>3,4 en la primera parte y 2,8 en el supuesto</strong> [Estimación, exámenes de 2019 a 2025]. <strong>El cálculo de subredes ha salido en todos los supuestos analizados.</strong> Los datos están contrastados con los RFC y con el registro de puertos de IANA. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>1 · OSI</td>
+<td>Siete capas, primitivas, FCAPS</td>
+<td>Presentación = sintaxis, cifrado y compresión</td>
+</tr>
+<tr>
+<td>2 · TCP/IP</td>
+<td>Cuatro capas</td>
+<td>ICMP está en la capa de Internet</td>
+</tr>
+<tr>
+<td>3 · IPv4</td>
+<td>Cabecera, clases, direcciones especiales, NAT</td>
+<td>La clase la da el primer octeto</td>
+</tr>
+<tr>
+<td>4 · Subnetting</td>
+<td>Fórmulas y cuatro tipos de ejercicio</td>
+<td>Hosts = 2^(32−n) − 2</td>
+</tr>
+<tr>
+<td>5 · IPv6</td>
+<td>Formato, prefijos, cabecera</td>
+<td>Multidifusión = ff00::/8</td>
+</tr>
+<tr>
+<td>6 · ARP, ICMP, DHCP</td>
+<td>Función y puertos</td>
+<td>ARP: de IP a MAC</td>
+</tr>
+<tr>
+<td>7 · TCP y UDP</td>
+<td>Comparación</td>
+<td>TCP fiable y con conexión; UDP no</td>
+</tr>
+<tr>
+<td>8 · Puertos</td>
+<td>Tabla, rangos, DNS y FTP</td>
+<td>22 SSH y SCP, 23 Telnet, 5060 SIP</td>
+</tr>
+<tr>
+<td>9 · Enrutamiento</td>
+<td>Vector distancia y estado de enlace</td>
+<td>RIP e IGRP / OSPF e IS-IS</td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>7 / 4</strong></td>
+<td>Capas de OSI / de TCP/IP</td>
+<td>1 y 2</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 7498-1:1994</strong></td>
+<td>Versión actual del modelo OSI</td>
+<td>1 · OSI</td>
+</tr>
+<tr>
+<td><strong>32 / 128 bits</strong></td>
+<td>Dirección IPv4 / IPv6</td>
+<td>3 y 5</td>
+</tr>
+<tr>
+<td><strong>20 a 60 / 40 bytes</strong></td>
+<td>Cabecera IPv4 / cabecera fija IPv6</td>
+<td>3 y 5</td>
+</tr>
+<tr>
+<td><strong>8 bytes</strong></td>
+<td>Cabecera UDP</td>
+<td>7 · TCP y UDP</td>
+</tr>
+<tr>
+<td><strong>1.280 bytes</strong></td>
+<td>MTU mínima de un enlace IPv6</td>
+<td>5 · IPv6</td>
+</tr>
+<tr>
+<td><strong>/25 = 126 · /26 = 62 · /27 = 30 · /28 = 14</strong></td>
+<td>Hosts utilizables</td>
+<td>4 · Subnetting</td>
+</tr>
+<tr>
+<td><strong>/20 = 4.094 · /21 = 2.046 · /24 = 254</strong></td>
+<td>Hosts utilizables. Excepciones: /31 = 2 en punto a punto, /32 = 1</td>
+<td>4 · Subnetting</td>
+</tr>
+<tr>
+<td><strong>100.64.0.0/10</strong></td>
+<td>Direcciones compartidas para CG-NAT</td>
+<td>3 · IPv4</td>
+</tr>
+<tr>
+<td><strong>0-1023 / 1024-49151 / 49152-65535</strong></td>
+<td>Rangos de puertos</td>
+<td>8 · Puertos</td>
+</tr>
+<tr>
+<td><strong>67 y 68 UDP</strong></td>
+<td>DHCP: servidor y cliente</td>
+<td>6 · DHCP</td>
+</tr>
+<tr>
+<td><strong>15 saltos</strong></td>
+<td>Máximo de RIP; 16 es infinito</td>
+<td>9 · Enrutamiento</td>
+</tr>
+<tr>
+<td><strong>179 TCP / protocolo 89</strong></td>
+<td>BGP / OSPF</td>
+<td>9 · Enrutamiento</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong>OSI de arriba abajo, «APSTREF»:</strong> <strong>A</strong>plicación · <strong>P</strong>resentación · <strong>S</strong>esión · <strong>T</strong>ransporte · <strong>RE</strong>d · <strong>E</strong>nlace · <strong>F</strong>ísica.</li>
+<li><strong>FCAPS:</strong> Fallos · Configuración · Contabilidad (<em>Accounting</em>) · Rendimiento (<em>Performance</em>) · <strong>Seguridad</strong>.</li>
+<li><strong>Octetos de máscara:</strong> 128 · 192 · 224 · 240 · 248 · 252 · 254 · 255. Cualquier otro (salvo 0) es falso, y los unos van seguidos.</li>
+<li><strong>Salto = 256 − octeto de la máscara.</strong> Las redes empiezan en los múltiplos del salto; la difusión es la siguiente red menos 1.</li>
+<li><strong>¿Cuántos bits?</strong> Subredes: 2^bits ≥ las que piden. Hosts: 2^bits − 2 ≥ los que piden.</li>
+<li><strong>IPv6 por la primera letra:</strong> <code>ff</code> = multidifusión · <code>fe80::/10</code> = enlace local · <code>fc</code> y <code>fd</code> = privada (ULA) · <code>2001:db8</code> = ejemplos.</li>
+<li><strong>DHCP = DORA:</strong> <em>Discover</em>, <em>Offer</em>, <em>Request</em>, <em>Acknowledge</em>.</li>
+<li><strong>Correo seguro:</strong> 993 IMAPS · 995 POP3S · 465 envío con TLS desde el principio · 587 envío con STARTTLS.</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td><strong>ARP</strong>: de IP a MAC</td>
+<td><strong>RARP</strong>: de MAC a IP</td>
+</tr>
+<tr>
+<td>Clase A por el primer octeto: <code>10.x</code></td>
+<td>Máscara /25: no cambia la clase</td>
+</tr>
+<tr>
+<td>Direcciones de una /20: 4.096</td>
+<td>Hosts utilizables: 4.094</td>
+</tr>
+<tr>
+<td><code>224.0.0.0/4</code>: multidifusión <strong>IPv4</strong></td>
+<td><code>ff00::/8</code>: multidifusión <strong>IPv6</strong></td>
+</tr>
+<tr>
+<td><code>fe80::/10</code>: enlace local</td>
+<td><code>fec0::/10</code>: local de sitio, obsoleta</td>
+</tr>
+<tr>
+<td><em>Hop Limit</em>: saltos</td>
+<td><em>Payload Length</em>: tamaño · <em>Next Header</em>: cabecera siguiente</td>
+</tr>
+<tr>
+<td><strong>Presentación</strong>: cifrado, compresión, sintaxis</td>
+<td><strong>Sesión</strong>: diálogo y sincronización</td>
+</tr>
+<tr>
+<td>LLC y MAC: subcapas de <strong>enlace</strong></td>
+<td>No son de la capa de sesión</td>
+</tr>
+<tr>
+<td>Servicio confirmado: 4 primitivas</td>
+<td>No confirmado: 2 (<em>Request</em> e <em>Indication</em>)</td>
+</tr>
+<tr>
+<td>Vector distancia: RIP, IGRP</td>
+<td>Estado de enlace: OSPF, IS-IS, OLSR</td>
+</tr>
+<tr>
+<td><strong>CG-NAT</strong>: en la red del operador</td>
+<td><strong>PAT</strong>: en el router del cliente</td>
+</tr>
+<tr>
+<td>SSH y SCP: puerto 22 los dos</td>
+<td>FTP: 21 · Telnet: 23</td>
+</tr>
+<tr>
+<td>DNS: protocolo de <strong>soporte</strong></td>
+<td>FTP: protocolo de <strong>usuario</strong></td>
+</tr>
+<tr>
+<td>FTP activo: abre los datos el servidor</td>
+<td>FTP pasivo: los abre el cliente</td>
+</tr>
+<tr>
+<td>FTPS: FTP con TLS</td>
+<td>SFTP: va sobre SSH</td>
+</tr>
+<tr>
+<td>Control de flujo: protege al receptor</td>
+<td>Control de congestión: protege a la red</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>Direcciones en vez de hosts:</strong> ponen 4.096 junto a 4.094. Hay que restar 2.</li>
+<li><strong>Red y difusión cambiadas por el rango de hosts:</strong> 10.20.30.1 y 10.20.30.62 son el primer y el último host, no la red y la difusión.</li>
+<li><strong>La tercera subred no es la segunda:</strong> la primera es la de la propia dirección de red; se cuenta desde ahí.</li>
+<li><strong>Prefijo bien calculado con otra máscara:</strong> <code>10.30.28.0/22</code>, <code>/23</code> y <code>/24</code> aparecen juntas; decide el prefijo.</li>
+<li><strong>«Mínima» o «más adecuada»:</strong> el prefijo más corto que cumple el número de subredes, o el más largo que cumple el de hosts.</li>
+<li><strong>Capas de OSI incompletas:</strong> una lista de seis capas, sin la de enlace.</li>
+<li><strong>«TCP/IP tiene capa de sesión»:</strong> falso; tiene cuatro capas.</li>
+<li><strong>SIP:</strong> 5060 en TCP <strong>y</strong> en UDP, no solo en UDP ni en el 6050.</li>
+<li><strong>OSPF:</strong> el 89 es su número de protocolo IP, no un puerto.</li>
+<li><strong>Fragmentación:</strong> los routers IPv6 nunca fragmentan; los IPv4 pueden hacerlo.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>OSI tiene siete capas y es teórico; TCP/IP tiene cuatro y es el que se usa.</li>
+<li>Cada capa da servicio a la superior y encapsula sus datos.</li>
+<li>IPv4 usa 32 bits; clases A (1-126), B (128-191), C (192-223), D multidifusión y E reservada.</li>
+<li>Privadas: 10/8, 172.16/12 y 192.168/16. CG-NAT: 100.64/10.</li>
+<li>Hosts = 2^(32−n) − 2; salto = 256 − octeto de la máscara.</li>
+<li>IPv6 usa 128 bits, no tiene difusión ni suma de comprobación y sustituye ARP por NDP.</li>
+<li>ARP obtiene la MAC; ICMP informa de errores; DHCP reparte la configuración (DORA).</li>
+<li>TCP es fiable y con conexión (SYN, SYN-ACK, ACK); UDP es ligero y sin garantías.</li>
+<li>Puertos conocidos: 0-1023; registrados: 1024-49151; dinámicos: 49152-65535.</li>
+<li>RIP e IGRP, vector distancia; OSPF e IS-IS, estado de enlace; BGP, entre sistemas autónomos.</li>
+</ol>
+  </div>
+</article>

@@ -1,0 +1,234 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.4</div>
+    <h1 class="tema-cabecera__titulo">Administración de redes de área local</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.4 · Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico.</strong> Pesa sobre todo en el supuesto: de media, <strong>3 preguntas de 20</strong>, y 1,8 en la primera parte [Estimación, exámenes de 2019 a 2025]. Se repiten <strong>Directorio Activo, VLAN en switches Cisco, SNMP y dispositivos móviles</strong>. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>2 · Directorio Activo</td>
+<td>Bosque, dominio, OU, sitio, FSMO</td>
+<td>La OU sirve para aplicar GPO y delegar</td>
+</tr>
+<tr>
+<td>3 · Usuarios y grupos</td>
+<td>Ámbitos, herramientas, PowerShell</td>
+<td><code>dsa.msc</code> en el dominio; <code>lusrmgr.msc</code>, en local</td>
+</tr>
+<tr>
+<td>4 · Directivas</td>
+<td>GPO, LSDOU, PSO</td>
+<td>PSO = contraseñas distintas en el mismo dominio</td>
+</tr>
+<tr>
+<td>5 · LDAP e identidad</td>
+<td>DN, 802.1X</td>
+<td>LDAP 389, LDAPS 636</td>
+</tr>
+<tr>
+<td>6 · VLAN</td>
+<td>802.1Q, acceso y troncal, SVI</td>
+<td><code>switchport access vlan 10</code></td>
+</tr>
+<tr>
+<td>7 · STP y puertos</td>
+<td>Bucles, <em>port security</em></td>
+<td><em>Sticky</em> pasa a la configuración en ejecución</td>
+</tr>
+<tr>
+<td>8 · PoE</td>
+<td>af, at, bt</td>
+<td>El último es 802.3bt</td>
+</tr>
+<tr>
+<td>9 · Dispositivos</td>
+<td>MDM, BYOD, SSH</td>
+<td>Enrolar = dar de alta el móvil en el MDM, normalmente con su usuario</td>
+</tr>
+<tr>
+<td>10 · SNMP</td>
+<td>MIB, versiones, operaciones</td>
+<td>v3 = autenticación y cifrado (nivel authPriv)</td>
+</tr>
+<tr>
+<td>11 · Tráfico</td>
+<td>Captura, flujos, QoS, SAT INET</td>
+<td>El túnel lo inicia la sonda</td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Roles FSMO: 2 de bosque y 3 de dominio</td>
+<td>2 · Directorio Activo</td>
+</tr>
+<tr>
+<td><strong>389 / 636</strong></td>
+<td>LDAP / LDAPS</td>
+<td>5 · LDAP</td>
+</tr>
+<tr>
+<td><strong>161 / 162 UDP</strong></td>
+<td>SNMP: consultas / avisos</td>
+<td>10 · SNMP</td>
+</tr>
+<tr>
+<td><strong>22 TCP</strong></td>
+<td>SSH, SCP y SFTP</td>
+<td>9 · Dispositivos</td>
+</tr>
+<tr>
+<td><strong>1812 / 1813 UDP</strong></td>
+<td>RADIUS: autenticación / contabilidad</td>
+<td>5 · 802.1X</td>
+</tr>
+<tr>
+<td><strong>12 bits, del 1 al 4094</strong></td>
+<td>VLAN ID</td>
+<td>6 · VLAN</td>
+</tr>
+<tr>
+<td><strong>4 bytes</strong></td>
+<td>Etiqueta 802.1Q</td>
+<td>6 · VLAN</td>
+</tr>
+<tr>
+<td><strong>32768</strong></td>
+<td>Prioridad STP por defecto</td>
+<td>7 · STP</td>
+</tr>
+<tr>
+<td><strong>15,4 / 30 / 60 y 90 W</strong></td>
+<td>Potencia del PSE: 802.3af / at / bt</td>
+<td>8 · PoE</td>
+</tr>
+<tr>
+<td><strong>v3</strong></td>
+<td>Última versión de SNMP</td>
+<td>10 · SNMP</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong>LSDOU:</strong> <strong>L</strong>ocal → <strong>S</strong>itio → <strong>D</strong>ominio → <strong>OU</strong>. Gana la última, salvo que otra esté forzada.</li>
+<li><strong>AGDLP:</strong> cuentas → grupo <strong>G</strong>lobal → grupo de <strong>D</strong>ominio <strong>L</strong>ocal → <strong>P</strong>ermisos.</li>
+<li><strong>Móviles, por el dueño:</strong> <strong>B</strong>YOD, el <strong>b</strong>olsillo del usuario · <strong>C</strong>YOD, lo elige (<em>choose</em>) · COP<strong>E</strong>, con uso personal permitido (<em>enabled</em>) · COB<strong>O</strong>, solo (<em>only</em>) trabajo.</li>
+<li><strong>PoE por letras:</strong> a<strong>f</strong> → a<strong>t</strong> → <strong>bt</strong>.</li>
+<li><strong>VLAN en Cisco, dos órdenes:</strong> <code>switchport mode access</code> y <code>switchport access vlan 10</code>.</li>
+<li><strong>Consolas:</strong> <code>dsa</code> usuarios · <code>dssite</code> sitios · <code>gpmc</code> directivas · <code>lusrmgr</code> locales.</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td><strong>PSO</strong>: contraseñas para usuarios y grupos globales</td>
+<td><strong>GPO</strong>: se vincula a sitio, dominio u OU</td>
+</tr>
+<tr>
+<td><code>dsa.msc</code>: dominio</td>
+<td><code>lusrmgr.msc</code>: equipo local</td>
+</tr>
+<tr>
+<td><code>net localgroup</code>: miembros de un grupo</td>
+<td><code>net accounts</code>: directiva de contraseñas</td>
+</tr>
+<tr>
+<td><code>New-ADReplicationSite</code>: existe</td>
+<td><code>New-ADSite</code>: no existe</td>
+</tr>
+<tr>
+<td><em>Tagged</em>: lleva el VLAN ID</td>
+<td><em>Untagged</em>: sin etiqueta</td>
+</tr>
+<tr>
+<td>Puerto de acceso: una VLAN (más la de voz)</td>
+<td>Troncal: varias</td>
+</tr>
+<tr>
+<td><code>switchport access vlan 1</code>: asigna el <strong>puerto</strong> a la VLAN 1</td>
+<td>No asigna todos los puertos ni muestra equipos</td>
+</tr>
+<tr>
+<td><em>GetBulk</em>: muchos datos</td>
+<td><em>GetNext</em>: el siguiente valor</td>
+</tr>
+<tr>
+<td><em>Trap</em>: sin confirmación</td>
+<td><em>Inform</em>: con confirmación</td>
+</tr>
+<tr>
+<td><strong>SNMP</strong>: gestión en TCP/IP</td>
+<td><strong>CMIP</strong>: gestión en OSI</td>
+</tr>
+<tr>
+<td><em>protect</em>: descarta en silencio</td>
+<td><em>restrict</em>: avisa · <em>shutdown</em>: cierra el puerto</td>
+</tr>
+<tr>
+<td>Checkmk, Nagios: servidor de monitorización</td>
+<td>Nagstamon: visor de escritorio</td>
+</tr>
+<tr>
+<td><code>ip helper-address</code>: reenvía DHCP</td>
+<td><code>ip dhcp pool</code>: hace de servidor DHCP</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>Órdenes inventadas:</strong> <code>net local admin</code>, <code>New-ADSite</code>, <code>relay dhcp</code>, <code>service dhcp forward</code>.</li>
+<li><strong>El nombre en español del grupo:</strong> <code>net localgroup administradores</code>, no <code>admin</code>.</li>
+<li><strong>SNMP v4 o v5:</strong> no existen.</li>
+<li><strong>«SNMPv3 siempre cifra»:</strong> falso, solo en el nivel authPriv.</li>
+<li><strong>«Todo lo que va por un troncal lleva etiqueta»:</strong> falso, la VLAN nativa va sin ella.</li>
+<li><strong>«El último PoE es 802.3at»:</strong> falso, es 802.3bt.</li>
+<li><strong>Puerto de usuario en modo troncal:</strong> falso, va en modo acceso.</li>
+<li><strong>SCP en el puerto 21:</strong> falso, usa el 22 como SSH.</li>
+<li><strong>GPO a un grupo:</strong> no se vincula a grupos, sino a sitio, dominio u OU; el grupo solo filtra.</li>
+<li><strong>SAT INET:</strong> el túnel lo inicia <strong>la sonda</strong>, no el sistema central.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>AD DS organiza bosque, dominios y OU; autentica con Kerberos y se consulta con LDAP.</li>
+<li>Hay cinco roles FSMO: dos de bosque y tres de dominio.</li>
+<li>Grupos: global, dominio local y universal; de seguridad o de distribución.</li>
+<li>Las GPO se aplican en orden LSDOU; los PSO dan contraseñas distintas.</li>
+<li>Una VLAN es un dominio de difusión; 802.1Q añade la etiqueta.</li>
+<li>Acceso para equipos, troncal entre switches, SVI para el nivel 3.</li>
+<li>STP evita bucles; <em>port security</em> limita las MAC.</li>
+<li>PoE: 802.3af, at y bt.</li>
+<li>Los móviles se gestionan con MDM; BYOD, CYOD, COPE y COBO.</li>
+<li>SNMP v3 puede cifrar; NetFlow e IPFIX exportan flujos y sFlow trabaja por muestreo.</li>
+</ol>
+  </div>
+</article>

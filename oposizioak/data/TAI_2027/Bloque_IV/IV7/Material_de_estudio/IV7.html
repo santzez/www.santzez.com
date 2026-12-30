@@ -1,0 +1,669 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.7</div>
+    <h1 class="tema-cabecera__titulo">Modelos TCP/IP y OSI</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-el-modelo-osi">1 · El modelo OSI</a></li>
+<li><a href="#2-el-modelo-tcp-ip">2 · El modelo TCP/IP</a></li>
+<li><a href="#3-ipv4">3 · IPv4</a></li>
+<li><a href="#4-subnetting-paso-a-paso">4 · Subnetting paso a paso</a></li>
+<li><a href="#5-ipv6-rfc-8200-y-rfc-4291">5 · IPv6 (RFC 8200 y RFC 4291)</a></li>
+<li><a href="#6-arp-icmp-y-dhcp">6 · ARP, ICMP y DHCP</a></li>
+<li><a href="#7-tcp-y-udp">7 · TCP y UDP</a></li>
+<li><a href="#8-puertos">8 · Puertos</a></li>
+<li><a href="#9-enrutamiento">9 · Enrutamiento</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-el-modelo-osi" class="tema-h2">1 · El modelo OSI</h2>
+<p><strong>OSI</strong> (<em>Open Systems Interconnection</em>) es el modelo de referencia de ISO para la interconexión de sistemas abiertos. Su versión actual es la <strong>ISO/IEC 7498-1:1994</strong>. Es un modelo teórico de <strong>siete capas</strong>: describe funciones, no obliga a usar protocolos concretos.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>N.º</th>
+<th>Capa</th>
+<th>Unidad de datos (PDU)</th>
+<th>Función principal</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Aplicación</strong></td>
+<td>Datos</td>
+<td>Servicios de red a las aplicaciones</td>
+<td>HTTP, SMTP, DNS, FTP</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Presentación</strong></td>
+<td>Datos</td>
+<td><strong>Sintaxis de transferencia</strong>: formato, <strong>cifrado y compresión</strong></td>
+<td>ASN.1, codificaciones</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sesión</strong></td>
+<td>Datos</td>
+<td>Establecer, sincronizar y cerrar diálogos</td>
+<td>RPC, NetBIOS</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Transporte</strong></td>
+<td>Segmento (TCP) o datagrama (UDP)</td>
+<td>Comunicación <strong>extremo a extremo</strong>, control de flujo y de errores</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Red</strong></td>
+<td>Paquete</td>
+<td>Direccionamiento lógico y <strong>enrutamiento</strong></td>
+<td>IP, ICMP</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Enlace de datos</strong></td>
+<td>Trama</td>
+<td>Transferencia de tramas entre nodos vecinos, direcciones físicas, acceso al medio y detección de errores</td>
+<td>Ethernet, PPP</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Física</strong></td>
+<td>Bit</td>
+<td>Señales, conectores y medios</td>
+<td>Cable UTP, fibra</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>IEEE 802 divide la capa de <strong>enlace</strong> en dos subcapas: <strong>LLC</strong> (control de enlace lógico) y <strong>MAC</strong> (control de acceso al medio). No son de la capa de sesión: es una trampa de examen.</li>
+<li><strong>Equipos por capa:</strong> repetidor y hub, capa 1; switch y puente, capa 2; router y switch de capa 3, capa 3.</li>
+</ul>
+<h3 class="tema-h3">Servicios y primitivas</h3>
+<ul class="tema-lista">
+<li>Cada capa N <strong>da servicio a la capa N+1</strong> y usa los de la capa N−1. El punto de acceso al servicio se llama <strong>SAP</strong>.</li>
+<li>Las entidades del mismo nivel en equipos distintos se comunican mediante un <strong>protocolo</strong>.</li>
+<li><strong>Encapsulación:</strong> cada capa añade su información de control (PCI) a los datos que recibe de la superior (SDU) y forma su PDU. Suele ser una cabecera; la trama Ethernet lleva además una cola con el FCS.</li>
+<li><strong>Primitivas:</strong> <em>Request</em>, <em>Indication</em>, <em>Response</em> y <em>Confirm</em>.
+<ul class="tema-lista">
+<li>Servicio <strong>confirmado</strong>: usa las cuatro.</li>
+<li>Servicio <strong>no confirmado</strong>: solo <em>Request</em> e <em>Indication</em>.</li>
+</ul></li>
+</ul>
+<h3 class="tema-h3">Gestión de red OSI: FCAPS</h3>
+<p>Cinco áreas funcionales:</p>
+<ul class="tema-lista">
+<li><strong><em>Fault</em>:</strong> fallos.</li>
+<li><strong><em>Configuration</em>:</strong> configuración.</li>
+<li><strong><em>Accounting</em>:</strong> contabilidad.</li>
+<li><strong><em>Performance</em>:</strong> rendimiento.</li>
+<li><strong><em>Security</em>:</strong> seguridad. La S <strong>no</strong> es de <em>Storage</em> (almacenamiento).</li>
+</ul>
+<h2 id="2-el-modelo-tcp-ip" class="tema-h2">2 · El modelo TCP/IP</h2>
+<p>Es la arquitectura real de Internet. Tiene <strong>cuatro capas</strong>:</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>TCP/IP</th>
+<th>Equivale en OSI a</th>
+<th>Protocolos</th>
+</tr>
+<tr>
+<td><strong>Aplicación</strong></td>
+<td>5, 6 y 7</td>
+<td>HTTP, DNS, DHCP, SMTP, FTP, SSH, Telnet, SNMP</td>
+</tr>
+<tr>
+<td><strong>Transporte</strong></td>
+<td>4</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td><strong>Internet</strong></td>
+<td>3</td>
+<td>IPv4, IPv6, <strong>ICMP</strong>, IGMP</td>
+</tr>
+<tr>
+<td><strong>Acceso a la red</strong> (enlace)</td>
+<td>1 y 2</td>
+<td>Ethernet, Wi-Fi, PPP</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>ARP</strong> traduce direcciones IPv4 a físicas. El RFC 1122 lo incluye en la <strong>capa de enlace</strong>; algunos autores lo ponen en la de Internet.</li>
+<li>TCP/IP no tiene capas separadas de sesión ni de presentación: esas funciones quedan en la aplicación.</li>
+<li>En la clasificación del RFC 1123, los protocolos de aplicación son <strong>de usuario</strong> (FTP, SMTP, Telnet) o <strong>de soporte</strong> (DNS, SNMP, BOOTP).</li>
+</ul>
+<h2 id="3-ipv4" class="tema-h2">3 · IPv4</h2>
+<p>Protocolo de la capa de Internet, <strong>no orientado a conexión</strong> y sin garantía de entrega. Direcciones de <strong>32 bits</strong>.</p>
+<p><strong>Campos principales de la cabecera</strong> (de 20 a 60 bytes):</p>
+<ul class="tema-lista">
+<li><strong>Versión</strong> e <strong>IHL</strong> (longitud de la cabecera, en palabras de 32 bits).</li>
+<li><strong>DSCP/ECN</strong>, para calidad de servicio y congestión.</li>
+<li><strong>Longitud total</strong>, de 16 bits: hasta 65.535 bytes.</li>
+<li><strong>Identificación, indicadores (DF, MF) y desplazamiento</strong>, para la fragmentación.</li>
+<li><strong>TTL:</strong> cada router le resta 1; al llegar a 0, el paquete se descarta y se envía un ICMP <em>Time Exceeded</em>.</li>
+<li><strong>Protocolo:</strong> 1 ICMP, 6 TCP, 17 UDP, 89 OSPF.</li>
+<li><strong>Suma de comprobación</strong> de la cabecera.</li>
+<li><strong>Direcciones</strong> de origen y destino.</li>
+</ul>
+<h3 class="tema-h3">Clases (direccionamiento histórico)</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Clase</th>
+<th>Primer octeto</th>
+<th>Máscara por defecto</th>
+<th>Hosts por red</th>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>1-126</td>
+<td>255.0.0.0 (/8)</td>
+<td>16.777.214</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>128-191</td>
+<td>255.255.0.0 (/16)</td>
+<td>65.534</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>192-223</td>
+<td>255.255.255.0 (/24)</td>
+<td>254</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>224-239</td>
+<td>Multidifusión</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>240-255</td>
+<td>Reservada (salvo 255.255.255.255, difusión limitada)</td>
+<td>—</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>La clase la decide <strong>el primer octeto</strong>, no la máscara: <code>10.0.4.0/25</code> es de clase A.</li>
+<li>Hoy se usa <strong>CIDR</strong> (sin clases): el prefijo <code>/n</code> indica cuántos bits son de red.</li>
+</ul>
+<h3 class="tema-h3">Direcciones especiales</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Rango</th>
+<th>Uso</th>
+<th>Fuente</th>
+</tr>
+<tr>
+<td><code>10.0.0.0/8</code></td>
+<td>Privada</td>
+<td>RFC 1918</td>
+</tr>
+<tr>
+<td><code>172.16.0.0/12</code> (172.16 a 172.31)</td>
+<td>Privada</td>
+<td>RFC 1918</td>
+</tr>
+<tr>
+<td><code>192.168.0.0/16</code></td>
+<td>Privada</td>
+<td>RFC 1918</td>
+</tr>
+<tr>
+<td><code>100.64.0.0/10</code></td>
+<td>Compartida, para <strong>CG-NAT</strong></td>
+<td>RFC 6598</td>
+</tr>
+<tr>
+<td><code>169.254.0.0/16</code></td>
+<td>Enlace local (APIPA en Windows)</td>
+<td>RFC 3927</td>
+</tr>
+<tr>
+<td><code>127.0.0.0/8</code></td>
+<td>Bucle local (<em>loopback</em>)</td>
+<td>RFC 1122</td>
+</tr>
+<tr>
+<td><code>224.0.0.0/4</code></td>
+<td>Multidifusión</td>
+<td>RFC 5771</td>
+</tr>
+<tr>
+<td><code>255.255.255.255</code></td>
+<td>Difusión limitada</td>
+<td>RFC 919</td>
+</tr>
+</table></div>
+<h3 class="tema-h3">NAT</h3>
+<ul class="tema-lista">
+<li><strong>NAT estático:</strong> correspondencia fija, una dirección privada con una pública. <strong>NAT dinámico:</strong> se asigna temporalmente una pública de un conjunto (<em>pool</em>).</li>
+<li><strong>PAT</strong> (o NAPT): muchas privadas salen por <strong>una pública</strong>, distinguidas por el puerto.</li>
+<li><strong>CG-NAT:</strong> NAT a gran escala en la red del <strong>operador</strong>. Muchos clientes comparten la misma IPv4 pública.</li>
+</ul>
+<h2 id="4-subnetting-paso-a-paso" class="tema-h2">4 · Subnetting paso a paso</h2>
+<p><strong>Fórmulas:</strong></p>
+<ul class="tema-lista">
+<li>Direcciones de una red <code>/n</code> = 2^(32−n).</li>
+<li><strong>Hosts utilizables = 2^(32−n) − 2</strong>: se restan la dirección de red y la de difusión. Excepción: <code>/31</code> en enlaces punto a punto usa las dos (RFC 3021).</li>
+<li>Subredes que se obtienen al pasar de <code>/n</code> a <code>/m</code> = 2^(m−n).</li>
+<li><strong>Salto</strong> = 256 − valor del octeto de la máscara donde termina el prefijo.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Prefijo</th>
+<th>Máscara</th>
+<th>Direcciones</th>
+<th>Hosts</th>
+<th>Salto</th>
+</tr>
+<tr>
+<td>/20</td>
+<td>255.255.240.0</td>
+<td>4.096</td>
+<td><strong>4.094</strong></td>
+<td>16 en el 3.er octeto</td>
+</tr>
+<tr>
+<td>/21</td>
+<td>255.255.248.0</td>
+<td>2.048</td>
+<td><strong>2.046</strong></td>
+<td>8 en el 3.er octeto</td>
+</tr>
+<tr>
+<td>/22</td>
+<td>255.255.252.0</td>
+<td>1.024</td>
+<td>1.022</td>
+<td>4 en el 3.er octeto</td>
+</tr>
+<tr>
+<td>/23</td>
+<td>255.255.254.0</td>
+<td>512</td>
+<td>510</td>
+<td>2 en el 3.er octeto</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>255.255.255.0</td>
+<td>256</td>
+<td>254</td>
+<td>1 en el 3.er octeto</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>255.255.255.128</td>
+<td>128</td>
+<td><strong>126</strong></td>
+<td>128</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>255.255.255.192</td>
+<td>64</td>
+<td><strong>62</strong></td>
+<td>64</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>255.255.255.224</td>
+<td>32</td>
+<td>30</td>
+<td>32</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>255.255.255.240</td>
+<td>16</td>
+<td>14</td>
+<td>16</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>255.255.255.248</td>
+<td>8</td>
+<td>6</td>
+<td>8</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>255.255.255.252</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>/31</td>
+<td>255.255.255.254</td>
+<td>2</td>
+<td>2, solo en punto a punto</td>
+<td>2</td>
+</tr>
+<tr>
+<td>/32</td>
+<td>255.255.255.255</td>
+<td>1</td>
+<td>Una sola dirección</td>
+<td>1</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Octetos válidos de una máscara: 0, 128, 192, 224, 240, 248, 252, 254 y 255. Valores como 190, 194 o 196 no pueden ser máscaras. Además, los unos deben ir <strong>seguidos</strong> desde la izquierda: 255.0.255.0 no es válida.</li>
+</ul>
+<h3 class="tema-h3">Tipo 1: red, difusión y rango de una dirección</h3>
+<p><code>10.20.30.77/26</code></p>
+<ol class="tema-lista">
+<li>Máscara 192; salto = 256 − 192 = 64. Las redes empiezan en 0, 64, 128 y 192.</li>
+<li>77 cae en la que empieza en 64: <strong>red 10.20.30.64</strong>.</li>
+<li><strong>Difusión:</strong> la siguiente red menos 1, 10.20.30.127.</li>
+<li><strong>Hosts:</strong> de 10.20.30.65 a 10.20.30.126 (62).</li>
+</ol>
+<h3 class="tema-h3">Tipo 2: dividir en N subredes</h3>
+<p><code>10.30.24.0/21</code> en 4 subredes iguales</p>
+<ol class="tema-lista">
+<li>4 = 2², así que se añaden 2 bits: <strong>/23</strong>.</li>
+<li>Salto de /23: 2 en el tercer octeto.</li>
+<li>Subredes: 10.30.24.0, 10.30.26.0, <strong>10.30.28.0</strong> y 10.30.30.0. La tercera es <code>10.30.28.0/23</code>.</li>
+</ol>
+<h3 class="tema-h3">Tipo 3: cuántos bits hacen falta</h3>
+<ul class="tema-lista">
+<li><strong>Por número de subredes:</strong> <code>10.0.0.0/8</code> en 600 subredes. 2⁹ = 512 no llega; 2¹⁰ = 1.024 sí. Se añaden 10 bits: <strong>/18</strong>.</li>
+<li><strong>Por número de hosts:</strong> al menos 100 por subred. 2⁶ − 2 = 62 no llega; 2⁷ − 2 = 126 sí. Quedan 7 bits de host: <strong>/25</strong>.</li>
+</ul>
+<h3 class="tema-h3">Tipo 4: ¿están en la misma red?</h3>
+<p><code>192.168.123.71</code> y <code>192.168.123.133</code> con 255.255.255.192</p>
+<ul class="tema-lista">
+<li>Salto 64: la primera está en .64 y la segunda en .128. <strong>No</strong> están en la misma red.</li>
+</ul>
+<h3 class="tema-h3">VLSM y resumen de rutas</h3>
+<ul class="tema-lista">
+<li><strong>VLSM:</strong> máscaras de longitud distinta dentro de la misma red. Se asignan primero las subredes <strong>más grandes</strong>.</li>
+<li><strong>Resumen</strong> (<em>supernetting</em>): agrupar redes contiguas en un prefijo más corto. Para que sea exacto, su número debe ser potencia de 2 y la primera debe ser múltiplo del nuevo salto. <code>192.168.0.0/24</code> a <code>192.168.3.0/24</code> = <code>192.168.0.0/22</code>.</li>
+</ul>
+<h2 id="5-ipv6-rfc-8200-y-rfc-4291" class="tema-h2">5 · IPv6 (RFC 8200 y RFC 4291)</h2>
+<p>Direcciones de <strong>128 bits</strong>, en ocho grupos de cuatro cifras hexadecimales.</p>
+<p><strong>Escritura</strong> (RFC 5952):</p>
+<ul class="tema-lista">
+<li>Se quitan los ceros a la izquierda de cada grupo.</li>
+<li>La secuencia más larga de grupos a cero se sustituye por <code>::</code>, que solo puede aparecer <strong>una vez</strong>. Si hay empate, la primera.</li>
+<li><code>::</code> no se usa para un único grupo a cero.</li>
+<li>Las letras van en minúsculas.</li>
+<li>Ejemplo: <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> = <code>2001:db8::1</code>.</li>
+</ul>
+<p><strong>Tipos:</strong> unidifusión (<em>unicast</em>), multidifusión (<em>multicast</em>) y <em>anycast</em>. <strong>No hay difusión</strong> (<em>broadcast</em>).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Prefijo</th>
+<th>Tipo</th>
+</tr>
+<tr>
+<td><code>::/128</code></td>
+<td>Sin especificar</td>
+</tr>
+<tr>
+<td><code>::1/128</code></td>
+<td>Bucle local</td>
+</tr>
+<tr>
+<td><strong><code>ff00::/8</code></strong></td>
+<td><strong>Multidifusión</strong></td>
+</tr>
+<tr>
+<td><strong><code>fe80::/10</code></strong></td>
+<td><strong>Enlace local</strong></td>
+</tr>
+<tr>
+<td><code>fc00::/7</code></td>
+<td>Local única (ULA, RFC 4193), equivalente a las privadas</td>
+</tr>
+<tr>
+<td><code>2000::/3</code></td>
+<td>Unidifusión global asignada actualmente por IANA</td>
+</tr>
+<tr>
+<td><code>fec0::/10</code></td>
+<td>Local de sitio, <strong>obsoleta</strong></td>
+</tr>
+<tr>
+<td><code>2001:db8::/32</code></td>
+<td>Reservada para documentación y ejemplos</td>
+</tr>
+</table></div>
+<p><strong>Cabecera fija de 40 bytes</strong>, con ocho campos:</p>
+<ul class="tema-lista">
+<li>Versión (4 bits).</li>
+<li><em>Traffic Class</em> (8), para calidad de servicio.</li>
+<li><em>Flow Label</em> (20).</li>
+<li><em>Payload Length</em> (16): longitud de lo que sigue a la cabecera.</li>
+<li><em>Next Header</em> (8): tipo de la cabecera siguiente.</li>
+<li><strong><em>Hop Limit</em> (8): número máximo de saltos</strong> antes de descartar el paquete. Equivale al TTL.</li>
+<li>Origen y destino (128 cada una).</li>
+</ul>
+<p><strong>Diferencias con IPv4:</strong></p>
+<ul class="tema-lista">
+<li>La cabecera no tiene suma de comprobación.</li>
+<li>Los routers <strong>no fragmentan</strong>: solo el origen.</li>
+<li>Todo enlace debe admitir una MTU de al menos <strong>1.280 bytes</strong>.</li>
+<li>ARP se sustituye por <strong>NDP</strong> (<em>Neighbor Discovery</em>, RFC 4861), que funciona sobre ICMPv6.</li>
+<li><strong>Configuración:</strong> SLAAC (automática, sin estado, con los anuncios del router y prefijo /64), DHCPv6 (UDP 546 en el cliente y 547 en el servidor) o manual.</li>
+<li><strong>Transición:</strong> doble pila, túneles y traducción (NAT64).</li>
+</ul>
+<h2 id="6-arp-icmp-y-dhcp" class="tema-h2">6 · ARP, ICMP y DHCP</h2>
+<p><strong>ARP</strong> (RFC 826): obtiene la <strong>dirección física (MAC) a partir de la lógica (IP)</strong>. Pregunta por difusión y recibe la respuesta por unidifusión. Si el destino está en otra red, se busca la MAC del <strong>router</strong>, no la del destino.</p>
+<ul class="tema-lista">
+<li>RARP hacía lo contrario; está en desuso.</li>
+<li><code>arp -a</code> muestra la caché y <code>arp -d</code> borra entradas. En Linux actual: <code>ip neigh show</code> e <code>ip neigh flush</code>.</li>
+</ul>
+<p><strong>ICMP</strong> (RFC 792): mensajes de control y error de la capa de Internet.</p>
+<ul class="tema-lista">
+<li>Tipo 8 petición de eco y tipo 0 respuesta (<code>ping</code>).</li>
+<li>Tipo 3 destino inalcanzable.</li>
+<li>Tipo 11 tiempo excedido, en el que se apoya <code>traceroute</code>.</li>
+<li>En ICMPv6, el eco usa los tipos 128 y 129.</li>
+</ul>
+<p><strong>DHCP</strong> (RFC 2131): asigna dirección, máscara, puerta de enlace y DNS. Va sobre UDP, puerto <strong>67</strong> en el servidor y <strong>68</strong> en el cliente.</p>
+<ul class="tema-lista">
+<li>Proceso <strong>DORA</strong>: <em>Discover</em>, <em>Offer</em>, <em>Request</em>, <em>Acknowledge</em>.</li>
+<li>El cliente envía sus mensajes iniciales por difusión, que no cruza routers. La renovación va por unidifusión al servidor. Para servir a otra red hace falta un <strong>relay</strong> (en Cisco, <code>ip helper-address</code>, tema IV.4).</li>
+</ul>
+<h2 id="7-tcp-y-udp" class="tema-h2">7 · TCP y UDP</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>TCP (RFC 9293)</th>
+<th>UDP (RFC 768)</th>
+</tr>
+<tr>
+<td>Conexión</td>
+<td><strong>Orientado a conexión</strong></td>
+<td>Sin conexión</td>
+</tr>
+<tr>
+<td>Fiabilidad</td>
+<td>Confirma, reordena y retransmite</td>
+<td>No garantiza la entrega</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td><strong>Flujo de bytes</strong></td>
+<td>Datagramas independientes</td>
+</tr>
+<tr>
+<td>Control de flujo y congestión</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Cabecera</td>
+<td>De 20 a 60 bytes</td>
+<td><strong>8 bytes</strong></td>
+</tr>
+<tr>
+<td>Usos</td>
+<td>Web, correo, SSH, ficheros, DNS (transferencias y respuestas largas)</td>
+<td>DNS, DHCP, voz, vídeo, SNMP, HTTP/3 (sobre QUIC)</td>
+</tr>
+</table></div>
+<p><strong>TCP:</strong></p>
+<ul class="tema-lista">
+<li><strong>Establecimiento en tres pasos:</strong> SYN → SYN-ACK → ACK.</li>
+<li><strong>Cierre:</strong> normalmente cuatro mensajes, FIN y ACK en cada sentido.</li>
+<li><strong>Indicadores:</strong> CWR, ECE, URG, ACK, PSH, RST, SYN y FIN.</li>
+<li><strong>Número de secuencia:</strong> posición de los bytes enviados. <strong>Número de confirmación:</strong> el siguiente byte que espera el receptor.</li>
+<li><strong>Ventana deslizante:</strong> control de flujo; el receptor anuncia cuántos bytes acepta. El <strong>control de congestión</strong> es distinto: protege a la red, no al receptor.</li>
+<li><strong>Estados:</strong> LISTEN, SYN-SENT, ESTABLISHED, TIME-WAIT, etc.</li>
+</ul>
+<p><strong>UDP:</strong> cabecera con cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de comprobación, que es opcional en IPv4 y obligatoria en IPv6. No pide a la capa de red que verifique la entrega.</p>
+<h2 id="8-puertos" class="tema-h2">8 · Puertos</h2>
+<p><strong>Rangos de IANA:</strong></p>
+<ul class="tema-lista">
+<li>Del sistema o conocidos: <strong>0-1023</strong>.</li>
+<li>De usuario o registrados: <strong>1024-49151</strong>.</li>
+<li>Dinámicos o privados: <strong>49152-65535</strong>.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Puerto</th>
+<th>Servicio</th>
+<th>Puerto</th>
+<th>Servicio</th>
+</tr>
+<tr>
+<td><strong>20 y 21</strong> TCP</td>
+<td>FTP: datos (modo activo) y control</td>
+<td><strong>389</strong></td>
+<td>LDAP</td>
+</tr>
+<tr>
+<td><strong>22</strong> TCP</td>
+<td>SSH, SCP y SFTP</td>
+<td><strong>443</strong></td>
+<td>HTTPS</td>
+</tr>
+<tr>
+<td><strong>23</strong> TCP</td>
+<td>Telnet</td>
+<td><strong>445</strong> TCP</td>
+<td>SMB</td>
+</tr>
+<tr>
+<td><strong>25</strong> TCP</td>
+<td>SMTP</td>
+<td><strong>465</strong> TCP</td>
+<td>Envío de correo con TLS implícito</td>
+</tr>
+<tr>
+<td><strong>53</strong> TCP y UDP</td>
+<td>DNS</td>
+<td><strong>514</strong> UDP</td>
+<td>Syslog</td>
+</tr>
+<tr>
+<td><strong>67 y 68</strong> UDP</td>
+<td>DHCP servidor y cliente</td>
+<td><strong>587</strong> TCP</td>
+<td>Envío de correo (<em>submission</em>)</td>
+</tr>
+<tr>
+<td><strong>69</strong> UDP</td>
+<td>TFTP</td>
+<td><strong>636</strong></td>
+<td>LDAPS</td>
+</tr>
+<tr>
+<td><strong>80</strong> TCP</td>
+<td>HTTP</td>
+<td><strong>993</strong> TCP</td>
+<td>IMAPS</td>
+</tr>
+<tr>
+<td><strong>88</strong></td>
+<td>Kerberos</td>
+<td><strong>995</strong> TCP</td>
+<td>POP3S</td>
+</tr>
+<tr>
+<td><strong>110</strong> TCP</td>
+<td>POP3</td>
+<td><strong>1433</strong></td>
+<td>SQL Server</td>
+</tr>
+<tr>
+<td><strong>123</strong> UDP</td>
+<td>NTP</td>
+<td><strong>3306</strong></td>
+<td>MySQL</td>
+</tr>
+<tr>
+<td><strong>143</strong> TCP</td>
+<td>IMAP</td>
+<td><strong>3389</strong></td>
+<td>RDP</td>
+</tr>
+<tr>
+<td><strong>161 y 162</strong> UDP</td>
+<td>SNMP y sus <em>traps</em></td>
+<td><strong>5060 y 5061</strong></td>
+<td>SIP (TCP y UDP) y SIP con TLS</td>
+</tr>
+<tr>
+<td><strong>179</strong> TCP</td>
+<td>BGP</td>
+<td><strong>5432</strong></td>
+<td>PostgreSQL</td>
+</tr>
+</table></div>
+<h3 class="tema-h3">DNS y FTP en detalle</h3>
+<ul class="tema-lista">
+<li><strong>Registros DNS:</strong> A (IPv4), AAAA (IPv6), CNAME (alias), MX (correo), NS (servidor de nombres), PTR (resolución inversa), SOA (datos de la zona) y TXT (texto).</li>
+<li><strong>FTP activo:</strong> el servidor abre la conexión de datos hacia el cliente. <strong>FTP pasivo:</strong> la abre el cliente, así que atraviesa mejor los cortafuegos.</li>
+<li><strong>FTPS</strong> es FTP con TLS; <strong>SFTP</strong> es otro protocolo, que va sobre SSH.</li>
+</ul>
+<p>HTTP se trata en el tema IV.8, el correo en el IV.3 y SNMP en el IV.4.</p>
+<h2 id="9-enrutamiento" class="tema-h2">9 · Enrutamiento</h2>
+<ul class="tema-lista">
+<li>La tabla de rutas asocia prefijos con un siguiente salto. Si coinciden varias rutas, gana la del <strong>prefijo más largo</strong> (la más específica).</li>
+<li>La <strong>ruta por defecto</strong> es <code>0.0.0.0/0</code> en IPv4 y <code>::/0</code> en IPv6.</li>
+<li><strong>Estático:</strong> rutas puestas a mano. <strong>Dinámico:</strong> los routers las intercambian.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Protocolos</th>
+<th>Idea</th>
+</tr>
+<tr>
+<td><strong>Vector distancia</strong></td>
+<td><strong>RIP, IGRP</strong></td>
+<td>Cada router informa a sus vecinos de sus distancias. RIP cuenta saltos: máximo 15; 16 es infinito</td>
+</tr>
+<tr>
+<td><strong>Estado de enlace</strong></td>
+<td><strong>OSPF, IS-IS</strong></td>
+<td>Cada router conoce el mapa completo de su área y calcula con Dijkstra</td>
+</tr>
+<tr>
+<td>Vector distancia avanzado</td>
+<td>EIGRP (Cisco)</td>
+<td>Algoritmo DUAL</td>
+</tr>
+<tr>
+<td><strong>Vector camino</strong></td>
+<td><strong>BGP</strong></td>
+<td>Entre sistemas autónomos, sobre TCP 179</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>IGP:</strong> dentro de un sistema autónomo (RIP, OSPF, IS-IS, EIGRP). <strong>EGP:</strong> entre sistemas autónomos (BGP).</li>
+<li>RIP usa UDP 520 (RIPng, para IPv6, el 521). La versión 1 no envía la máscara; la 2, sí. OSPF va directamente sobre IP, con el protocolo 89.</li>
+<li>OLSR es de estado de enlace, para redes <em>ad hoc</em> inalámbricas.</li>
+</ul>
+  </div>
+</article>

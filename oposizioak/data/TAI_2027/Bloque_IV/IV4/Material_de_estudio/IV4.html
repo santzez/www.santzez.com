@@ -1,0 +1,448 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.4</div>
+    <h1 class="tema-cabecera__titulo">Administración de redes de área local</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-administrar-una-red-de-area-local">1 · Administrar una red de área local</a></li>
+<li><a href="#2-directorio-activo-estructura">2 · Directorio Activo: estructura</a></li>
+<li><a href="#3-usuarios-y-grupos">3 · Usuarios y grupos</a></li>
+<li><a href="#4-directivas-de-grupo-y-de-contrasena">4 · Directivas de grupo y de contraseña</a></li>
+<li><a href="#5-ldap-y-otros-servicios-de-identidad">5 · LDAP y otros servicios de identidad</a></li>
+<li><a href="#6-switches-y-vlan">6 · Switches y VLAN</a></li>
+<li><a href="#7-stp-y-seguridad-de-puertos">7 · STP y seguridad de puertos</a></li>
+<li><a href="#8-poe">8 · PoE</a></li>
+<li><a href="#9-gestion-de-dispositivos">9 · Gestión de dispositivos</a></li>
+<li><a href="#10-snmp-y-monitorizacion">10 · SNMP y monitorización</a></li>
+<li><a href="#11-analisis-y-control-de-trafico">11 · Análisis y control de tráfico</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-administrar-una-red-de-area-local" class="tema-h2">1 · Administrar una red de área local</h2>
+<p>Una <strong>red de área local (LAN)</strong> conecta equipos de un edificio o campus, normalmente con Ethernet y Wi-Fi. Administrarla incluye:</p>
+<ul class="tema-lista">
+<li><strong>Usuarios:</strong> cuentas, grupos, permisos y directivas.</li>
+<li><strong>Dispositivos:</strong> switches, routers, puntos de acceso, impresoras y móviles.</li>
+<li><strong>Servicios de red:</strong> DNS, DHCP y directorio.</li>
+<li><strong>Supervisión:</strong> disponibilidad, rendimiento y tráfico.</li>
+</ul>
+<p>El modelo de gestión de red de OSI (<strong>FCAPS</strong>) está en el tema IV.7, y las tecnologías Ethernet y Wi-Fi, en el IV.10.</p>
+<h2 id="2-directorio-activo-estructura" class="tema-h2">2 · Directorio Activo: estructura</h2>
+<p><strong>Active Directory Domain Services (AD DS)</strong> es el servicio de directorio de Microsoft. Guarda usuarios, equipos y grupos, y autentica con <strong>Kerberos</strong> (NTLM queda por compatibilidad). Se consulta con <strong>LDAP</strong> y necesita <strong>DNS</strong>.</p>
+<p><strong>Estructura lógica:</strong></p>
+<ul class="tema-lista">
+<li><strong>Bosque:</strong> el límite superior. Comparte esquema, configuración y catálogo global.</li>
+<li><strong>Árbol:</strong> dominios con un espacio de nombres DNS contiguo.</li>
+<li><strong>Dominio:</strong> unidad de administración y replicación.</li>
+<li><strong>Unidad organizativa (OU):</strong> contenedor dentro del dominio. Sirve para <strong>aplicar GPO y delegar</strong> la administración.</li>
+<li><strong>Relaciones de confianza:</strong> permiten que un dominio acepte usuarios de otro.</li>
+</ul>
+<p><strong>Estructura física:</strong></p>
+<ul class="tema-lista">
+<li><strong>Controlador de dominio (DC):</strong> servidor con una copia del directorio (<code>NTDS.dit</code>). Los DC se replican entre sí.</li>
+<li><strong>RODC:</strong> controlador de solo lectura, para sedes poco seguras.</li>
+<li><strong>Sitio:</strong> conjunto de subredes bien conectadas. Controla la replicación y a qué DC se dirige cada equipo.</li>
+<li><strong>Catálogo global:</strong> copia parcial de todos los objetos del bosque, para buscar en él.</li>
+</ul>
+<p><strong>Los cinco roles FSMO:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Rol</th>
+<th>Ámbito</th>
+<th>Función</th>
+</tr>
+<tr>
+<td>Maestro de esquema</td>
+<td>Bosque</td>
+<td>Cambios en el esquema</td>
+</tr>
+<tr>
+<td>Maestro de nomenclatura de dominios</td>
+<td>Bosque</td>
+<td>Añadir y quitar dominios</td>
+</tr>
+<tr>
+<td>Maestro de RID</td>
+<td>Dominio</td>
+<td>Reparte identificadores para crear SID</td>
+</tr>
+<tr>
+<td>Emulador de PDC</td>
+<td>Dominio</td>
+<td>Hora, cambios de contraseña y bloqueos</td>
+</tr>
+<tr>
+<td>Maestro de infraestructura</td>
+<td>Dominio</td>
+<td>Referencias a objetos de otros dominios</td>
+</tr>
+</table></div>
+<h2 id="3-usuarios-y-grupos" class="tema-h2">3 · Usuarios y grupos</h2>
+<p><strong>Tipos de grupo:</strong></p>
+<ul class="tema-lista">
+<li><strong>De seguridad:</strong> sirven para dar permisos.</li>
+<li><strong>De distribución:</strong> solo para listas de correo.</li>
+</ul>
+<p><strong>Ámbitos:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Ámbito</th>
+<th>Qué puede contener</th>
+<th>Dónde da permisos</th>
+</tr>
+<tr>
+<td><strong>Global</strong></td>
+<td>Cuentas y grupos globales <strong>de su dominio</strong></td>
+<td>En cualquier dominio del bosque o que confíe</td>
+</tr>
+<tr>
+<td><strong>Dominio local</strong></td>
+<td>Cuentas y grupos globales y universales de dominios de confianza, y grupos de dominio local del propio</td>
+<td>Solo <strong>en su dominio</strong></td>
+</tr>
+<tr>
+<td><strong>Universal</strong></td>
+<td>Cuentas y grupos globales y universales de cualquier dominio <strong>del bosque</strong></td>
+<td>En cualquier dominio del bosque o que confíe</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Regla <strong>AGDLP:</strong> cuentas (A) → grupo global (G) → grupo de dominio local (DL) → permisos (P).</li>
+</ul>
+<p><strong>Herramientas:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong><code>dsa.msc</code></strong></td>
+<td><strong>Usuarios y equipos de Active Directory</strong></td>
+</tr>
+<tr>
+<td><code>dssite.msc</code></td>
+<td>Sitios y servicios</td>
+</tr>
+<tr>
+<td><code>domain.msc</code></td>
+<td>Dominios y confianzas</td>
+</tr>
+<tr>
+<td><code>gpmc.msc</code></td>
+<td>Administración de directivas de grupo</td>
+</tr>
+<tr>
+<td><code>lusrmgr.msc</code></td>
+<td>Usuarios y grupos <strong>locales</strong>. No sirve para el dominio ni funciona en un DC</td>
+</tr>
+</table></div>
+<p><strong>PowerShell</strong> (módulo ActiveDirectory):</p>
+<ul class="tema-lista">
+<li><code>New-ADUser</code>, <code>Set-ADUser</code>, <code>Unlock-ADAccount</code>, <code>Disable-ADAccount</code>.</li>
+<li><code>Add-ADGroupMember -Identity Profesores -Members ana</code>.</li>
+<li><code>New-ADOrganizationalUnit -Name Profesores</code>.</li>
+<li><strong><code>New-ADReplicationSite PLANI</code>:</strong> crea un sitio. No existe <code>New-ADSite</code>.</li>
+</ul>
+<p><strong>Diagnóstico:</strong> <code>dcdiag</code> analiza el estado de los controladores de dominio.</p>
+<p><strong>Usuarios locales en consola:</strong></p>
+<ul class="tema-lista">
+<li><strong><code>net localgroup Administradores</code>:</strong> miembros del grupo de administradores locales.</li>
+<li><strong><code>net accounts</code>:</strong> directiva de cuentas y contraseñas del equipo.</li>
+<li><code>net user ana</code>: datos de una cuenta. Con <code>/domain</code>, la busca en el dominio.</li>
+</ul>
+<h2 id="4-directivas-de-grupo-y-de-contrasena" class="tema-h2">4 · Directivas de grupo y de contraseña</h2>
+<p>Una <strong>GPO</strong> es un conjunto de configuraciones para usuarios y equipos. Se vincula a <strong>sitios, dominios u OU</strong>, no a grupos.</p>
+<ul class="tema-lista">
+<li>Para dar una directiva a un colectivo, lo recomendable es crear <strong>una OU</strong> para él y vincularle la GPO.</li>
+<li>El <strong>filtrado de seguridad</strong> limita a qué grupos se aplica, dentro de la OU, el dominio o el sitio al que esté vinculada.</li>
+</ul>
+<p><strong>Orden de aplicación (LSDOU):</strong> local → sitio → dominio → OU. En un conflicto <strong>gana la última</strong>, la de la OU más cercana al objeto.</p>
+<ul class="tema-lista">
+<li><strong>Bloquear herencia:</strong> la OU no recibe las GPO superiores.</li>
+<li><strong>Forzada</strong> (<em>Enforced</em>): se impone aunque haya bloqueo, y no la anulan las GPO inferiores.</li>
+<li>Con varias GPO en el mismo contenedor, gana la de <strong>orden de vínculo más bajo</strong> (1).</li>
+</ul>
+<p><strong>Órdenes:</strong> <code>gpupdate /force</code> aplica las directivas y <code>gpresult /r</code> muestra las aplicadas (<code>/h informe.html</code> crea un informe).</p>
+<p><strong>Contraseñas:</strong></p>
+<ul class="tema-lista">
+<li>La directiva general del dominio se define en una GPO vinculada al dominio.</li>
+<li>Para tener <strong>directivas distintas dentro del mismo dominio</strong> se usa un <strong>PSO</strong> (<em>Password Settings Object</em>), la «directiva de contraseña específica». Se aplica a <strong>usuarios y grupos de seguridad globales</strong>, no a OU.</li>
+</ul>
+<h2 id="5-ldap-y-otros-servicios-de-identidad" class="tema-h2">5 · LDAP y otros servicios de identidad</h2>
+<ul class="tema-lista">
+<li><strong>LDAP</strong> (RFC 4511): protocolo para consultar y modificar un directorio. Puerto <strong>389</strong>; <strong>LDAPS</strong>, 636.</li>
+<li><strong>Nombre distinguido (DN):</strong> <code>CN=Ana,OU=Profesores,DC=organismo,DC=es</code>.
+<ul class="tema-lista">
+<li>CN: nombre común; OU: unidad organizativa; DC: componente de dominio.</li>
+</ul></li>
+<li><strong>Operaciones:</strong> <em>bind</em> (autenticarse), <em>search</em>, <em>add</em>, <em>modify</em>, <em>delete</em>.</li>
+<li><strong>OpenLDAP:</strong> implementación libre. <strong>Samba:</strong> puede actuar como controlador de dominio de Active Directory en Linux.</li>
+<li><strong>Entra ID</strong> (antes Azure AD): identidad en la nube de Microsoft. No es un AD DS en la nube: usa OAuth 2.0, OpenID Connect y SAML.</li>
+</ul>
+<p><strong>Control de acceso a la red (802.1X):</strong></p>
+<ul class="tema-lista">
+<li>Tres papeles: <strong>suplicante</strong> (el equipo), <strong>autenticador</strong> (el switch o punto de acceso) y <strong>servidor de autenticación</strong> (normalmente RADIUS: UDP 1812 para autenticar y 1813 para contabilidad).</li>
+</ul>
+<h2 id="6-switches-y-vlan" class="tema-h2">6 · Switches y VLAN</h2>
+<p>Un <strong>switch</strong> reenvía tramas según su tabla de direcciones MAC (CAM). Una <strong>VLAN</strong> divide un switch en varias redes lógicas: cada VLAN es un <strong>dominio de difusión</strong>. Para comunicar dos VLAN hace falta un <strong>router</strong> o un switch de capa 3.</p>
+<p><strong>IEEE 802.1Q</strong> añade 4 bytes a la trama Ethernet. El <strong>VLAN ID</strong> ocupa 12 bits: válidos del 1 al 4094.</p>
+<ul class="tema-lista">
+<li><strong><em>Tagged</strong></em> (etiquetada): la trama lleva el VLAN ID. Se usa entre switches y con servidores de virtualización o teléfonos IP.</li>
+<li><strong><em>Untagged</strong></em> (sin etiqueta): la del equipo final.</li>
+</ul>
+<p><strong>Modos de puerto en Cisco:</strong></p>
+<ul class="tema-lista">
+<li><strong>Acceso:</strong> pertenece a <strong>una</strong> VLAN. Es el de los equipos de usuario. Puede llevar además una VLAN de voz para el teléfono IP.</li>
+<li><strong>Troncal</strong> (<em>trunk</em>): lleva <strong>varias</strong> VLAN etiquetadas.</li>
+<li><strong>VLAN nativa:</strong> la que viaja sin etiqueta por el troncal; por defecto, la 1.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden de Cisco IOS</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><code>enable</code> / <code>configure terminal</code></td>
+<td>Modo privilegiado / modo de configuración</td>
+</tr>
+<tr>
+<td><code>vlan 10</code> y <code>name USUARIOS</code></td>
+<td>Crea la VLAN y le da nombre</td>
+</tr>
+<tr>
+<td><code>interface gi1/0/1</code></td>
+<td>Entra en la interfaz</td>
+</tr>
+<tr>
+<td><strong><code>switchport mode access</code></strong> y <strong><code>switchport access vlan 10</code></strong></td>
+<td><strong>Puerto de acceso en la VLAN 10</strong></td>
+</tr>
+<tr>
+<td><code>switchport mode trunk</code></td>
+<td>Puerto troncal</td>
+</tr>
+<tr>
+<td><code>switchport trunk allowed vlan 10,20</code></td>
+<td>VLAN permitidas en el troncal</td>
+</tr>
+<tr>
+<td><code>switchport trunk native vlan 99</code></td>
+<td>VLAN nativa</td>
+</tr>
+<tr>
+<td><code>show vlan brief</code></td>
+<td>VLAN y sus puertos</td>
+</tr>
+<tr>
+<td><code>show interfaces trunk</code></td>
+<td>Troncales</td>
+</tr>
+<tr>
+<td><code>show mac address-table</code></td>
+<td>Tabla de direcciones MAC</td>
+</tr>
+<tr>
+<td><code>show interfaces status</code></td>
+<td>Estado, VLAN, velocidad y dúplex de cada puerto</td>
+</tr>
+<tr>
+<td><code>show spanning-tree</code> / <code>show port-security</code></td>
+<td>Estado de STP / de la seguridad de puertos</td>
+</tr>
+<tr>
+<td><code>show running-config</code></td>
+<td>Configuración en ejecución</td>
+</tr>
+<tr>
+<td><code>copy running-config startup-config</code></td>
+<td><strong>Guarda</strong> la configuración para el siguiente arranque</td>
+</tr>
+</table></div>
+<p><strong>SVI</strong> (<em>Switched Virtual Interface</em>): interfaz virtual de capa 3 de una VLAN (<code>interface vlan 10</code>). En un switch de capa 3 es la puerta de enlace de sus equipos; en uno de capa 2 sirve para administrarlo por IP.</p>
+<ul class="tema-lista">
+<li><strong>DHCP relay:</strong> si el servidor DHCP está en otra red, en la SVI se pone <strong><code>ip helper-address 10.30.20.5</code></strong>.</li>
+</ul>
+<h2 id="7-stp-y-seguridad-de-puertos" class="tema-h2">7 · STP y seguridad de puertos</h2>
+<p><strong>STP</strong> (<em>Spanning Tree Protocol</em>) evita <strong>bucles</strong> cuando hay enlaces redundantes: bloquea puertos hasta dejar un árbol sin ciclos.</p>
+<ul class="tema-lista">
+<li>El <strong>puente raíz</strong> es el de menor identificador (prioridad y MAC). Prioridad por defecto: 32768, que se cambia en múltiplos de 4096.</li>
+<li>Los switches intercambian <strong>BPDU</strong>.</li>
+<li><strong>RSTP</strong> converge más rápido; <strong>MSTP</strong> agrupa VLAN por instancia.</li>
+<li><strong>PortFast:</strong> el puerto de un equipo final pasa directamente a reenviar. No desactiva STP.</li>
+<li><strong>BPDU Guard:</strong> si llega una BPDU a un puerto de usuario, lo desactiva (<em>err-disabled</em>).</li>
+</ul>
+<p><strong>Port security</strong> limita las direcciones MAC de un puerto:</p>
+<ul class="tema-lista">
+<li><code>switchport port-security</code> lo activa, con <strong>una</strong> MAC como máximo por defecto, y <code>switchport port-security maximum 2</code> fija el máximo.</li>
+<li><strong><code>switchport port-security mac-address sticky</code>:</strong> las MAC aprendidas se añaden a la <strong>configuración en ejecución</strong>. Si se guarda, sobreviven al reinicio.</li>
+<li><strong>Modos ante una violación:</strong></li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Modo</th>
+<th>Descarta tramas</th>
+<th>Avisa y cuenta</th>
+<th>Desactiva el puerto</th>
+</tr>
+<tr>
+<td><em>protect</em></td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><em>restrict</em></td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong><em>shutdown</strong></em> (por defecto)</td>
+<td>Sí</td>
+<td>Sí</td>
+<td><strong>Sí</strong> (<em>err-disabled</em>)</td>
+</tr>
+</table></div>
+<p>Un puerto en <em>err-disabled</em> se recupera con <code>shutdown</code> y <code>no shutdown</code>.</p>
+<p><strong>Otras protecciones:</strong> DHCP <em>snooping</em> (servidores DHCP falsos), <em>Dynamic ARP Inspection</em> (suplantación ARP) y <em>storm control</em> (tormentas de difusión).</p>
+<p><strong>Agregación de enlaces:</strong> une varios enlaces físicos en uno lógico; en Cisco se llama <strong>EtherChannel</strong>. Se negocia con <strong>LACP</strong> (estándar, IEEE 802.1AX) o con <strong>PAgP</strong> (de Cisco).</p>
+<h2 id="8-poe" class="tema-h2">8 · PoE</h2>
+<p><strong>Power over Ethernet</strong> alimenta por el cable de red puntos de acceso, teléfonos IP y cámaras. El <strong>PSE</strong> suministra la energía y el <strong>PD</strong> la recibe, algo menor por las pérdidas del cable.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Norma</th>
+<th>Nombre</th>
+<th>Potencia que suministra el PSE</th>
+</tr>
+<tr>
+<td>IEEE 802.3af</td>
+<td>PoE, tipo 1</td>
+<td>15,4 W</td>
+</tr>
+<tr>
+<td>IEEE 802.3at</td>
+<td>PoE+, tipo 2</td>
+<td>30 W</td>
+</tr>
+<tr>
+<td><strong>IEEE 802.3bt</strong></td>
+<td>Tipos 3 y 4</td>
+<td>60 W y 90 W, por los cuatro pares</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Activo:</strong> negocia antes de dar corriente y sigue el estándar. <strong>Pasivo:</strong> da corriente sin negociar y <strong>no sigue ningún estándar IEEE</strong>.</li>
+<li>La más reciente es <strong>802.3bt</strong> (2018), no 802.3at.</li>
+</ul>
+<h2 id="9-gestion-de-dispositivos" class="tema-h2">9 · Gestión de dispositivos</h2>
+<p><strong>Dispositivos móviles:</strong></p>
+<ul class="tema-lista">
+<li><strong>MDM</strong> (<em>Mobile Device Management</em>): inventario, configuración, cifrado, bloqueo y borrado remoto.</li>
+<li><strong>EMM</strong> y <strong>UEM:</strong> amplían la gestión a aplicaciones y contenidos, y a todos los equipos.</li>
+<li><strong>Enrolamiento:</strong> dar de alta el dispositivo en el MDM y, normalmente, asociarlo a su usuario. Los compartidos se enrolan sin usuario.</li>
+<li>Ejemplos: Microsoft Intune, Citrix Endpoint Management, Miradore, Scalefusion y <strong>Jamf</strong> (dispositivos Apple).</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Modelo</th>
+<th>Dueño</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>BYOD</strong></td>
+<td><strong>El usuario</strong></td>
+<td>Personal y profesional</td>
+</tr>
+<tr>
+<td><strong>CYOD</strong></td>
+<td>La organización; el usuario elige de una lista</td>
+<td>Profesional</td>
+</tr>
+<tr>
+<td><strong>COPE</strong></td>
+<td>La organización</td>
+<td>Profesional, con uso personal permitido</td>
+</tr>
+<tr>
+<td><strong>COBO</strong></td>
+<td>La organización</td>
+<td><strong>Solo</strong> profesional</td>
+</tr>
+</table></div>
+<p><strong>Administración remota de equipos de red:</strong></p>
+<ul class="tema-lista">
+<li><strong>SSH</strong> (TCP 22), que sustituye a Telnet (TCP 23), sin cifrar. <strong>SCP y SFTP</strong> usan también el 22.</li>
+<li>HTTPS, consola serie y NETCONF (TCP 830).</li>
+<li><strong>Descubrimiento de vecinos:</strong> LLDP (estándar) y CDP (Cisco).</li>
+</ul>
+<h2 id="10-snmp-y-monitorizacion" class="tema-h2">10 · SNMP y monitorización</h2>
+<p><strong>SNMP</strong> gestiona dispositivos de red. Usa UDP <strong>161</strong> (consultas) y <strong>162</strong> (avisos).</p>
+<ul class="tema-lista">
+<li><strong>Gestor</strong> (NMS): consulta y recibe avisos. <strong>Agente:</strong> corre en el dispositivo.</li>
+<li><strong>MIB:</strong> base de información de gestión. Cada dato tiene un identificador, el <strong>OID</strong>.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Versión</th>
+<th>Seguridad</th>
+</tr>
+<tr>
+<td>v1</td>
+<td>Comunidad en claro</td>
+</tr>
+<tr>
+<td>v2c</td>
+<td>Comunidad en claro; añade <em>GetBulk</em> e <em>Inform</em></td>
+</tr>
+<tr>
+<td><strong>v3</strong> (la última)</td>
+<td><strong>Autenticación y cifrado</strong>, según el nivel: noAuthNoPriv (nada), authNoPriv (solo autenticación) y authPriv (las dos)</td>
+</tr>
+</table></div>
+<p><strong>Operaciones:</strong></p>
+<ul class="tema-lista">
+<li><em>Get</em> y <em>GetNext</em>: leen un valor o el siguiente.</li>
+<li><strong><em>GetBulk</em>:</strong> recupera <strong>muchos datos</strong> de una tabla grande.</li>
+<li><em>Set</em>: modifica.</li>
+<li><em>Response</em>: respuesta del agente.</li>
+<li><em>Trap</em>: aviso del agente sin confirmación. <em>Inform</em>: aviso <strong>con</strong> confirmación.</li>
+</ul>
+<p><strong>CMIP</strong> es el protocolo de gestión de red de OSI, alternativa a SNMP. <strong>RMON</strong> (RFC 2819) permite supervisar remotamente un segmento.</p>
+<p><strong>Syslog</strong> (RFC 5424) envía los registros de los equipos a un servidor. Tiene ocho niveles de gravedad, de 0 a 7: 0 emergencia, 1 alerta, 2 crítico, 3 error, 4 aviso, 5 notificación, 6 informativo y 7 depuración.</p>
+<p><strong>Herramientas de monitorización:</strong></p>
+<ul class="tema-lista">
+<li><strong>Nagios, Checkmk, Zabbix, Icinga, PRTG:</strong> estado y rendimiento.</li>
+<li><strong>Prometheus y Grafana:</strong> métricas y paneles.</li>
+<li><strong>Datadog:</strong> plataforma en la nube de monitorización y seguridad, con rendimiento de aplicaciones (APM).</li>
+<li><em>Nagstamon</em> es un visor de escritorio para Nagios y similares, no el servidor de monitorización.</li>
+</ul>
+<h2 id="11-analisis-y-control-de-trafico" class="tema-h2">11 · Análisis y control de tráfico</h2>
+<p><strong>Ver el tráfico:</strong></p>
+<ul class="tema-lista">
+<li><strong>Wireshark</strong> y <strong>tcpdump:</strong> capturan paquetes. <code>tcpdump -i eth0 port 443</code>.</li>
+<li><strong>SPAN</strong> o <em>port mirroring</em>: el switch copia el tráfico de un puerto a otro.</li>
+<li><strong>NetFlow</strong> (Cisco), <strong>IPFIX</strong> (RFC 7011) y <strong>sFlow</strong> (RFC 3176): información del tráfico sin capturarlo entero. NetFlow e IPFIX exportan flujos; sFlow muestrea paquetes y contadores.</li>
+</ul>
+<p><strong>Comprobar la conectividad:</strong></p>
+<ul class="tema-lista">
+<li><code>ping</code> y <code>traceroute</code>: capa 3.</li>
+<li><strong><code>nc -vz 10.30.20.30 3306</code>:</strong> prueba si un puerto <strong>TCP</strong> acepta conexión.</li>
+<li><strong><code>ip route get 10.30.20.30</code>:</strong> ruta efectiva que usará el núcleo.</li>
+</ul>
+<p><strong>Controlar el tráfico (QoS):</strong></p>
+<ul class="tema-lista">
+<li>Pasos: clasificar, marcar, encolar y limitar.</li>
+<li><strong>Marcas:</strong> 802.1p en la capa 2 (3 bits) y DSCP en la capa 3 (6 bits).</li>
+<li><strong><em>Policing</em>:</strong> descarta o remarca lo que excede. <strong><em>Shaping</em>:</strong> lo retiene y lo envía después.</li>
+<li><strong>ACL:</strong> listas que permiten o deniegan tráfico (tema IV.9).</li>
+</ul>
+<p><strong>SAT INET</strong> (CCN-CERT): Sistema de Alerta Temprana de Internet.</p>
+<ul class="tema-lista">
+<li>Una <strong>sonda</strong> en la red del organismo analiza el tráfico con Internet y envía eventos a un sistema central, que los correlaciona.</li>
+<li>La comunicación va por un <strong>túnel cifrado que se inicia desde la sonda hacia el sistema central</strong>.</li>
+<li>La sonda la gestiona el CCN-CERT.</li>
+</ul>
+  </div>
+</article>
