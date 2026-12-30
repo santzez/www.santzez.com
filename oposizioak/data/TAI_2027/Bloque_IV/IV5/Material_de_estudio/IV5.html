@@ -1,0 +1,763 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.5</div>
+    <h1 class="tema-cabecera__titulo">Seguridad de los sistemas y CPD</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-conceptos-y-dimensiones-de-la-seguridad">1 · Conceptos y dimensiones de la seguridad</a></li>
+<li><a href="#2-amenazas-y-ataques">2 · Amenazas y ataques</a></li>
+<li><a href="#3-vulnerabilidades-y-riesgos">3 · Vulnerabilidades y riesgos</a></li>
+<li><a href="#4-seguridad-fisica-y-logica">4 · Seguridad física y lógica</a></li>
+<li><a href="#5-tecnicas-criptograficas">5 · Técnicas criptográficas</a></li>
+<li><a href="#6-protocolos-seguros">6 · Protocolos seguros</a></li>
+<li><a href="#7-firma-digital-y-certificados">7 · Firma digital y certificados</a></li>
+<li><a href="#8-cpd-acondicionamiento-y-equipamiento">8 · CPD: acondicionamiento y equipamiento</a></li>
+<li><a href="#9-gestion-de-incidencias">9 · Gestión de incidencias</a></li>
+<li><a href="#10-control-remoto-de-puestos-de-usuario">10 · Control remoto de puestos de usuario</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-conceptos-y-dimensiones-de-la-seguridad" class="tema-h2">1 · Conceptos y dimensiones de la seguridad</h2>
+<p>El ENS fija <strong>cinco dimensiones</strong>. Regla para recordarlas: <strong>CIDAT</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dimensión</th>
+<th>Qué garantiza</th>
+<th>Se pierde cuando…</th>
+</tr>
+<tr>
+<td><strong>C</strong>onfidencialidad</td>
+<td>Solo accede quien está autorizado</td>
+<td>Se filtran datos</td>
+</tr>
+<tr>
+<td><strong>I</strong>ntegridad</td>
+<td>La información no se ha alterado sin autorización</td>
+<td>Un fichero se corrompe o se manipula</td>
+</tr>
+<tr>
+<td><strong>D</strong>isponibilidad</td>
+<td>Se puede usar cuando hace falta</td>
+<td>El servicio está caído</td>
+</tr>
+<tr>
+<td><strong>A</strong>utenticidad</td>
+<td>Una entidad es quien dice ser, o el origen de los datos es cierto</td>
+<td>Alguien suplanta a otro</td>
+</tr>
+<tr>
+<td><strong>T</strong>razabilidad</td>
+<td>Se puede saber quién hizo qué</td>
+<td>No hay registros</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Una base de datos corrupta e inaccesible</strong> afecta a la <strong>integridad</strong> y a la <strong>disponibilidad</strong>.</li>
+<li><strong>No repudio:</strong> quien firma o envía no puede negarlo después. No es una dimensión del ENS.</li>
+<li><strong>Defensa en profundidad:</strong> varias capas de protección, de modo que si falla una quede otra.</li>
+<li><strong>Mínimo privilegio:</strong> cada usuario tiene solo los permisos que necesita.</li>
+</ul>
+<h2 id="2-amenazas-y-ataques" class="tema-h2">2 · Amenazas y ataques</h2>
+<p><strong>Amenaza:</strong> lo que puede causar un daño. <strong>Vulnerabilidad:</strong> la debilidad que aprovecha la amenaza. <strong>Incidente:</strong> suceso inesperado o no deseado que perjudica la seguridad.</p>
+<p><strong>Código dañino (<em>malware</em>):</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Rasgo</th>
+</tr>
+<tr>
+<td><strong>Virus</strong></td>
+<td>Se inserta en un programa o fichero y actúa <strong>cuando se ejecuta</strong></td>
+</tr>
+<tr>
+<td><strong>Gusano</strong></td>
+<td>Se propaga <strong>solo</strong> por la red</td>
+</tr>
+<tr>
+<td><strong>Troyano</strong></td>
+<td>Parece un programa legítimo</td>
+</tr>
+<tr>
+<td><strong><em>Ransomware</strong></em></td>
+<td>Cifra o bloquea los datos y pide un rescate</td>
+</tr>
+<tr>
+<td><strong><em>Spyware</em> / <em>keylogger</strong></em></td>
+<td>Espía / registra lo que se teclea</td>
+</tr>
+<tr>
+<td><strong><em>Rootkit</strong></em></td>
+<td>Oculta la actividad del atacante y le mantiene el acceso con privilegios altos</td>
+</tr>
+<tr>
+<td><strong><em>Botnet</strong></em></td>
+<td>Red de equipos infectados y controlados a distancia</td>
+</tr>
+</table></div>
+<p><strong>Ataques a la red y a las aplicaciones:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Ataque</th>
+<th>En qué consiste</th>
+</tr>
+<tr>
+<td><strong><em>Sniffing</strong></em></td>
+<td><strong>Capturar</strong> el tráfico que circula por la red</td>
+</tr>
+<tr>
+<td><strong><em>Spoofing</strong></em></td>
+<td><strong>Falsear</strong> el origen (IP, correo, DNS, ARP)</td>
+</tr>
+<tr>
+<td><strong>Escaneo de puertos</strong></td>
+<td>Averiguar qué servicios ofrece un sistema</td>
+</tr>
+<tr>
+<td><strong>DoS / DDoS</strong></td>
+<td>Agotar un servicio; el DDoS, <strong>desde muchos orígenes contra un objetivo</strong></td>
+</tr>
+<tr>
+<td><strong><em>Man in the middle</strong></em></td>
+<td>Situarse entre dos partes para leer o modificar lo que se envían</td>
+</tr>
+<tr>
+<td><strong>Inyección SQL</strong></td>
+<td>Introducir código SQL en la entrada de una aplicación</td>
+</tr>
+<tr>
+<td><strong>XSS</strong></td>
+<td>Hacer que el navegador de la víctima ejecute código ajeno</td>
+</tr>
+<tr>
+<td><strong>Desbordamiento de búfer</strong></td>
+<td>Escribir más datos de los que caben en la memoria reservada</td>
+</tr>
+<tr>
+<td><strong>Fuerza bruta / diccionario</strong></td>
+<td>Probar todas las claves / las de una lista</td>
+</tr>
+<tr>
+<td><strong>Día cero</strong></td>
+<td>Aprovechar un fallo para el que aún no hay parche</td>
+</tr>
+</table></div>
+<p><strong>Ingeniería social:</strong> engañar a personas.</p>
+<ul class="tema-lista">
+<li><strong><em>Phishing</em>:</strong> por correo; <strong><em>spear phishing</em>:</strong> dirigido a alguien concreto; <strong><em>smishing</em>:</strong> por SMS; <strong><em>vishing</em>:</strong> por voz.</li>
+<li><strong><em>Tailgating</em> o <em>piggybacking</em>:</strong> entrar en una zona restringida <strong>detrás de alguien autorizado</strong>.</li>
+<li><strong><em>Pretexting</em>:</strong> inventar una historia. <strong><em>Quid pro quo</em>:</strong> ofrecer algo a cambio de información.</li>
+</ul>
+<p><strong>APT (amenaza persistente avanzada):</strong> el examen de 2024 la define, según el CCN, como <strong>ataque selectivo de ciberespionaje o cibersabotaje</strong>, bajo el auspicio de un país u organización adversaria, por razones que van más allá de las económicas o de protesta.</p>
+<h2 id="3-vulnerabilidades-y-riesgos" class="tema-h2">3 · Vulnerabilidades y riesgos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Sigla</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>CVE</strong></td>
+<td><strong>Identificador</strong> de cada vulnerabilidad pública (CVE-año-número)</td>
+</tr>
+<tr>
+<td><strong>NVD</strong></td>
+<td><strong>Base de datos</strong> de vulnerabilidades del NIST, basada en los CVE</td>
+</tr>
+<tr>
+<td><strong>CVSS</strong></td>
+<td><strong>Puntuación</strong> de gravedad, de 0 a 10</td>
+</tr>
+<tr>
+<td><strong>CWE</strong></td>
+<td>Catálogo de <strong>tipos</strong> de debilidad</td>
+</tr>
+<tr>
+<td><strong>SCAP</strong></td>
+<td>Conjunto de especificaciones para automatizar comprobaciones de seguridad. <strong>No es una base de datos</strong></td>
+</tr>
+</table></div>
+<p><strong>Niveles de CVSS 4.0:</strong> ninguna 0,0 · baja 0,1-3,9 · media 4,0-6,9 · alta 7,0-8,9 · <strong>crítica 9,0-10</strong>.</p>
+<p><strong>Riesgo</strong> = combinación de la <strong>probabilidad</strong> de que ocurra algo y de su <strong>impacto</strong>.</p>
+<ul class="tema-lista">
+<li><strong>Riesgo inherente:</strong> el que hay sin medidas de seguridad. <strong>Riesgo residual:</strong> el que queda después de aplicarlas.</li>
+<li><strong>Metodologías de riesgos:</strong> <strong>MAGERIT</strong>, OCTAVE, NIST SP 800-30, ISO/IEC 27005 y CRAMM. <strong>PRINCE2 no lo es</strong>: es de gestión de proyectos.</li>
+<li><strong>PILAR</strong> es la herramienta de análisis de riesgos del CCN.</li>
+</ul>
+<p><strong>MAGERIT 4.0 (junio de 2026).</strong> Es la edición más reciente; la 3.0 es de octubre de 2012.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Versión 3</th>
+<th>Versión 4</th>
+</tr>
+<tr>
+<td>Documentos</td>
+<td>Tres libros: Método, Catálogo de Elementos y Guía de Técnicas</td>
+<td><strong>Un solo documento</strong>; los libros II y III pasan a anexos</td>
+</tr>
+<tr>
+<td>Catálogo</td>
+<td>Activos, amenazas, salvaguardas…</td>
+<td><strong>Solo amenazas</strong></td>
+</tr>
+<tr>
+<td>Resultados</td>
+<td>Varios entregables</td>
+<td><strong>Tres:</strong> Análisis del Riesgo, Plan de Tratamiento del Riesgo y Declaración de Aplicabilidad</td>
+</tr>
+<tr>
+<td>Término</td>
+<td>Salvaguardas</td>
+<td><strong>Medidas de seguridad</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Tareas de la versión 4:</strong> <strong>T0</strong> planificar · <strong>T1</strong> información y servicios · <strong>T2</strong> activos de soporte · <strong>T3</strong> escenarios de riesgo (riesgo inherente) · <strong>T4</strong> medidas de seguridad (riesgo residual).</li>
+<li><strong>Tratamiento del riesgo:</strong> <strong>eliminar, mitigar, transferir o aceptar</strong>. El riesgo residual lo aprueban los órganos de dirección.</li>
+</ul>
+<h2 id="4-seguridad-fisica-y-logica" class="tema-h2">4 · Seguridad física y lógica</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Física</th>
+<th>Lógica</th>
+</tr>
+<tr>
+<td>Protege</td>
+<td>Locales, equipos y soportes</td>
+<td>Datos, programas y accesos</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td>Puertas, tarjetas, cámaras, extintores, SAI</td>
+<td>Contraseñas, permisos, cifrado, antivirus, cortafuegos</td>
+</tr>
+</table></div>
+<p><strong>Factores de autenticación:</strong> algo que se <strong>sabe</strong> (contraseña), algo que se <strong>tiene</strong> (tarjeta, <em>token</em>) y algo que se <strong>es</strong> (biometría). El <strong>doble factor</strong> combina dos <strong>de distinto tipo</strong>: contraseña y PIN no cuentan como dos.</p>
+<ul class="tema-lista">
+<li><strong>Contraseña robusta:</strong> larga, sin datos personales y distinta en cada servicio. El CCN-CERT recomienda <strong>frases cortas sin sentido</strong>.</li>
+<li><strong>Linux</strong> guarda los resúmenes de las contraseñas en <strong><code>/etc/shadow</code></strong>, que los usuarios normales no pueden leer.</li>
+<li><strong>Resumen con sal (<em>salt</em>):</strong> se añade un valor aleatorio a cada contraseña antes de calcular el resumen. Así, dos contraseñas iguales dan resultados distintos.</li>
+<li><strong>Modelos de control de acceso:</strong> <strong>DAC</strong> (decide el propietario), <strong>MAC</strong> (decide una política del sistema) y <strong>RBAC</strong> (según el papel o rol).</li>
+<li><strong>Proceso de acceso:</strong> identificación → autenticación → autorización → registro.</li>
+<li><strong><code>auditd</code></strong> registra en Linux los accesos y cambios en ficheros según unas reglas (IV.1).</li>
+</ul>
+<h2 id="5-tecnicas-criptograficas" class="tema-h2">5 · Técnicas criptográficas</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>Simétrica</th>
+<th>Asimétrica</th>
+<th>Resumen (<em>hash</em>)</th>
+</tr>
+<tr>
+<td>Claves</td>
+<td><strong>Una</strong>, compartida</td>
+<td><strong>Dos:</strong> pública y privada</td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Rápida</td>
+<td>Lenta</td>
+<td>Rápida</td>
+</tr>
+<tr>
+<td>Para qué</td>
+<td>Cifrar muchos datos</td>
+<td>Intercambiar claves y firmar</td>
+<td>Comprobar la <strong>integridad</strong></td>
+</tr>
+<tr>
+<td>Rasgo</td>
+<td>Hay que repartir la clave</td>
+<td>Coste de cálculo</td>
+<td>De un solo sentido: no se puede recuperar el original</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td><strong>AES</strong>, 3DES, DES, ChaCha20, IDEA, Blowfish, RC4</td>
+<td><strong>RSA</strong>, ElGamal, <strong>ECDSA</strong>, DSA, Diffie-Hellman</td>
+<td><strong>SHA-2</strong>, SHA-3, SHA-1, MD5</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Cifrado híbrido:</strong> se cifran los datos con una clave simétrica, y esa clave, con la pública del destinatario. Es la idea de S/MIME y PGP.</li>
+<li><strong>GOST:</strong> en el examen de 2019 es la respuesta a «NO es asimétrico», por el cifrado <strong>GOST 28147-89</strong>. Hay otra norma GOST de firma (R 34.10) que sí es asimétrica.</li>
+<li><strong>Obsoletos:</strong> DES, 3DES y RC4 para cifrar; MD5 y SHA-1 para firmar. <strong>DSA</strong> ya no se admite para firmas nuevas (FIPS 186-5), solo para verificar las antiguas.</li>
+</ul>
+<p><strong>Con qué clave se hace cada cosa:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>Cifrar</strong> para alguien</td>
+<td>La clave <strong>pública del destinatario</strong></td>
+</tr>
+<tr>
+<td><strong>Descifrar</strong> lo que me envían</td>
+<td><strong>Mi</strong> clave <strong>privada</strong></td>
+</tr>
+<tr>
+<td><strong>Firmar</strong></td>
+<td><strong>Mi</strong> clave <strong>privada</strong></td>
+</tr>
+<tr>
+<td><strong>Verificar</strong> una firma</td>
+<td>La clave <strong>pública del firmante</strong></td>
+</tr>
+</table></div>
+<p><strong>Datos exactos:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Algoritmo</th>
+<th>Dato</th>
+</tr>
+<tr>
+<td><strong>DES</strong></td>
+<td>Clave de 56 bits. Obsoleto</td>
+</tr>
+<tr>
+<td><strong>AES</strong> (Rijndael)</td>
+<td>Bloque de <strong>128 bits</strong>; claves de <strong>128, 192 o 256</strong></td>
+</tr>
+<tr>
+<td><strong>MD5</strong></td>
+<td>Resumen de 128 bits. No usar para firmar</td>
+</tr>
+<tr>
+<td><strong>SHA-1</strong></td>
+<td>Resumen de 160 bits. No usar para firmar</td>
+</tr>
+<tr>
+<td><strong>SHA-2</strong></td>
+<td>SHA-224, <strong>SHA-256, SHA-384 y SHA-512</strong>: el número es el tamaño del resumen</td>
+</tr>
+<tr>
+<td><strong>RSA</strong></td>
+<td>Se basa en la dificultad de <strong>factorizar</strong> números grandes</td>
+</tr>
+<tr>
+<td><strong>ECDSA</strong></td>
+<td><strong>Firma</strong> con curvas elípticas; claves más cortas que RSA</td>
+</tr>
+<tr>
+<td><strong>Diffie-Hellman</strong></td>
+<td><strong>Acuerda</strong> una clave compartida; no cifra ni firma</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Un <em>hash</em> publicado junto a una descarga</strong> permite comprobar su <strong>integridad</strong>, si el resumen publicado es de fiar: si no coincide, el fichero no es el original. No limpia el fichero ni es una firma.</li>
+<li><strong>HMAC:</strong> resumen con una clave secreta. Garantiza integridad y autenticidad del mensaje.</li>
+<li><strong>Criptografía poscuántica (NIST, 2024):</strong> <strong>ML-KEM</strong> (FIPS 203), para establecer claves; <strong>ML-DSA</strong> (FIPS 204) y <strong>SLH-DSA</strong> (FIPS 205), para firmar.</li>
+</ul>
+<h2 id="6-protocolos-seguros" class="tema-h2">6 · Protocolos seguros</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Protocolo</th>
+<th>Capa o uso</th>
+<th>Puerto</th>
+</tr>
+<tr>
+<td><strong>TLS</strong></td>
+<td>Cifra conexiones de aplicación: HTTPS, SMTPS, LDAPS</td>
+<td>HTTPS <strong>443</strong></td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>Consola remota y túneles; sustituye a Telnet (23)</td>
+<td><strong>22</strong></td>
+</tr>
+<tr>
+<td><strong>SFTP / SCP</strong></td>
+<td>Copia de ficheros sobre SSH</td>
+<td><strong>22</strong></td>
+</tr>
+<tr>
+<td><strong>IPsec</strong></td>
+<td>Capa de red; se usa en VPN</td>
+<td>IKE: UDP 500 y 4500</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>TLS sustituye a SSL.</strong> Las versiones <strong>1.0 y 1.1 están retiradas</strong>; se usan la <strong>1.2 y la 1.3</strong>.</li>
+<li><strong>TLS 1.3</strong> elimina el intercambio de claves con RSA estático y obliga a que los intercambios de clave pública tengan <strong>secreto hacia delante</strong> (<em>forward secrecy</em>).</li>
+<li><strong>IPsec:</strong> <strong>AH</strong> da integridad y autenticación, <strong>sin cifrar</strong>; <strong>ESP</strong> puede además <strong>cifrar</strong>. Son los protocolos IP 51 y 50. Modo <strong>transporte</strong> (protege la carga) y modo <strong>túnel</strong> (protege el paquete entero, dentro de otro nuevo).</li>
+<li>HTTPS y TLS se amplían en el IV.8, y las VPN, en el IV.9.</li>
+</ul>
+<h2 id="7-firma-digital-y-certificados" class="tema-h2">7 · Firma digital y certificados</h2>
+<p><strong>Cómo se firma:</strong></p>
+<ol class="tema-lista">
+<li>La aplicación calcula el <strong>resumen</strong> (<em>hash</em>) del documento.</li>
+<li>Cifra ese resumen con la <strong>clave privada</strong> del firmante.</li>
+<li>El resultado es la <strong>firma electrónica</strong>. El destinatario la verifica con la <strong>clave pública</strong> del firmante.</li>
+</ol>
+<p>Así lo explican el portal oficial y los exámenes, y vale para RSA. Otros algoritmos, como <strong>ECDSA</strong>, generan la firma sin cifrar el resumen.</p>
+<p><strong>La firma no cifra el documento:</strong> garantiza <strong>integridad</strong>, <strong>autenticidad</strong> y <strong>no repudio</strong>, pero <strong>no confidencialidad</strong>.</p>
+<p><strong>Tipos según el Reglamento eIDAS:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Firma</th>
+<th>Requisitos</th>
+</tr>
+<tr>
+<td><strong>Simple</strong></td>
+<td>Datos electrónicos que el firmante usa para firmar</td>
+</tr>
+<tr>
+<td><strong>Avanzada</strong></td>
+<td>Vinculada solo al firmante, permite identificarlo, está bajo su <strong>control exclusivo</strong> y detecta cambios posteriores</td>
+</tr>
+<tr>
+<td><strong>Cualificada</strong></td>
+<td>Avanzada + <strong>dispositivo cualificado</strong> + <strong>certificado cualificado</strong>. <strong>Equivale a la manuscrita</strong></td>
+</tr>
+</table></div>
+<p>El <strong>sello electrónico</strong> es el de las <strong>personas jurídicas</strong>: acredita el <strong>origen</strong> y la <strong>integridad</strong> de los datos. No equivale a una firma manuscrita.</p>
+<p><strong>Formatos:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Formato</th>
+<th>Base</th>
+<th>Cuándo</th>
+</tr>
+<tr>
+<td><strong>CAdES</strong></td>
+<td>CMS, binario</td>
+<td><strong>Ficheros grandes</strong></td>
+</tr>
+<tr>
+<td><strong>XAdES</strong></td>
+<td><strong>XML</strong>, texto</td>
+<td>Intercambio entre aplicaciones. No conviene con ficheros muy grandes</td>
+</tr>
+<tr>
+<td><strong>PAdES</strong></td>
+<td><strong>PDF</strong></td>
+<td>Documentos PDF: la firma se ve en el propio lector</td>
+</tr>
+<tr>
+<td><strong>OOXML / ODF</strong></td>
+<td>Ofimática</td>
+<td>Microsoft Office / OpenOffice</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Dónde va el documento (XAdES):</strong> <strong><em>detached</strong></em> (despegada, separada de la firma), <strong><em>enveloping</strong></em> (envolvente: la firma contiene el documento) y <strong><em>enveloped</strong></em> (envuelta: la firma va dentro del documento).</li>
+<li>En <strong>CAdES</strong>, la firma es <strong>implícita</strong> si contiene el documento y <strong>explícita</strong> si no lo contiene.</li>
+<li><strong>Cofirma</strong> (en línea): todos los firmantes al mismo nivel; <strong>no importa el orden</strong>.</li>
+<li><strong>Contrafirma</strong> (en cascada): cada firma avala la anterior; <strong>sí importa el orden</strong>.</li>
+<li><strong>Sello de tiempo:</strong> prueba que los datos existían en una fecha. Lo emite una <strong>TSA</strong>.</li>
+<li><strong>Firma longeva:</strong> incorpora información para poder validarla cuando el certificado ya ha caducado.</li>
+<li><strong>Niveles <em>Baseline</em>:</strong> <strong>B</strong> (básica), <strong>T</strong> (con sello de tiempo), <strong>LT</strong> (con datos para validarla a largo plazo) y <strong>LTA</strong> (con sellos de archivo).</li>
+</ul>
+<p><strong>Autofirma:</strong> aplicación de escritorio de la Administración para firmar en CAdES, XAdES y PAdES. El examen de 2022 da por válido <strong>SHA384</strong> como algoritmo de huella y descarta MD5.</p>
+<p><strong>Certificado X.509:</strong> documento que vincula una clave pública con su titular, firmado por una <strong>autoridad de certificación (CA)</strong>. La versión actual es la <strong>3</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Pieza de la PKI</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>CA</strong></td>
+<td>Emite y revoca los certificados</td>
+</tr>
+<tr>
+<td><strong>RA</strong></td>
+<td>Comprueba la identidad del solicitante</td>
+</tr>
+<tr>
+<td><strong>VA</strong></td>
+<td>Informa de si un certificado es válido</td>
+</tr>
+<tr>
+<td><strong>CRL</strong></td>
+<td><strong>Lista</strong> de certificados revocados, que se descarga</td>
+</tr>
+<tr>
+<td><strong>OCSP</strong></td>
+<td><strong>Consulta en línea</strong> del estado de revocación: <em>good</em>, <em>revoked</em> o <em>unknown</em></td>
+</tr>
+</table></div>
+<h2 id="8-cpd-acondicionamiento-y-equipamiento" class="tema-h2">8 · CPD: acondicionamiento y equipamiento</h2>
+<p><strong>Zonas según ANSI/TIA-942:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Zona</th>
+<th>Qué contiene</th>
+</tr>
+<tr>
+<td><strong>ER</strong> (<em>Entrance Room</em>)</td>
+<td>Entrada de los operadores de telecomunicaciones</td>
+</tr>
+<tr>
+<td><strong>MDA</strong> (<em>Main</em>)</td>
+<td>Distribución <strong>principal</strong>: el centro del cableado</td>
+</tr>
+<tr>
+<td><strong>IDA</strong> (<em>Intermediate</em>)</td>
+<td>Distribución intermedia, opcional</td>
+</tr>
+<tr>
+<td><strong>HDA</strong> (<em>Horizontal</em>)</td>
+<td>Distribución horizontal hacia los equipos</td>
+</tr>
+<tr>
+<td><strong>ZDA</strong> (<em>Zone</em>)</td>
+<td>Punto de consolidación, opcional</td>
+</tr>
+<tr>
+<td><strong>EDA</strong> (<em>Equipment</em>)</td>
+<td><strong>Equipos finales:</strong> servidores y mainframes, en sus armarios</td>
+</tr>
+</table></div>
+<p>La revisión vigente es la <strong>TIA-942-C (2024)</strong>. Los exámenes de 2025 preguntaron por la <strong>942-B</strong>.</p>
+<p><strong>Niveles del Uptime Institute (<em>Tier</em>):</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nivel</th>
+<th>Rasgo</th>
+</tr>
+<tr>
+<td><strong>Tier I</strong></td>
+<td>Capacidad básica, sin redundancia</td>
+</tr>
+<tr>
+<td><strong>Tier II</strong></td>
+<td><strong>Componentes</strong> redundantes</td>
+</tr>
+<tr>
+<td><strong>Tier III</strong></td>
+<td><strong>Mantenimiento sin parar</strong> (<em>concurrently maintainable</em>), con varias vías de distribución</td>
+</tr>
+<tr>
+<td><strong>Tier IV</strong></td>
+<td><strong>Tolerante a fallos</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Cada nivel incluye los requisitos de los anteriores.</li>
+<li><strong>Disponibilidades que se suelen citar</strong>, de I a IV: 99,671 % · 99,741 % · 99,982 % · 99,995 %. Son históricas: la norma actual del Uptime Institute <strong>no asigna porcentajes</strong>.</li>
+<li><strong>Redundancia:</strong> <strong>N</strong> (lo justo), <strong>N+1</strong> (uno de reserva), <strong>2N</strong> (todo duplicado).</li>
+</ul>
+<p><strong>Climatización:</strong></p>
+<ul class="tema-lista">
+<li><strong>Pasillo frío y pasillo caliente:</strong> los armarios se colocan frente a frente. El aire frío entra por delante y el caliente sale por detrás.</li>
+<li><strong>Suelo técnico</strong> (elevado): deja pasar aire y cables. <strong>Plenum:</strong> compartimento al que se conectan uno o más conductos de aire y que forma parte de su distribución.</li>
+<li><strong>Temperatura recomendada</strong> por ASHRAE a la entrada de los equipos: <strong>18-27 °C</strong> (clases A1 a A4).</li>
+<li>La humedad <strong>alta</strong> produce condensación y la <strong>baja</strong>, electricidad estática.</li>
+<li><strong>PUE</strong> = energía total del CPD / energía de los equipos informáticos. Lo ideal es <strong>1</strong>.</li>
+</ul>
+<p><strong>Energía:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Equipo</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>SAI / UPS</strong></td>
+<td>Batería que cubre el corte <strong>al instante</strong> y durante poco tiempo</td>
+</tr>
+<tr>
+<td><strong>Grupo electrógeno</strong></td>
+<td>Generador para cortes largos; tarda en arrancar</td>
+</tr>
+<tr>
+<td><strong>PDU</strong></td>
+<td>Reparte la corriente dentro del armario</td>
+</tr>
+</table></div>
+<p><strong>Tipos de SAI:</strong> <strong><em>offline</strong></em> (en espera; el más sencillo), <strong>interactivo</strong> (corrige la tensión) y <strong><em>online</em> de doble conversión</strong> (alimenta siempre a través del inversor, <strong>sin tiempo de conmutación</strong>).</p>
+<p><strong>Incendios:</strong> detección temprana y extinción por <strong>gas</strong> (agentes limpios o inertes), que no daña los equipos.</p>
+<p><strong>Armarios (<em>racks</em>):</strong> ancho de <strong>19 pulgadas</strong>. La altura se mide en <strong>U</strong>: <strong>1 U = 1,75 pulgadas = 44,45 mm</strong>.</p>
+<p><strong>Medidas del ENS para las instalaciones (mp.if):</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Medida</th>
+<th>Contenido</th>
+</tr>
+<tr>
+<td><strong>mp.if.1</strong></td>
+<td>Áreas separadas y con control de acceso</td>
+</tr>
+<tr>
+<td><strong>mp.if.2</strong></td>
+<td>Identificación de las personas</td>
+</tr>
+<tr>
+<td><strong>mp.if.3</strong></td>
+<td>Acondicionamiento de los locales</td>
+</tr>
+<tr>
+<td><strong>mp.if.4</strong></td>
+<td>Energía eléctrica</td>
+</tr>
+<tr>
+<td><strong>mp.if.5</strong></td>
+<td>Protección frente a incendios</td>
+</tr>
+<tr>
+<td><strong>mp.if.6</strong></td>
+<td>Protección frente a inundaciones; <strong>no se aplica en el nivel bajo de disponibilidad</strong></td>
+</tr>
+<tr>
+<td><strong>mp.if.7</strong></td>
+<td>Registro de entrada y salida de equipamiento</td>
+</tr>
+</table></div>
+<p><strong>Otros datos que han salido en los supuestos</strong> (ver IV.4): cable de <strong>categoría 8</strong> para 25 y 40 Gbps en cobre; <strong>PoE 802.3bt</strong> para equipos de unos 70 W; una <strong>pasarela</strong> (<em>gateway</em>) para unir una red coaxial de cámaras con una Ethernet.</p>
+<h2 id="9-gestion-de-incidencias" class="tema-h2">9 · Gestión de incidencias</h2>
+<p><strong>ITIL:</strong> colección de <strong>buenas prácticas</strong> de gestión de servicios de TI. No es una metodología de riesgos ni una norma certificable para empresas. La norma certificable es <strong>ISO/IEC 20000-1</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Concepto</th>
+<th>Qué es</th>
+<th>Objetivo</th>
+</tr>
+<tr>
+<td><strong>Incidencia</strong></td>
+<td>Interrupción no prevista o pérdida de calidad de un servicio</td>
+<td><strong>Recuperar el servicio</strong> cuanto antes</td>
+</tr>
+<tr>
+<td><strong>Problema</strong></td>
+<td><strong>Causa</strong>, real o posible, de una o más incidencias</td>
+<td>Encontrar la causa y evitar que se repitan</td>
+</tr>
+<tr>
+<td><strong>Error conocido</strong></td>
+<td>Problema analizado y sin resolver</td>
+<td>Aplicar una solución temporal (<em>workaround</em>)</td>
+</tr>
+<tr>
+<td><strong>Petición de servicio</strong></td>
+<td>Algo normal que pide un usuario</td>
+<td>Atenderla</td>
+</tr>
+<tr>
+<td><strong>Cambio</strong></td>
+<td>Añadir, modificar o quitar algo que afecta al servicio</td>
+<td>Hacerlo con riesgo controlado</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Prioridad:</strong> se decide combinando <strong>impacto</strong> y <strong>urgencia</strong>, normalmente con una matriz.</li>
+<li><strong>Ciclo:</strong> registrar → clasificar → priorizar → diagnosticar → resolver → cerrar.</li>
+<li><strong>Escalado funcional:</strong> a un equipo con más conocimientos. <strong>Escalado jerárquico:</strong> a un responsable superior.</li>
+<li><strong>SLA:</strong> acuerdo de nivel de servicio con el cliente. <strong>OLA:</strong> acuerdo interno entre equipos.</li>
+<li><strong>CMDB:</strong> base de datos de los elementos de configuración y sus relaciones.</li>
+<li><strong>ITIL (versión 5)</strong> se presentó en 2026 y convive con ITIL 4.</li>
+</ul>
+<p><strong>Herramientas ITSM y de <em>ticketing</em>:</strong> <strong>Remedy/Helix</strong> (BMC), ServiceNow, Jira Service Management, <strong>GLPI</strong>, OTRS, Request Tracker.</p>
+<p><strong>Incidentes de seguridad en el ENS:</strong></p>
+<ul class="tema-lista">
+<li><strong>op.exp.7:</strong> gestión de incidentes. <strong>op.exp.9:</strong> registro de esa gestión.</li>
+<li><strong>Artículo 33:</strong> el sector público notifica al <strong>CCN</strong> los incidentes con impacto significativo.</li>
+</ul>
+<p><strong>Herramientas del CCN-CERT:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>LUCIA</strong></td>
+<td><strong><em>Ticketing</em> de ciberincidentes</strong> y coordinación con el CCN-CERT. Basada en Request Tracker</td>
+</tr>
+<tr>
+<td><strong>ADA</strong></td>
+<td>Análisis avanzado de <strong>código dañino</strong></td>
+</tr>
+<tr>
+<td><strong>INES</strong></td>
+<td>Informe del <strong>estado de la seguridad</strong> (ENS)</td>
+</tr>
+<tr>
+<td><strong>PILAR</strong></td>
+<td>Análisis de <strong>riesgos</strong></td>
+</tr>
+<tr>
+<td><strong>CLARA</strong></td>
+<td><strong>Auditar</strong> si un equipo Windows o Linux cumple el ENS</td>
+</tr>
+<tr>
+<td><strong>CLAUDIA</strong></td>
+<td>Detección de amenazas complejas en el <strong>puesto de usuario</strong></td>
+</tr>
+<tr>
+<td><strong>microCLAUDIA</strong></td>
+<td>«Vacunas» contra <strong><em>ransomware</strong></em></td>
+</tr>
+<tr>
+<td><strong>CARMEN</strong></td>
+<td>Detección de <strong>APT</strong> en la red</td>
+</tr>
+<tr>
+<td><strong>ATENEA</strong></td>
+<td><strong>Retos</strong> de seguridad para practicar</td>
+</tr>
+<tr>
+<td><strong>MONICA</strong></td>
+<td>Gestión de eventos de seguridad (<strong>SIEM</strong>)</td>
+</tr>
+<tr>
+<td><strong>GLORIA</strong></td>
+<td>Gestión de registros (<em>logs</em>)</td>
+</tr>
+<tr>
+<td><strong>REYES</strong></td>
+<td>Intercambio de información sobre amenazas</td>
+</tr>
+<tr>
+<td><strong>OLVIDO</strong></td>
+<td>Borrado seguro de datos</td>
+</tr>
+</table></div>
+<h2 id="10-control-remoto-de-puestos-de-usuario" class="tema-h2">10 · Control remoto de puestos de usuario</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Protocolo y puerto</th>
+<th>Rasgo</th>
+</tr>
+<tr>
+<td><strong>Escritorio remoto</strong> (Windows)</td>
+<td>RDP, <strong>3389</strong></td>
+<td>Abre una sesión en el equipo remoto</td>
+</tr>
+<tr>
+<td><strong>VNC</strong></td>
+<td>RFB, <strong>5900</strong></td>
+<td>Multiplataforma; se comparte la pantalla. Conviene pasarlo por un túnel SSH</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td><strong>22</strong></td>
+<td>Consola cifrada</td>
+</tr>
+<tr>
+<td><strong>WinRM / PowerShell remoto</strong></td>
+<td><strong>5985</strong> HTTP · <strong>5986</strong> HTTPS</td>
+<td>Administración por órdenes</td>
+</tr>
+<tr>
+<td><strong>Asistencia rápida</strong> (Windows)</td>
+<td><strong>443</strong></td>
+<td>El usuario comparte la pantalla con un código y da permiso</td>
+</tr>
+<tr>
+<td><strong>PsExec</strong></td>
+<td>SMB</td>
+<td>Ejecuta programas en otro equipo sin instalar un cliente</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Otros programas:</strong> TeamViewer, AnyDesk y RustDesk, que usan servidores intermedios para no abrir puertos.</li>
+<li><strong>Buenas prácticas:</strong> pedir permiso al usuario, usar cuentas nominales y doble factor, cifrar, registrar las sesiones y <strong>no publicar el puerto 3389 en Internet</strong> (usar una VPN o una puerta de enlace).</li>
+<li><strong>Wake-on-LAN:</strong> enciende un equipo a distancia con un <strong>paquete mágico</strong>, que lleva su dirección MAC.</li>
+</ul>
+  </div>
+</article>
