@@ -1,0 +1,238 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.8</div>
+    <h1 class="tema-cabecera__titulo">Internet, HTTP y TLS</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.8 · Internet: arquitectura de red. Origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS.</strong> De media salen <strong>2 preguntas en la primera parte y 0,8 en el supuesto</strong> [Estimación, exámenes de 2019 a 2025]. Se repiten <strong>los códigos de estado HTTP y TLS 1.3</strong>; también han salido organismos, DNS, FTP, <em>cookies</em> y servidores web. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>1 · Arquitectura</td>
+<td>AS, BGP, <em>peering</em>, IXP, CDN</td>
+<td>Red de redes, sin centro</td>
+</tr>
+<tr>
+<td>2 · Historia</td>
+<td>De ARPANET a hoy</td>
+<td>1983: TCP/IP</td>
+</tr>
+<tr>
+<td>3 · Organismos</td>
+<td>IETF, ICANN, IANA, W3C</td>
+<td>IETF: crea los RFC</td>
+</tr>
+<tr>
+<td>4 · Servicios</td>
+<td>DNS, FTP, SFTP</td>
+<td>SFTP va sobre SSH</td>
+</tr>
+<tr>
+<td>5 · HTTP</td>
+<td>URL y métodos</td>
+<td>POST no es idempotente</td>
+</tr>
+<tr>
+<td>6 · Códigos</td>
+<td>1xx a 5xx</td>
+<td>4xx cliente; 5xx servidor</td>
+</tr>
+<tr>
+<td>7 · Cabeceras</td>
+<td><em>Cookies</em>, caché, HSTS</td>
+<td>HttpOnly: sin JavaScript</td>
+</tr>
+<tr>
+<td>8 · Versiones</td>
+<td>HTTP/1.1, 2 y 3</td>
+<td>HTTP/3: QUIC sobre UDP</td>
+</tr>
+<tr>
+<td>9 · TLS</td>
+<td>Negociación y certificados</td>
+<td>TLS 1.3: 1-RTT</td>
+</tr>
+<tr>
+<td>10 · Servidores</td>
+<td>Apache, nginx, IIS, Squid</td>
+<td>VirtualHost: varios dominios</td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>1969 · 1983</strong></td>
+<td>ARPANET · paso a TCP/IP</td>
+<td>2 · Historia</td>
+</tr>
+<tr>
+<td><strong>1989 · 1994 · 1998</strong></td>
+<td>Web · W3C · ICANN</td>
+<td>2 · Historia</td>
+</tr>
+<tr>
+<td><strong>13</strong></td>
+<td>Nombres de servidor raíz del DNS</td>
+<td>4 · Servicios</td>
+</tr>
+<tr>
+<td><strong>179</strong></td>
+<td>BGP (TCP)</td>
+<td>1 · Arquitectura</td>
+</tr>
+<tr>
+<td><strong>853</strong></td>
+<td>DNS sobre TLS</td>
+<td>4 · Servicios</td>
+</tr>
+<tr>
+<td><strong>80 · 443</strong></td>
+<td>HTTP · HTTPS</td>
+<td>5 · HTTP</td>
+</tr>
+<tr>
+<td><strong>401 · 403 · 407</strong></td>
+<td>Sin autenticar · prohibido · autenticarse en el proxy</td>
+<td>6 · Códigos</td>
+</tr>
+<tr>
+<td><strong>502 · 503 · 504</strong></td>
+<td>Respuesta no válida · no disponible · no responde a tiempo</td>
+<td>6 · Códigos</td>
+</tr>
+<tr>
+<td><strong>1-RTT · 2-RTT</strong></td>
+<td>Negociación en TLS 1.3 · en 1.2</td>
+<td>9 · TLS</td>
+</tr>
+<tr>
+<td><strong>200 · 100 · 47 días</strong></td>
+<td>Validez máxima de un certificado web público emitido desde marzo de 2026 · 2027 · 2029</td>
+<td>9 · TLS</td>
+</tr>
+<tr>
+<td><strong>3128</strong></td>
+<td>Squid</td>
+<td>10 · Servidores</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong>2</strong> bien · <strong>3</strong> te <strong>redirijo</strong> · <strong>4</strong> fallas <strong>tú</strong> · <strong>5</strong> falla el <strong>servidor</strong>.</li>
+<li><strong>401</strong> = ¿<strong>quién</strong> eres? · <strong>403</strong> = te entiendo, pero <strong>no te dejo</strong>.</li>
+<li><strong>503</strong> = <strong>s</strong>ervicio no disponible · <strong>504</strong> = se acabó el <strong>t</strong>iempo.</li>
+<li><strong>IETF</strong> = <strong>e</strong>stándares (RFC) · <strong>ICANN</strong> = <strong>n</strong>ombres · <strong>IANA</strong> = registros.</li>
+<li><strong>SOA</strong> = la <strong>ficha</strong> de la zona · <strong>PTR</strong> = al revés, de IP a nombre.</li>
+<li><strong>S</strong>FTP = <strong>S</strong>SH · FTP<strong>S</strong> = FTP + TL<strong>S</strong>.</li>
+<li><strong>PUT</strong> cambia <strong>todo</strong> · <strong>PATCH</strong> pone un <strong>parche</strong>.</li>
+<li><strong>HttpOnly</strong> = <strong>JavaScript no la lee</strong> · <strong>Secure</strong> = solo HTTPS.</li>
+<li>HTTP/<strong>3</strong> = TLS 1.<strong>3</strong> + QUIC sobre UDP.</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td>Internet: la red</td>
+<td>Web: un servicio sobre ella</td>
+</tr>
+<tr>
+<td>Intranet: solo personal propio</td>
+<td>Extranet: también terceros autorizados</td>
+</tr>
+<tr>
+<td>Tránsito: se paga</td>
+<td><em>Peering</em>: intercambio directo</td>
+</tr>
+<tr>
+<td>IETF: crea estándares</td>
+<td>ICANN: coordina nombres e IP</td>
+</tr>
+<tr>
+<td>DNSSEC: firma, no cifra</td>
+<td>DoT y DoH: cifran</td>
+</tr>
+<tr>
+<td>FTPS: FTP con TLS, dos conexiones</td>
+<td>SFTP: sobre SSH, un solo puerto</td>
+</tr>
+<tr>
+<td>301: permanente</td>
+<td>302: temporal</td>
+</tr>
+<tr>
+<td>Seguro: no cambia nada</td>
+<td>Idempotente: repetir da lo mismo</td>
+</tr>
+<tr>
+<td><code>no-store</code>: no guardar</td>
+<td><code>no-cache</code>: guardar, pero validar</td>
+</tr>
+<tr>
+<td>HttpOnly: protege la <em>cookie</em> de XSS</td>
+<td>SameSite: ayuda contra CSRF</td>
+</tr>
+<tr>
+<td>SNI: nombre del sitio</td>
+<td>ALPN: protocolo (<code>h2</code>)</td>
+</tr>
+<tr>
+<td>Proxy: delante de los clientes</td>
+<td>Proxy inverso: delante de los servidores</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>«TLS 1.4»:</strong> no existe. La última es la <strong>1.3</strong>.</li>
+<li><strong>«TLS 1.3 elimina los certificados»:</strong> no. Elimina RSA estático y ahorra un viaje.</li>
+<li><strong>«El navegador recibe la clave privada del sitio»:</strong> nunca. Recibe la <strong>pública</strong>, en el certificado.</li>
+<li><strong>«401 es no tener permiso»:</strong> es no estar autenticado. Rechazar por falta de permiso es el <strong>403</strong>.</li>
+<li><strong>«DELETE no es idempotente»:</strong> sí lo es. No lo son <strong>POST ni PATCH</strong>.</li>
+<li><strong>«HttpOnly obliga a usar HTTPS»:</strong> eso lo hace <strong>Secure</strong>.</li>
+<li><strong>«Tipo Multimedia en FTP»:</strong> no existe. Hay ASCII y binario, entre otros.</li>
+<li><strong>«SFTP es FTP con SSL»:</strong> eso es <strong>FTPS</strong>.</li>
+<li><strong>«ICANN crea los RFC»:</strong> los crea el <strong>IETF</strong>.</li>
+<li><strong><code>VirtualDomain</code> y <code>VirtualIp</code>:</strong> no existen en Apache. Es <strong><code>VirtualHost</code></strong>.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>Internet une sistemas autónomos con BGP; se conectan por tránsito, <em>peering</em> y puntos neutros.</li>
+<li>ARPANET nació en 1969 y pasó a TCP/IP en 1983; la Web llegó en 1989.</li>
+<li>El IETF crea los RFC, ICANN coordina nombres y direcciones, y el W3C, los estándares web.</li>
+<li>En el DNS, SOA describe la zona, MX el correo y PTR la resolución inversa.</li>
+<li>FTPS es FTP con TLS; SFTP va sobre SSH y usa un solo puerto, el 22.</li>
+<li>HTTP no guarda estado; GET es seguro, y PUT y DELETE son idempotentes.</li>
+<li>Los códigos 4xx son errores del cliente y los 5xx, del servidor.</li>
+<li>HTTP/2 multiplexa sobre TCP; HTTP/3 usa QUIC, sobre UDP.</li>
+<li>TLS 1.3 negocia en un viaje, elimina RSA estático y solo admite cifrado AEAD.</li>
+<li>En Apache, VirtualHost sirve varios dominios y <code>apachectl configtest</code> comprueba la configuración.</li>
+</ol>
+  </div>
+</article>

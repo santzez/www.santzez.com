@@ -1,0 +1,906 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.8</div>
+    <h1 class="tema-cabecera__titulo">Internet, HTTP y TLS</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-arquitectura-de-internet">1 · Arquitectura de Internet</a></li>
+<li><a href="#2-origen-evolucion-y-estado-actual">2 · Origen, evolución y estado actual</a></li>
+<li><a href="#3-organismos">3 · Organismos</a></li>
+<li><a href="#4-servicios-de-internet">4 · Servicios de Internet</a></li>
+<li><a href="#5-http-funcionamiento-y-metodos">5 · HTTP: funcionamiento y métodos</a></li>
+<li><a href="#6-codigos-de-estado">6 · Códigos de estado</a></li>
+<li><a href="#7-cabeceras-cookies-y-cache">7 · Cabeceras, cookies y caché</a></li>
+<li><a href="#8-versiones-de-http">8 · Versiones de HTTP</a></li>
+<li><a href="#9-ssl-tls-y-https">9 · SSL, TLS y HTTPS</a></li>
+<li><a href="#10-servidores-web-y-proxy">10 · Servidores web y proxy</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-arquitectura-de-internet" class="tema-h2">1 · Arquitectura de Internet</h2>
+<p><strong>Internet es una red de redes:</strong> miles de redes independientes unidas por los protocolos <strong>TCP/IP</strong>. No tiene un dueño ni un centro de control.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Elemento</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Sistema autónomo</strong> (AS)</td>
+<td>Conjunto de redes con una administración y una política de encaminamiento propias. Se identifica con un número (ASN)</td>
+</tr>
+<tr>
+<td><strong>BGP</strong></td>
+<td>Protocolo que intercambia rutas <strong>entre sistemas autónomos</strong>. Usa el puerto TCP <strong>179</strong></td>
+</tr>
+<tr>
+<td><strong>ISP</strong></td>
+<td>Proveedor de acceso a Internet</td>
+</tr>
+<tr>
+<td><strong><em>Tier</em> 1, 2 y 3</strong></td>
+<td>Niveles de operadores. Los <em>Tier</em> 1 llegan a toda la red sin pagar tránsito</td>
+</tr>
+<tr>
+<td><strong>Tránsito</strong></td>
+<td>Un operador <strong>paga</strong> a otro para llegar al resto de Internet</td>
+</tr>
+<tr>
+<td><strong><em>Peering</strong></em></td>
+<td>Dos redes intercambian su tráfico <strong>directamente</strong>, normalmente sin pagarse</td>
+</tr>
+<tr>
+<td><strong>IXP</strong> (punto neutro)</td>
+<td>Lugar donde muchas redes se conectan entre sí. En España, <strong>ESpanix</strong></td>
+</tr>
+<tr>
+<td><strong>CDN</strong></td>
+<td>Red de servidores repartidos que entrega el contenido <strong>desde el más cercano</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Principio de extremo a extremo:</strong> la red solo transporta paquetes; la inteligencia está en los equipos de los extremos.</li>
+<li><strong>Modelos de servicio:</strong> <strong>cliente-servidor</strong> (web, correo) y <strong>entre iguales</strong> o P2P (BitTorrent).</li>
+<li>Los <em>Tier</em> de operadores no tienen relación con los <em>Tier</em> de los CPD (tema IV.5).</li>
+</ul>
+<h3 class="tema-h3">Intranet, extranet e Internet</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Red</th>
+<th>Quién accede</th>
+</tr>
+<tr>
+<td><strong>Internet</strong></td>
+<td>Cualquiera</td>
+</tr>
+<tr>
+<td><strong>Intranet</strong></td>
+<td>Solo el personal de la organización, con la misma tecnología web</td>
+</tr>
+<tr>
+<td><strong>Extranet</strong></td>
+<td>Además, terceros autorizados: proveedores, clientes u otros organismos</td>
+</tr>
+</table></div>
+<h2 id="2-origen-evolucion-y-estado-actual" class="tema-h2">2 · Origen, evolución y estado actual</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Año</th>
+<th>Hito</th>
+</tr>
+<tr>
+<td><strong>1969</strong></td>
+<td><strong>ARPANET</strong>: cuatro nodos conectados a final de año. Su protocolo NCP se terminó en diciembre de 1970</td>
+</tr>
+<tr>
+<td><strong>1972</strong></td>
+<td>Correo electrónico entre equipos</td>
+</tr>
+<tr>
+<td><strong>1974</strong></td>
+<td>Cerf y Kahn publican la propuesta de TCP</td>
+</tr>
+<tr>
+<td><strong>1983</strong></td>
+<td>El <strong>1 de enero</strong>, ARPANET pasa de NCP a <strong>TCP/IP</strong>. Ese año se define el <strong>DNS</strong></td>
+</tr>
+<tr>
+<td><strong>1985</strong></td>
+<td>Programa <strong>NSFNET</strong>, la red académica de Estados Unidos</td>
+</tr>
+<tr>
+<td><strong>1988</strong></td>
+<td>Nace en España el programa IRIS, origen de <strong>RedIRIS</strong>, la red académica y científica</td>
+</tr>
+<tr>
+<td><strong>1989</strong></td>
+<td><strong>Tim Berners-Lee</strong> propone la <strong>Web</strong> en el CERN</td>
+</tr>
+<tr>
+<td><strong>1994</strong></td>
+<td>Se crea el <strong>W3C</strong></td>
+</tr>
+<tr>
+<td><strong>1998</strong></td>
+<td>Se crea <strong>ICANN</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Internet no es la Web:</strong> la Web es un servicio que funciona <strong>sobre</strong> Internet, igual que el correo.</li>
+<li><strong>Evolución de la Web:</strong> <strong>1.0</strong>, de solo lectura; <strong>2.0</strong>, participativa (blogs, redes sociales, wikis); <strong>3.0</strong>, nombre que se usa para la web semántica y, más tarde, para la descentralizada.</li>
+<li><strong>Estado actual:</strong> convivencia de <strong>IPv4 e IPv6</strong>, cifrado generalizado, acceso móvil, nube, CDN e Internet de las cosas (<strong>IoT</strong>).</li>
+</ul>
+<h2 id="3-organismos" class="tema-h2">3 · Organismos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Organismo</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>IETF</strong></td>
+<td><strong>Crea los estándares técnicos</strong> de Internet, que se publican como <strong>RFC</strong> (no todos los RFC son estándares). Trabaja en grupos abiertos</td>
+</tr>
+<tr>
+<td><strong>IAB</strong></td>
+<td>Orientación de la <strong>arquitectura</strong> a largo plazo</td>
+</tr>
+<tr>
+<td><strong>IRTF</strong></td>
+<td><strong>Investigación</strong> a largo plazo</td>
+</tr>
+<tr>
+<td><strong>ICANN</strong></td>
+<td><strong>Coordina</strong> el sistema de nombres de dominio, las direcciones IP y otros identificadores únicos</td>
+</tr>
+<tr>
+<td><strong>IANA</strong></td>
+<td>Funciones <strong>administrativas</strong>: raíz del DNS, reparto de IP y registros de protocolos. La gestiona ICANN</td>
+</tr>
+<tr>
+<td><strong>ISOC</strong></td>
+<td><em>Internet Society</em>: promueve una Internet abierta</td>
+</tr>
+<tr>
+<td><strong>W3C</strong></td>
+<td>Estándares de la <strong>Web</strong>: CSS, XML, accesibilidad (WCAG)</td>
+</tr>
+<tr>
+<td><strong>IGF</strong></td>
+<td>Foro de Gobernanza de Internet, de la <strong>ONU</strong>. Debate, no regula</td>
+</tr>
+</table></div>
+<p><strong>Registros regionales de Internet</strong> (reparten IP y números de AS):</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Registro</th>
+<th>Zona</th>
+</tr>
+<tr>
+<td><strong>RIPE NCC</strong></td>
+<td><strong>Europa</strong>, Oriente Medio y parte de Asia central</td>
+</tr>
+<tr>
+<td><strong>ARIN</strong></td>
+<td>Norteamérica</td>
+</tr>
+<tr>
+<td><strong>LACNIC</strong></td>
+<td>Latinoamérica y Caribe</td>
+</tr>
+<tr>
+<td><strong>APNIC</strong></td>
+<td>Asia y Pacífico</td>
+</tr>
+<tr>
+<td><strong>AFRINIC</strong></td>
+<td>África</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Dominios .es:</strong> los gestiona <strong>Red.es</strong>, a través de Dominios.es.</li>
+<li><strong>Datos de registro de un dominio:</strong> <strong>RDAP</strong> sustituye a <strong>WHOIS</strong>. Desde enero de 2025, la mayoría de los dominios genéricos ya no está obligada a ofrecer WHOIS.</li>
+</ul>
+<h2 id="4-servicios-de-internet" class="tema-h2">4 · Servicios de Internet</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Servicio</th>
+<th>Protocolo y puerto</th>
+</tr>
+<tr>
+<td><strong>Web</strong></td>
+<td>HTTP 80 · HTTPS 443</td>
+</tr>
+<tr>
+<td><strong>Correo</strong></td>
+<td>SMTP, POP3 e IMAP (tema IV.3)</td>
+</tr>
+<tr>
+<td><strong>Nombres</strong></td>
+<td>DNS 53</td>
+</tr>
+<tr>
+<td><strong>Ficheros</strong></td>
+<td>FTP 21 y 20 · FTPS · SFTP 22</td>
+</tr>
+<tr>
+<td><strong>Acceso remoto</strong></td>
+<td>SSH 22 · Telnet 23, sin cifrar · RDP 3389</td>
+</tr>
+<tr>
+<td><strong>Voz y vídeo</strong></td>
+<td>SIP, RTP y H.323 (tema IV.6)</td>
+</tr>
+<tr>
+<td><strong>Hora</strong></td>
+<td>NTP 123</td>
+</tr>
+<tr>
+<td><strong>Mensajería</strong></td>
+<td>XMPP</td>
+</tr>
+</table></div>
+<h3 class="tema-h3">DNS</h3>
+<ul class="tema-lista">
+<li><strong>Estructura:</strong> árbol con la <strong>raíz</strong>, los dominios de primer nivel (<strong>TLD</strong>: genéricos como .com, territoriales como .es) y los dominios de segundo nivel.</li>
+<li><strong>Raíz:</strong> <strong>13 nombres</strong> de servidor (de la <em>a</em> a la <em>m</em>), que en realidad son cientos de equipos repartidos con <strong><em>anycast</strong></em>.</li>
+<li><strong>Consulta recursiva:</strong> el servidor devuelve la respuesta final. <strong>Iterativa:</strong> devuelve a quién preguntar después.</li>
+<li><strong>Servidor autoritativo:</strong> tiene los datos originales de la zona. <strong>Caché:</strong> guarda respuestas durante el <strong>TTL</strong>.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Registro</th>
+<th>Contenido</th>
+</tr>
+<tr>
+<td><strong>A · AAAA</strong></td>
+<td>IPv4 · IPv6</td>
+</tr>
+<tr>
+<td><strong>CNAME</strong></td>
+<td>Alias</td>
+</tr>
+<tr>
+<td><strong>MX</strong></td>
+<td>Servidor de correo, con prioridad</td>
+</tr>
+<tr>
+<td><strong>NS</strong></td>
+<td>Servidores de nombres de la zona</td>
+</tr>
+<tr>
+<td><strong>PTR</strong></td>
+<td>Resolución inversa: de IP a nombre</td>
+</tr>
+<tr>
+<td><strong>SOA</strong></td>
+<td><strong>Datos básicos de la zona</strong>: servidor primario, responsable, número de serie y tiempos</td>
+</tr>
+<tr>
+<td><strong>TXT</strong></td>
+<td>Texto; se usa en SPF, DKIM y DMARC</td>
+</tr>
+<tr>
+<td><strong>SRV</strong></td>
+<td>Equipo y puerto de un servicio</td>
+</tr>
+<tr>
+<td><strong>CAA</strong></td>
+<td>Autoridades que pueden emitir certificados para el dominio</td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Protección</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong>DNSSEC</strong></td>
+<td><strong>Firma</strong> los datos: autenticidad e integridad. <strong>No cifra</strong></td>
+</tr>
+<tr>
+<td><strong>DoT</strong></td>
+<td>DNS sobre TLS, puerto <strong>853</strong>. Cifra</td>
+</tr>
+<tr>
+<td><strong>DoH</strong></td>
+<td>DNS sobre HTTPS, puerto <strong>443</strong>. Cifra</td>
+</tr>
+</table></div>
+<h3 class="tema-h3">FTP, FTPS y SFTP</h3>
+<p><strong>FTP</strong> usa <strong>dos conexiones</strong>: la de <strong>control</strong> (21), para las órdenes, y la de <strong>datos</strong>. No cifra.</p>
+<ul class="tema-lista">
+<li><strong>Modo activo</strong> (<code>PORT</code>): <strong>el servidor</strong> abre la conexión de datos hacia el cliente, normalmente desde el puerto 20.</li>
+<li><strong>Modo pasivo</strong> (<code>PASV</code>): la abre <strong>el cliente</strong>, hacia un puerto que anuncia el servidor. Atraviesa mejor los cortafuegos y el NAT.</li>
+<li><strong>Órdenes:</strong> <code>RETR</code> (descargar), <code>STOR</code> (subir), <code>LIST</code> (listar), <code>CWD</code> (cambiar de carpeta), <code>MKD</code> (crearla) y <code>RMD</code> (borrarla). Valen también en FTPS.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo de transferencia</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong>ASCII</strong></td>
+<td><strong>Texto plano</strong>. Es el tipo por defecto; adapta los finales de línea</td>
+</tr>
+<tr>
+<td><strong>Binario</strong> (<em>image</em>)</td>
+<td>Cualquier otro archivo: imágenes, programas, comprimidos</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>El RFC 959 define también los tipos EBCDIC y <em>local</em>. <strong>No existe un tipo «multimedia».</strong></li>
+<li>Transferir un binario en modo ASCII lo puede estropear.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th><strong>FTPS</strong></th>
+<th><strong>SFTP</strong></th>
+</tr>
+<tr>
+<td>Qué es</td>
+<td>FTP <strong>con TLS</strong></td>
+<td>Transferencia de ficheros <strong>sobre SSH</strong></td>
+</tr>
+<tr>
+<td>Puertos</td>
+<td>21 con <code>AUTH TLS</code> (explícito) o 990 (implícito), más los de datos</td>
+<td><strong>Solo uno</strong>: el 22, si no se cambia</td>
+</tr>
+<tr>
+<td>Conexiones</td>
+<td>Dos: control y datos</td>
+<td>Una</td>
+</tr>
+<tr>
+<td>Autenticación</td>
+<td>Usuario y contraseña; puede usar certificados</td>
+<td>Contraseña <strong>o</strong> clave pública</td>
+</tr>
+</table></div>
+<h2 id="5-http-funcionamiento-y-metodos" class="tema-h2">5 · HTTP: funcionamiento y métodos</h2>
+<p><strong>HTTP</strong> (<em>Hypertext Transfer Protocol</em>) es un protocolo de aplicación de <strong>petición y respuesta</strong>, entre cliente y servidor.</p>
+<ul class="tema-lista">
+<li><strong>Sin estado</strong> (<em>stateless</em>): cada petición es independiente. Para mantener una sesión se usan <strong><em>cookies</strong></em> o <em>tokens</em>.</li>
+<li><strong>Puerto 80</strong> en HTTP y <strong>443</strong> en HTTPS.</li>
+</ul>
+<p><strong>Partes de una URL:</strong> <code>https://www.ejemplo.es:443/ruta/pagina?id=5#seccion</code></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Parte</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td><strong>Esquema</strong></td>
+<td><code>https</code></td>
+</tr>
+<tr>
+<td><strong>Autoridad</strong> (equipo y puerto)</td>
+<td><code>www.ejemplo.es:443</code></td>
+</tr>
+<tr>
+<td><strong>Ruta</strong></td>
+<td><code>/ruta/pagina</code></td>
+</tr>
+<tr>
+<td><strong>Consulta</strong> (<em>query</em>)</td>
+<td><code>id=5</code></td>
+</tr>
+<tr>
+<td><strong>Fragmento</strong></td>
+<td><code>seccion</code>. Lo usa el navegador; <strong>no se envía al servidor</strong></td>
+</tr>
+</table></div>
+<p><strong>En HTTP/1.1, una petición</strong> tiene línea de petición (método, ruta y versión), cabeceras, una línea en blanco y, a veces, cuerpo. <strong>Una respuesta</strong> empieza por la línea de estado: versión y código.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+<th>Seguro</th>
+<th>Idempotente</th>
+</tr>
+<tr>
+<td><strong>GET</strong></td>
+<td>Pide un recurso</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>Como GET, pero <strong>solo devuelve las cabeceras</strong></td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>OPTIONS</strong></td>
+<td>Pregunta las opciones disponibles</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>TRACE</strong></td>
+<td>Devuelve la petición recibida, para pruebas</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>QUERY</strong></td>
+<td>Consulta con los datos en el cuerpo (RFC 10008, junio de 2026)</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Crea o <strong>reemplaza entero</strong> un recurso</td>
+<td>No</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Borra</td>
+<td>No</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Envía datos para que se procesen</td>
+<td>No</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td><strong>Modifica una parte</strong></td>
+<td>No</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td><strong>CONNECT</strong></td>
+<td>Abre un <strong>túnel</strong>, por ejemplo para HTTPS a través de un proxy</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Seguro:</strong> no pide cambiar nada en el servidor. <strong>Idempotente:</strong> repetirlo tiene el mismo efecto que hacerlo una vez.</li>
+<li><strong>GET</strong> suele llevar los parámetros en la <strong>URL</strong>: pueden quedar en el historial y en los registros. <strong>POST</strong> suele llevarlos en el <strong>cuerpo</strong>, pero <strong>no los cifra</strong>: eso lo hace HTTPS.</li>
+</ul>
+<h2 id="6-codigos-de-estado" class="tema-h2">6 · Códigos de estado</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Clase</th>
+<th>Significado</th>
+</tr>
+<tr>
+<td><strong>1xx</strong></td>
+<td>Informativo</td>
+</tr>
+<tr>
+<td><strong>2xx</strong></td>
+<td>Correcto</td>
+</tr>
+<tr>
+<td><strong>3xx</strong></td>
+<td>Redirección</td>
+</tr>
+<tr>
+<td><strong>4xx</strong></td>
+<td>Error del <strong>cliente</strong></td>
+</tr>
+<tr>
+<td><strong>5xx</strong></td>
+<td>Error del <strong>servidor</strong></td>
+</tr>
+</table></div>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Código</th>
+<th>Significado</th>
+</tr>
+<tr>
+<td><strong>100</strong> · <strong>101</strong></td>
+<td>Continuar · Cambio de protocolo (WebSocket)</td>
+</tr>
+<tr>
+<td><strong>200</strong> · <strong>201</strong> · <strong>204</strong></td>
+<td>Correcto · Creado · Correcto sin contenido</td>
+</tr>
+<tr>
+<td><strong>206</strong></td>
+<td>Contenido parcial (descargas por trozos)</td>
+</tr>
+<tr>
+<td><strong>301</strong> · <strong>308</strong></td>
+<td>Traslado <strong>permanente</strong> (el 308 conserva el método)</td>
+</tr>
+<tr>
+<td><strong>302</strong> · <strong>307</strong></td>
+<td>Traslado <strong>temporal</strong> (el 307 conserva el método)</td>
+</tr>
+<tr>
+<td><strong>304</strong></td>
+<td><strong>No modificado</strong>: usar la copia en caché</td>
+</tr>
+<tr>
+<td><strong>400</strong></td>
+<td>Petición mal formada</td>
+</tr>
+<tr>
+<td><strong>401</strong></td>
+<td><strong>Falta autenticarse</strong> o las credenciales no valen</td>
+</tr>
+<tr>
+<td><strong>403</strong></td>
+<td><strong>Prohibido</strong>: el servidor entiende la petición, pero no la autoriza</td>
+</tr>
+<tr>
+<td><strong>404</strong> · <strong>410</strong></td>
+<td>No encontrado · Ya no existe</td>
+</tr>
+<tr>
+<td><strong>405</strong></td>
+<td>Método no permitido</td>
+</tr>
+<tr>
+<td><strong>407</strong></td>
+<td>Hay que autenticarse <strong>en el proxy</strong></td>
+</tr>
+<tr>
+<td><strong>408</strong></td>
+<td>El cliente tarda demasiado</td>
+</tr>
+<tr>
+<td><strong>429</strong></td>
+<td>Demasiadas peticiones</td>
+</tr>
+<tr>
+<td><strong>500</strong></td>
+<td>Error interno</td>
+</tr>
+<tr>
+<td><strong>501</strong></td>
+<td>Método no implementado</td>
+</tr>
+<tr>
+<td><strong>502</strong></td>
+<td><strong>Pasarela incorrecta</strong>: el servidor de detrás da una respuesta no válida</td>
+</tr>
+<tr>
+<td><strong>503</strong></td>
+<td><strong>Servicio no disponible</strong>: sobrecarga o mantenimiento</td>
+</tr>
+<tr>
+<td><strong>504</strong></td>
+<td>El servidor de detrás <strong>no responde a tiempo</strong></td>
+</tr>
+</table></div>
+<p>El nombre oficial del 401 es <em>Unauthorized</em>, pero significa <strong>no autenticado</strong>. El <strong>403</strong> es un rechazo del servidor, normalmente por falta de permiso, aunque puede deberse a otros motivos.</p>
+<h2 id="7-cabeceras-cookies-y-cache" class="tema-h2">7 · Cabeceras, cookies y caché</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Cabecera</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>Host</strong></td>
+<td>Nombre del sitio pedido. <strong>Obligatoria en HTTP/1.1</strong>; permite varios sitios en una IP</td>
+</tr>
+<tr>
+<td><strong>User-Agent</strong></td>
+<td>Navegador o programa cliente</td>
+</tr>
+<tr>
+<td><strong>Accept</strong></td>
+<td>Formatos que admite el cliente</td>
+</tr>
+<tr>
+<td><strong>Authorization</strong></td>
+<td>Credenciales</td>
+</tr>
+<tr>
+<td><strong>Content-Type</strong></td>
+<td>Tipo MIME del contenido, como <code>text/html</code></td>
+</tr>
+<tr>
+<td><strong>Location</strong></td>
+<td>Dirección a la que se redirige</td>
+</tr>
+<tr>
+<td><strong>Cache-Control</strong></td>
+<td>Reglas de caché</td>
+</tr>
+<tr>
+<td><strong>ETag</strong></td>
+<td>Identificador de versión de un recurso</td>
+</tr>
+<tr>
+<td><strong>WWW-Authenticate</strong></td>
+<td>Método de autenticación que pide el servidor (va con el 401)</td>
+</tr>
+</table></div>
+<p><strong>Cookies:</strong> el servidor las envía con <strong><code>Set-Cookie</code></strong> y el navegador las devuelve con <strong><code>Cookie</code></strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Atributo</th>
+<th>Efecto</th>
+</tr>
+<tr>
+<td><strong>HttpOnly</strong></td>
+<td><strong>JavaScript no puede leerla.</strong> Reduce el daño de un XSS</td>
+</tr>
+<tr>
+<td><strong>Secure</strong></td>
+<td>Solo se envía por <strong>HTTPS</strong></td>
+</tr>
+<tr>
+<td><strong>SameSite</strong></td>
+<td><code>Strict</code>, <code>Lax</code> o <code>None</code>: limita el envío desde otros sitios. Ayuda contra <strong>CSRF</strong></td>
+</tr>
+<tr>
+<td><strong>Max-Age / Expires</strong></td>
+<td>Duración. <strong>Sin ellos, es una cookie de sesión</strong></td>
+</tr>
+<tr>
+<td><strong>Domain / Path</strong></td>
+<td>Dominio y ruta donde vale</td>
+</tr>
+</table></div>
+<p><strong>Caché:</strong> <code>max-age=3600</code> la guarda una hora; <strong><code>no-store</code></strong> prohíbe guardarla; <strong><code>no-cache</code></strong> permite guardarla, pero obliga a <strong>validarla</strong> antes de usarla.</p>
+<p><strong>Cabeceras de seguridad:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Cabecera</th>
+<th>Protege de</th>
+</tr>
+<tr>
+<td><strong>Strict-Transport-Security</strong> (<strong>HSTS</strong>)</td>
+<td>Obliga al navegador a usar <strong>siempre HTTPS</strong> durante el tiempo que marca <code>max-age</code></td>
+</tr>
+<tr>
+<td><strong>Content-Security-Policy</strong> (<strong>CSP</strong>)</td>
+<td>Limita de dónde se cargan los recursos: XSS</td>
+</tr>
+<tr>
+<td><strong>X-Frame-Options</strong></td>
+<td>Que otra web incruste la página (<em>clickjacking</em>)</td>
+</tr>
+<tr>
+<td><strong>X-Content-Type-Options: nosniff</strong></td>
+<td>Que el navegador adivine el tipo de archivo</td>
+</tr>
+</table></div>
+<p><strong>CORS:</strong> permite que una web pida recursos a <strong>otro origen</strong>. El servidor lo autoriza con <code>Access-Control-Allow-Origin</code>. Antes de algunas peticiones, el navegador pregunta con <strong>OPTIONS</strong> (<em>preflight</em>).</p>
+<h2 id="8-versiones-de-http" class="tema-h2">8 · Versiones de HTTP</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Versión</th>
+<th>Transporte</th>
+<th>Novedades</th>
+</tr>
+<tr>
+<td><strong>HTTP/1.0</strong> (1996)</td>
+<td>TCP</td>
+<td>Por defecto, una conexión por petición</td>
+</tr>
+<tr>
+<td><strong>HTTP/1.1</strong> (1997)</td>
+<td>TCP</td>
+<td>Conexiones <strong>persistentes</strong> y cabecera Host obligatoria. Texto</td>
+</tr>
+<tr>
+<td><strong>HTTP/2</strong> (2015)</td>
+<td>TCP</td>
+<td><strong>Binario</strong>, <strong>multiplexación</strong> en una sola conexión y compresión de cabeceras (<strong>HPACK</strong>)</td>
+</tr>
+<tr>
+<td><strong>HTTP/3</strong> (2022)</td>
+<td><strong>QUIC, sobre UDP</strong></td>
+<td>Evita que un paquete perdido bloquee los demás flujos. Lleva <strong>TLS 1.3 integrado</strong> y comprime cabeceras con <strong>QPACK</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Los métodos y códigos son <strong>los mismos</strong> en todas las versiones. Cambia la forma de enviarlos: HTTP/2 y HTTP/3 no usan cabeceras de conexión como <code>Connection</code>.</li>
+<li><strong>HTTP/2</strong> admite conexiones sin cifrar, pero los navegadores solo lo usan <strong>con TLS</strong>.</li>
+<li><strong>HTTP/3</strong> usa normalmente el puerto <strong>UDP 443</strong>.</li>
+<li><strong>WebSocket</strong> (<code>ws://</code> y <code>wss://</code>): comunicación <strong>en los dos sentidos</strong> sobre una conexión que empieza como HTTP (en HTTP/1.1, con el código 101).</li>
+</ul>
+<h2 id="9-ssl-tls-y-https" class="tema-h2">9 · SSL, TLS y HTTPS</h2>
+<p><strong>HTTPS</strong> es <strong>HTTP sobre TLS</strong>. Da <strong>confidencialidad</strong>, <strong>integridad</strong> y <strong>autenticación del servidor</strong>. TLS puede autenticar también al cliente, con certificado, pero es opcional.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Versión</th>
+<th>Estado</th>
+</tr>
+<tr>
+<td>SSL 2.0 y 3.0</td>
+<td><strong>Prohibidas</strong></td>
+</tr>
+<tr>
+<td>TLS 1.0 (1999) y 1.1 (2006)</td>
+<td><strong>Retiradas</strong></td>
+</tr>
+<tr>
+<td><strong>TLS 1.2</strong> (2008)</td>
+<td>Válida si se configura bien</td>
+</tr>
+<tr>
+<td><strong>TLS 1.3</strong> (2018)</td>
+<td><strong>La última.</strong> No hay 1.4. Su norma actual es el <strong>RFC 9846</strong> (julio de 2026), que sustituye al 8446 (y al 5246, de TLS 1.2) sin cambiar la versión</td>
+</tr>
+</table></div>
+<p><strong>Capas de TLS:</strong> el protocolo de <strong><em>handshake</strong></em> (negociación) acuerda algoritmos y claves; el de <strong>registro</strong> (<em>record</em>) cifra los datos. Hay además un protocolo de <strong>alertas</strong>.</p>
+<p><strong>Criptografía combinada:</strong> la <strong>asimétrica</strong> sirve para autenticar y acordar la clave; la <strong>simétrica</strong> (AES, ChaCha20) cifra los datos, porque es más rápida.</p>
+<p><strong>Negociación en TLS 1.3:</strong></p>
+<ol class="tema-lista">
+<li><strong>ClientHello:</strong> el cliente envía versiones, algoritmos y su parte de la clave.</li>
+<li><strong>ServerHello:</strong> el servidor elige y envía su parte de la clave. <strong>Desde aquí, el resto de la negociación va cifrado.</strong></li>
+<li>El servidor envía su <strong>certificado</strong>, la prueba de que tiene la clave privada (<strong>CertificateVerify</strong>) y <strong>Finished</strong>.</li>
+<li>El cliente lo comprueba, envía <strong>Finished</strong> y empieza a mandar datos.</li>
+</ol>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th></th>
+<th>TLS 1.2</th>
+<th>TLS 1.3</th>
+</tr>
+<tr>
+<td>Negociación completa</td>
+<td>2 viajes (<strong>2-RTT</strong>)</td>
+<td><strong>1 viaje (1-RTT)</strong></td>
+</tr>
+<tr>
+<td>Reanudación</td>
+<td>1-RTT</td>
+<td>Permite <strong>0-RTT</strong>, con riesgo de repetición</td>
+</tr>
+<tr>
+<td>Intercambio con RSA estático</td>
+<td>Permitido</td>
+<td><strong>Eliminado</strong></td>
+</tr>
+<tr>
+<td>Secreto hacia delante</td>
+<td>Opcional</td>
+<td>En todos los intercambios de clave pública</td>
+</tr>
+<tr>
+<td>Cifrado</td>
+<td>Admite CBC y otros antiguos</td>
+<td><strong>Solo AEAD</strong> (AES-GCM, AES-CCM, ChaCha20-Poly1305)</td>
+</tr>
+</table></div>
+<p>Si los parámetros del ClientHello no sirven, el servidor puede pedir otros con <strong>HelloRetryRequest</strong> o cortar con una alerta.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Extensión</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong>SNI</strong></td>
+<td>El cliente indica <strong>el nombre del sitio</strong>. Permite varios certificados en una IP</td>
+</tr>
+<tr>
+<td><strong>ALPN</strong></td>
+<td>Negocia el protocolo de aplicación: <code>h2</code>, <code>http/1.1</code></td>
+</tr>
+</table></div>
+<h3 class="tema-h3">Certificados del servidor</h3>
+<ul class="tema-lista">
+<li>El navegador recibe el certificado con la <strong>clave pública</strong> del sitio. <strong>La clave privada nunca sale del servidor.</strong></li>
+<li><strong>Comprueba:</strong> que lo firma una autoridad de confianza (cadena hasta la raíz), que <strong>no ha caducado</strong>, que <strong>el nombre coincide</strong> y que no está revocado.</li>
+<li><strong>Validación:</strong> <strong>DV</strong> (solo el dominio), <strong>OV</strong> (también la organización) y <strong>EV</strong> (extendida).</li>
+<li><strong><em>Wildcard</strong></em> (<code>*.ejemplo.es</code>): cubre los subdominios de <strong>un nivel</strong>. <strong>SAN:</strong> varios nombres en un certificado.</li>
+<li><strong>Autofirmado:</strong> cifra, pero el navegador avisa, porque nadie de confianza lo respalda.</li>
+<li><strong>ACME:</strong> protocolo para obtener y renovar certificados de forma automática. Lo usa <strong>Let's Encrypt</strong>.</li>
+<li><strong>Validez máxima</strong> de los certificados web públicos: <strong>200 días</strong> desde el 15-3-2026, <strong>100</strong> desde el 15-3-2027 y <strong>47</strong> desde el 15-3-2029. Cuenta la fecha de <strong>emisión</strong>: los ya emitidos conservan la suya.</li>
+</ul>
+<p><strong>En el ENS:</strong> la medida <strong>mp.s.2</strong> protege los servicios y aplicaciones web (control de acceso, inyección, XSS, <em>cookies</em>), y <strong>mp.com.3</strong>, la integridad y autenticidad de las comunicaciones.</p>
+<h2 id="10-servidores-web-y-proxy" class="tema-h2">10 · Servidores web y proxy</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Programa</th>
+<th>Qué es</th>
+</tr>
+<tr>
+<td><strong>Apache HTTP Server</strong></td>
+<td>Servidor web. Servicio <code>httpd</code> en RHEL y <code>apache2</code> en Debian</td>
+</tr>
+<tr>
+<td><strong>nginx</strong></td>
+<td>Servidor web, <strong>proxy inverso</strong> y balanceador</td>
+</tr>
+<tr>
+<td><strong>IIS</strong></td>
+<td>Servidor web de <strong>Microsoft</strong></td>
+</tr>
+<tr>
+<td><strong>Tomcat</strong></td>
+<td>Servidor de aplicaciones Java (servlets y JSP). Puerto 8080 por defecto</td>
+</tr>
+<tr>
+<td><strong>Squid</strong></td>
+<td><strong>Proxy-caché</strong>. Puerto <strong>3128</strong> por defecto</td>
+</tr>
+<tr>
+<td><strong>HAProxy</strong></td>
+<td>Balanceador y proxy inverso</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Proxy (directo):</strong> está del lado de los <strong>clientes</strong>; controla y guarda en caché su navegación.</li>
+<li><strong>Proxy inverso:</strong> está delante de los <strong>servidores</strong>; reparte la carga y puede llevar el cifrado TLS.</li>
+</ul>
+<p><strong>Apache 2.4:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Directiva u orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><strong><code>VirtualHost</code></strong></td>
+<td><strong>Servir varios dominios</strong> en un mismo servidor</td>
+</tr>
+<tr>
+<td><code>ServerName</code> · <code>ServerAlias</code></td>
+<td>Nombre principal · otros nombres del sitio</td>
+</tr>
+<tr>
+<td><code>DocumentRoot</code></td>
+<td>Carpeta de los contenidos</td>
+</tr>
+<tr>
+<td><code>Listen</code></td>
+<td>Puerto en el que escucha</td>
+</tr>
+<tr>
+<td><code>SSLEngine on</code></td>
+<td>Activa TLS (módulo <code>mod_ssl</code>)</td>
+</tr>
+<tr>
+<td><code>SSLCertificateFile</code> · <code>SSLCertificateKeyFile</code></td>
+<td>Certificado · clave privada</td>
+</tr>
+<tr>
+<td><code>ProxyPass</code> · <code>ProxyPassReverse</code></td>
+<td>Proxy inverso</td>
+</tr>
+<tr>
+<td><strong><code>apachectl configtest</code></strong></td>
+<td><strong>Comprueba</strong> la configuración</td>
+</tr>
+<tr>
+<td><code>apachectl graceful</code></td>
+<td>Reinicia sin cortar las conexiones abiertas</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong><code>.htaccess</code>:</strong> configuración por carpeta. Solo se tiene en cuenta si lo permite <code>AllowOverride</code>, que por defecto vale <code>None</code>.</li>
+<li>Si ningún <code>VirtualHost</code> coincide con el nombre pedido, responde <strong>el primero</strong> definido para esa IP y puerto.</li>
+</ul>
+<p><strong>nginx:</strong> bloques <code>server</code> y <code>location</code>; <code>server_name</code>, <code>root</code>, <code>proxy_pass</code>, <code>ssl_certificate</code>. Se comprueba con <strong><code>nginx -t</code></strong> y se recarga con <code>nginx -s reload</code>.</p>
+<p><strong>IIS:</strong> sitios, <strong>enlaces</strong> (<em>bindings</em>: protocolo, IP, puerto y nombre) y <strong>grupos de aplicaciones</strong>, que aíslan unas de otras. Se administra con el Administrador de IIS, <code>appcmd</code> o PowerShell.</p>
+<p><strong>Comprobaciones:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><code>curl -I https://sitio</code></td>
+<td>Ver solo las cabeceras (petición HEAD)</td>
+</tr>
+<tr>
+<td><code>curl -v</code></td>
+<td>Ver el detalle, con la negociación TLS</td>
+</tr>
+<tr>
+<td><code>openssl s_client -connect sitio:443 -servername sitio</code></td>
+<td>Ver el certificado y la versión de TLS</td>
+</tr>
+<tr>
+<td><code>ss -ltnp</code></td>
+<td>Ver qué proceso escucha en el 80 o el 443</td>
+</tr>
+</table></div>
+  </div>
+</article>
