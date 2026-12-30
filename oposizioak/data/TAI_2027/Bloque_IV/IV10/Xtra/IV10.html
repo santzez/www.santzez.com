@@ -1,0 +1,222 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.10</div>
+    <h1 class="tema-cabecera__titulo">Redes locales</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.10 · Redes locales. Tipología. Técnicas de transmisión. Métodos de acceso. Dispositivos de interconexión.</strong> De media salen <strong>1,6 preguntas en la primera parte y 0,2 en el supuesto</strong> [Estimación, exámenes de 2019 a 2025]. Han salido <strong>las topologías, CSMA/CD, la norma 802.3, la etiqueta 802.1Q, los <em>jumbo frames</em> y los transceptores</strong>. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>1 · Topologías</td>
+<td>Bus, estrella, anillo, malla</td>
+<td>Física y lógica pueden diferir</td>
+</tr>
+<tr>
+<td>2 · Transmisión</td>
+<td>Banda base, dúplex, códigos</td>
+<td>BASE = banda base</td>
+</tr>
+<tr>
+<td>3 · Acceso</td>
+<td>CSMA/CD, CSMA/CA, testigo</td>
+<td>CD detecta; CA evita</td>
+</tr>
+<tr>
+<td>4 · IEEE 802</td>
+<td>802.1, 802.3, 802.5, 802.11</td>
+<td>802.3 = Ethernet</td>
+</tr>
+<tr>
+<td>5 · Velocidades</td>
+<td>De 10 Mbps a 800 Gbps</td>
+<td>802.3ab = Gigabit por cobre</td>
+</tr>
+<tr>
+<td>6 · Trama</td>
+<td>Campos, MTU, MAC</td>
+<td>64 a 1518 bytes</td>
+</tr>
+<tr>
+<td>7 · Etiqueta VLAN</td>
+<td>TPID, PCP, DEI, VID</td>
+<td>PCP = prioridad</td>
+</tr>
+<tr>
+<td>8 · Dispositivos</td>
+<td><em>Hub</em>, <em>switch</em>, router</td>
+<td>Capas 1, 2 y 3</td>
+</tr>
+<tr>
+<td>9 · Transceptores</td>
+<td>SFP, QSFP</td>
+<td>QSFP+ = 40 Gbps</td>
+</tr>
+<tr>
+<td>10 · Averías</td>
+<td>Luces, autonegociación</td>
+<td>Naranja: suele ser menor velocidad</td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>64 · 1518 · 1522</strong></td>
+<td>Bytes: trama mínima · máxima · máxima con VLAN</td>
+<td>6 · Trama</td>
+</tr>
+<tr>
+<td><strong>1500 · 9000</strong></td>
+<td>Bytes de datos: normal · <em>jumbo</em></td>
+<td>6 · Trama</td>
+</tr>
+<tr>
+<td><strong>48 bits</strong> (24 + 24)</td>
+<td>Dirección MAC: fabricante + número</td>
+<td>6 · Trama</td>
+</tr>
+<tr>
+<td><strong>3 bits: 8 niveles</strong></td>
+<td>PCP</td>
+<td>7 · Etiqueta VLAN</td>
+</tr>
+<tr>
+<td><strong>12 bits: 4094</strong></td>
+<td>VLAN útiles</td>
+<td>7 · Etiqueta VLAN</td>
+</tr>
+<tr>
+<td><strong>0x8100 · 0x0800 · 0x86DD</strong></td>
+<td>802.1Q · IPv4 · IPv6</td>
+<td>6 · Trama</td>
+</tr>
+<tr>
+<td><strong>n · (n − 1) / 2</strong></td>
+<td>Enlaces de una malla completa</td>
+<td>1 · Topologías</td>
+</tr>
+<tr>
+<td><strong>100 m</strong></td>
+<td>Máximo habitual del par trenzado</td>
+<td>5 · Velocidades</td>
+</tr>
+<tr>
+<td><strong>1 · 10 · 25 Gbps</strong></td>
+<td>SFP · SFP+ · SFP28</td>
+<td>9 · Transceptores</td>
+</tr>
+<tr>
+<td><strong>40 · 100 Gbps</strong></td>
+<td>QSFP+ · QSFP28</td>
+<td>9 · Transceptores</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li>CSMA/<strong>CD</strong> = <strong>d</strong>etecta (Ethernet) · CSMA/<strong>CA</strong> = evit<strong>a</strong> (Wi-Fi).</li>
+<li><strong>P</strong>CP = <strong>p</strong>rioridad · <strong>V</strong>ID = <strong>V</strong>LAN · <strong>T</strong>PID = <strong>t</strong>ipo de trama.</li>
+<li><strong>Q</strong> de QSFP = <strong>cuatro</strong> canales: 4 × 10 = 40; 4 × 25 = 100.</li>
+<li><strong>802.3</strong> cable · <strong>802.5</strong> testigo en anillo · <strong>802.11</strong> Wi-Fi.</li>
+<li><strong>u</strong> = 100 Mbps · <strong>z</strong> = Gigabit por fibra · <strong>ab</strong> = Gigabit por cobre · <strong>ae</strong> = 10 Gbps.</li>
+<li><strong><em>Hub</strong></em> = capa 1 · <strong><em>switch</strong></em> = capa 2 · <strong>router</strong> = capa 3.</li>
+<li>El <em>switch</em> separa <strong>colisiones</strong>; el router y las VLAN separan <strong>difusiones</strong>.</li>
+<li><strong>S</strong>X = corta (<em>short</em>) · <strong>L</strong>X = larga (<em>long</em>).</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td>Topología física: el cableado</td>
+<td>Topología lógica: cómo circulan los datos</td>
+</tr>
+<tr>
+<td>Banda base: un canal, digital</td>
+<td>Banda ancha: varios canales, modulada</td>
+</tr>
+<tr>
+<td>Semidúplex: por turnos</td>
+<td>Dúplex completo: a la vez, sin colisiones</td>
+</tr>
+<tr>
+<td><em>Hub</em>: repite por todos</td>
+<td><em>Switch</em>: envía al puerto de destino</td>
+</tr>
+<tr>
+<td>Dominio de colisión: por puerto del <em>switch</em></td>
+<td>Dominio de difusión: por VLAN</td>
+</tr>
+<tr>
+<td><em>Store and forward</em>: comprueba errores</td>
+<td><em>Cut-through</em>: más rápido, pasa errores</td>
+</tr>
+<tr>
+<td>802.1Q: VLAN</td>
+<td>802.1X: control de acceso por puerto</td>
+</tr>
+<tr>
+<td>802.3ad: agregación de enlaces</td>
+<td>802.1ad: doble etiqueta</td>
+</tr>
+<tr>
+<td>VLAN: 12 bits</td>
+<td>VXLAN: 24 bits</td>
+</tr>
+<tr>
+<td>SFP+: 10 Gbps</td>
+<td>QSFP+: 40 Gbps</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>«Portadora» y «colisiones» cambiadas de sitio:</strong> CSMA/CD es acceso múltiple con <strong>detección de portadora y detección de colisiones</strong>.</li>
+<li><strong>«Carga de un <em>jumbo frame</em>: 1500»:</strong> eso es una trama normal. Son <strong>9000</strong>.</li>
+<li><strong>«El VID da la prioridad»:</strong> no, es el <strong>PCP</strong>. El VID es el número de VLAN.</li>
+<li><strong>«El terminador amplifica la señal»:</strong> no, la <strong>absorbe</strong> para evitar reflejos.</li>
+<li><strong>«QSFP+ llega a 100 Gbps»:</strong> no, ese es <strong>QSFP28</strong>. QSFP+ son <strong>40</strong>.</li>
+<li><strong>«Luz naranja: la tarjeta está rota»:</strong> hay enlace, pero a <strong>menor velocidad</strong>.</li>
+<li><strong>«Token Ring es un anillo físico»:</strong> se cablea en <strong>estrella</strong>; el anillo es lógico.</li>
+<li><strong>«Con <em>switch</em> en dúplex completo hay colisiones»:</strong> no las hay.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>En estrella, todos van a un nodo central; en bus hacen falta terminadores.</li>
+<li>La topología física y la lógica pueden ser distintas, como en Token Ring.</li>
+<li>Ethernet transmite en banda base.</li>
+<li>CSMA/CD detecta colisiones en Ethernet semidúplex; CSMA/CA las evita en Wi-Fi.</li>
+<li>IEEE 802.3 es Ethernet; 802.11, Wi-Fi, y 802.1Q, VLAN.</li>
+<li>La trama mide de 64 a 1518 bytes y lleva hasta 1500 de datos.</li>
+<li>Los <em>jumbo frames</em> suelen llevar hasta 9000 bytes y deben activarse en todo el camino.</li>
+<li>En la etiqueta 802.1Q, el PCP da 8 prioridades y el VID, 4094 VLAN.</li>
+<li>El <em>switch</em> aprende la MAC de origen y envía según la de destino.</li>
+<li>SFP+ son 10 Gbps, QSFP+ son 40 y QSFP28 son 100.</li>
+</ol>
+  </div>
+</article>

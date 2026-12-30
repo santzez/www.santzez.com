@@ -1,0 +1,656 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.10</div>
+    <h1 class="tema-cabecera__titulo">Redes locales</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-tipos-de-red-local-y-topologias">1 · Tipos de red local y topologías</a></li>
+<li><a href="#2-tecnicas-de-transmision">2 · Técnicas de transmisión</a></li>
+<li><a href="#3-metodos-de-acceso-al-medio">3 · Métodos de acceso al medio</a></li>
+<li><a href="#4-la-familia-ieee-802">4 · La familia IEEE 802</a></li>
+<li><a href="#5-ethernet-velocidades">5 · Ethernet: velocidades</a></li>
+<li><a href="#6-la-trama-ethernet">6 · La trama Ethernet</a></li>
+<li><a href="#7-la-etiqueta-vlan-802-1q">7 · La etiqueta VLAN (802.1Q)</a></li>
+<li><a href="#8-dispositivos-de-interconexion">8 · Dispositivos de interconexión</a></li>
+<li><a href="#9-transceptores">9 · Transceptores</a></li>
+<li><a href="#10-conexion-y-averias">10 · Conexión y averías</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-tipos-de-red-local-y-topologias" class="tema-h2">1 · Tipos de red local y topologías</h2>
+<p>Una <strong>red de área local (LAN)</strong> une equipos en un espacio reducido (una planta, un edificio), con alta velocidad, pocos errores y gestión propia. Si es inalámbrica, es una <strong>WLAN</strong>.</p>
+<ul class="tema-lista">
+<li><strong>Topología física:</strong> cómo están tendidos los cables.</li>
+<li><strong>Topología lógica:</strong> cómo circulan los datos. <strong>Pueden no coincidir.</strong></li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Topología</th>
+<th>Cómo es</th>
+<th>Ventaja</th>
+<th>Inconveniente</th>
+</tr>
+<tr>
+<td><strong>Bus</strong></td>
+<td>Todos en un cable común, con <strong>terminadores</strong> en los extremos</td>
+<td>Poco cable</td>
+<td>Si se corta el cable, cae la red</td>
+</tr>
+<tr>
+<td><strong>Estrella</strong></td>
+<td><strong>Todos conectados a un nodo central</strong></td>
+<td>Si falla un cable, solo cae un equipo</td>
+<td>Si falla el centro, cae todo</td>
+</tr>
+<tr>
+<td><strong>Anillo</strong></td>
+<td>Cada nodo con los dos vecinos</td>
+<td>Reparto ordenado</td>
+<td>Un corte afecta a todos, salvo con doble anillo</td>
+</tr>
+<tr>
+<td><strong>Árbol</strong></td>
+<td>Estrellas unidas en jerarquía</td>
+<td>Fácil de ampliar</td>
+<td>Depende de los nodos superiores</td>
+</tr>
+<tr>
+<td><strong>Malla</strong></td>
+<td>Varios caminos entre nodos</td>
+<td><strong>Muy tolerante a fallos</strong></td>
+<td>Mucho cable y coste</td>
+</tr>
+<tr>
+<td><strong>Híbrida</strong></td>
+<td>Combina varias</td>
+<td>Se adapta</td>
+<td>Más compleja</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Terminador:</strong> resistencia en cada extremo del bus. <strong>Absorbe la señal</strong> para que no se refleje y cause interferencias. En Ethernet coaxial es de 50 ohmios.</li>
+<li><strong>Malla completa</strong> con <em>n</em> nodos: <strong>n · (n − 1) / 2</strong> enlaces. Con 6 nodos, 15.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Red</th>
+<th>Topología física</th>
+<th>Topología lógica</th>
+</tr>
+<tr>
+<td>Ethernet coaxial (10BASE2, 10BASE5)</td>
+<td>Bus</td>
+<td>Bus</td>
+</tr>
+<tr>
+<td>Ethernet con <em>hub</em></td>
+<td><strong>Estrella</strong></td>
+<td><strong>Bus</strong></td>
+</tr>
+<tr>
+<td>Ethernet con <em>switch</em></td>
+<td>Estrella</td>
+<td>Punto a punto con el switch</td>
+</tr>
+<tr>
+<td><strong>Token Ring</strong></td>
+<td><strong>Estrella</strong> (con una MAU)</td>
+<td><strong>Anillo</strong></td>
+</tr>
+<tr>
+<td><strong>FDDI</strong></td>
+<td>Doble anillo de fibra</td>
+<td>Anillo</td>
+</tr>
+</table></div>
+<p><strong>Según la relación entre equipos:</strong> <strong>cliente/servidor</strong> (servicios centralizados) o <strong>entre iguales</strong> (<em>peer to peer</em>, cada equipo ofrece y consume).</p>
+<h2 id="2-tecnicas-de-transmision" class="tema-h2">2 · Técnicas de transmisión</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Técnica</th>
+<th>Cómo usa el medio</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td><strong>Banda base</strong> (<em>baseband</em>)</td>
+<td>Señal <strong>digital</strong>, sin trasladarla a otra frecuencia, que ocupa <strong>todo</strong> el ancho de banda</td>
+<td>Ethernet: la palabra <strong>BASE</strong> de 100<strong>BASE</strong>-T</td>
+</tr>
+<tr>
+<td><strong>Banda ancha</strong> (<em>broadband</em>)</td>
+<td>Señales <strong>moduladas</strong> en varios canales de frecuencia</td>
+<td>Cable coaxial de los operadores</td>
+</tr>
+</table></div>
+<p><strong>Dúplex:</strong></p>
+<ul class="tema-lista">
+<li><strong>Símplex:</strong> un solo sentido.</li>
+<li><strong>Semidúplex</strong> (<em>half-duplex</em>): los dos sentidos, <strong>pero no a la vez</strong>. Es el de un <em>hub</em>.</li>
+<li><strong>Dúplex completo</strong> (<em>full-duplex</em>): los dos <strong>a la vez</strong>. Es el habitual con un <em>switch</em>. <strong>No hay colisiones.</strong></li>
+</ul>
+<p><strong>Codificación de línea:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Codificación</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>Manchester</strong>: una transición en mitad de cada bit, que da el sincronismo</td>
+<td>Ethernet a <strong>10 Mbps</strong></td>
+</tr>
+<tr>
+<td>4B/5B con MLT-3</td>
+<td>100BASE-TX</td>
+</tr>
+<tr>
+<td>8B/10B</td>
+<td>1000BASE-X (fibra)</td>
+</tr>
+<tr>
+<td>PAM-5</td>
+<td>1000BASE-T</td>
+</tr>
+<tr>
+<td>64B/66B</td>
+<td>10GBASE-SR y LR</td>
+</tr>
+</table></div>
+<p><strong>Destino de una trama:</strong> <strong>unidifusión</strong> (uno), <strong>multidifusión</strong> (un grupo) o <strong>difusión</strong> (todos).</p>
+<h2 id="3-metodos-de-acceso-al-medio" class="tema-h2">3 · Métodos de acceso al medio</h2>
+<p>Cuando varios equipos comparten el medio, hay que decidir <strong>quién transmite</strong>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Tipo</th>
+<th>Métodos</th>
+<th>Colisiones</th>
+</tr>
+<tr>
+<td><strong>Contienda</strong> (aleatorio)</td>
+<td>ALOHA, CSMA, <strong>CSMA/CD</strong>, <strong>CSMA/CA</strong></td>
+<td>Posibles</td>
+</tr>
+<tr>
+<td><strong>Paso de testigo</strong> (<em>token</em>)</td>
+<td>Token Ring, Token Bus, FDDI</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Sondeo</strong> (<em>polling</em>)</td>
+<td>Un equipo central pregunta por turno</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Reparto fijo</strong></td>
+<td>TDMA (tiempo), FDMA (frecuencia), CDMA (código)</td>
+<td>No</td>
+</tr>
+</table></div>
+<p><strong>CSMA/CD</strong> (<em>Carrier Sense Multiple Access with Collision Detection</em>): <strong>acceso múltiple con detección de portadora y detección de colisiones</strong>. Es el de <strong>Ethernet semidúplex</strong>:</p>
+<ol class="tema-lista">
+<li><strong>Escucha</strong> el medio. Si está ocupado, espera.</li>
+<li>Si está libre, <strong>transmite y sigue escuchando</strong>.</li>
+<li>Si detecta una colisión, para y envía una <strong>señal de atasco</strong> (<em>jam</em>).</li>
+<li>Espera un <strong>tiempo aleatorio</strong> (retroceso exponencial binario) y lo reintenta. Tras <strong>16 intentos</strong>, abandona.</li>
+</ol>
+<ul class="tema-lista">
+<li>La trama mínima de <strong>64 bytes</strong> permite detectar la colisión antes de terminar de enviar, a 10 y 100 Mbps.</li>
+<li>En <strong>dúplex completo no se usa</strong>. A partir de <strong>10 Gbps</strong> solo existe dúplex completo.</li>
+</ul>
+<p><strong>CSMA/CA</strong> (<em>Collision Avoidance</em>): <strong>evita</strong> las colisiones, porque en radio no se pueden detectar mientras se transmite. Es el de <strong>Wi-Fi</strong>. Espera un tiempo aleatorio, confirma con <strong>ACK</strong> y puede reservar el medio con <strong>RTS/CTS</strong>. El detalle está en el tema IV.6.</p>
+<p><strong>ALOHA:</strong> el origen de los métodos de contienda. El <strong>puro</strong> transmite sin escuchar (rendimiento máximo del 18,4 %); el <strong>ranurado</strong>, solo al empezar cada ranura (36,8 %).</p>
+<p><strong>Paso de testigo:</strong> solo transmite quien tiene el <strong><em>token</strong></em>. El tiempo máximo de espera es predecible.</p>
+<h2 id="4-la-familia-ieee-802" class="tema-h2">4 · La familia IEEE 802</h2>
+<p>La capa de enlace se divide en dos subcapas:</p>
+<ul class="tema-lista">
+<li><strong>LLC</strong> (802.2): control de enlace lógico; hace de unión con la capa de red.</li>
+<li><strong>MAC</strong>: acceso al medio y direcciones físicas. Cambia con cada tecnología.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Norma</th>
+<th>Qué regula</th>
+</tr>
+<tr>
+<td><strong>802.1</strong></td>
+<td>Arquitectura, puentes y gestión: <strong>802.1D</strong> (STP; hoy integrado en 802.1Q), <strong>802.1Q</strong> (puentes y VLAN), <strong>802.1X</strong> (acceso por puerto), 802.1AB (LLDP), <strong>802.1AX</strong> (agregación de enlaces)</td>
+</tr>
+<tr>
+<td><strong>802.2</strong></td>
+<td>LLC (grupo disuelto)</td>
+</tr>
+<tr>
+<td><strong>802.3</strong></td>
+<td><strong>Ethernet: métodos de acceso y transmisión</strong></td>
+</tr>
+<tr>
+<td>802.4</td>
+<td>Token Bus (grupo disuelto)</td>
+</tr>
+<tr>
+<td><strong>802.5</strong></td>
+<td><strong>Token Ring</strong> (grupo disuelto): 4 y 16 Mbps</td>
+</tr>
+<tr>
+<td><strong>802.11</strong></td>
+<td><strong>Wi-Fi</strong></td>
+</tr>
+<tr>
+<td><strong>802.15</strong></td>
+<td>Redes personales: Bluetooth (802.15.1; hoy lo mantiene Bluetooth SIG), 802.15.4 (Zigbee)</td>
+</tr>
+<tr>
+<td>802.16</td>
+<td>WiMAX</td>
+</tr>
+</table></div>
+<p><strong>FDDI</strong> no es de IEEE, sino de ANSI: fibra, <strong>100 Mbps</strong>, paso de testigo y <strong>doble anillo</strong>.</p>
+<h2 id="5-ethernet-velocidades" class="tema-h2">5 · Ethernet: velocidades</h2>
+<p><strong>Cómo se lee el nombre:</strong> <strong>1000 · BASE · T</strong> = velocidad en Mbps · banda base · medio (<strong>T</strong>, par trenzado; <strong>S</strong>, fibra de onda corta; <strong>L</strong>, de onda larga; <strong>C</strong>, cobre de corta distancia).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Nombre</th>
+<th>Norma</th>
+<th>Velocidad</th>
+<th>Medio</th>
+<th>Alcance</th>
+</tr>
+<tr>
+<td>10BASE5</td>
+<td>802.3</td>
+<td>10 Mbps</td>
+<td>Coaxial grueso</td>
+<td>500 m</td>
+</tr>
+<tr>
+<td>10BASE2</td>
+<td>802.3a</td>
+<td>10 Mbps</td>
+<td>Coaxial fino, conector <strong>BNC</strong></td>
+<td><strong>185 m</strong></td>
+</tr>
+<tr>
+<td>10BASE-T</td>
+<td>802.3i</td>
+<td>10 Mbps</td>
+<td>Par trenzado</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td><strong>100BASE-TX</strong> (<em>Fast Ethernet</em>)</td>
+<td><strong>802.3u</strong></td>
+<td>100 Mbps</td>
+<td>Par trenzado, cat. 5</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td><strong>1000BASE-T</strong> (<em>Gigabit</em>)</td>
+<td><strong>802.3ab</strong></td>
+<td>1 Gbps</td>
+<td>Par trenzado, cat. 5 (mejor 5e), <strong>4 pares</strong></td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>1000BASE-SX / LX</td>
+<td><strong>802.3z</strong></td>
+<td>1 Gbps</td>
+<td>Fibra multimodo / también monomodo</td>
+<td>550 m como mucho / 5 km en monomodo</td>
+</tr>
+<tr>
+<td>2.5GBASE-T y 5GBASE-T</td>
+<td><strong>802.3bz</strong></td>
+<td>2,5 y 5 Gbps</td>
+<td>Par trenzado, cat. 5e y 6</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td><strong>10GBASE-T</strong></td>
+<td><strong>802.3an</strong></td>
+<td>10 Gbps</td>
+<td>Par trenzado, cat. <strong>6A</strong></td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>10GBASE-SR / LR</td>
+<td><strong>802.3ae</strong></td>
+<td>10 Gbps</td>
+<td>Fibra multimodo / monomodo</td>
+<td>300 m (OM3) o 400 m (OM4) / 10 km</td>
+</tr>
+<tr>
+<td>25 Gbps · 50 Gbps</td>
+<td>802.3by · 802.3cd</td>
+<td>25 · 50 Gbps</td>
+<td>Fibra y cobre corto</td>
+<td>Según tipo</td>
+</tr>
+<tr>
+<td>40 y 100 Gbps</td>
+<td><strong>802.3ba</strong></td>
+<td>40 y 100 Gbps</td>
+<td>Sobre todo fibra</td>
+<td>Según tipo</td>
+</tr>
+<tr>
+<td>200 y 400 Gbps</td>
+<td>802.3bs</td>
+<td>200 y 400 Gbps</td>
+<td>Fibra</td>
+<td>Según tipo</td>
+</tr>
+<tr>
+<td>800 Gbps</td>
+<td>802.3df (2024)</td>
+<td>800 Gbps</td>
+<td>Fibra y cobre corto</td>
+<td>Según tipo</td>
+</tr>
+</table></div>
+<p>La siguiente velocidad es <strong>1,6 Tbps</strong> (802.3dj), del mismo grupo.</p>
+<p>Otras partes de 802.3: <strong>802.3x</strong> (dúplex completo y control de flujo con tramas PAUSE) y <strong>802.3af, at y bt</strong> (PoE; ver el tema IV.4). La agregación de enlaces (<strong>LACP</strong>) nació como <strong>802.3ad</strong> y hoy es <strong>802.1AX</strong>.</p>
+<h2 id="6-la-trama-ethernet" class="tema-h2">6 · La trama Ethernet</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Campo</th>
+<th>Bytes</th>
+</tr>
+<tr>
+<td>Preámbulo + SFD (no cuentan en el tamaño)</td>
+<td>7 + 1</td>
+</tr>
+<tr>
+<td><strong>MAC de destino</strong></td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td><strong>MAC de origen</strong></td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td>Etiqueta 802.1Q (opcional)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Tipo o longitud</strong></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>Datos</strong></td>
+<td><strong>46 a 1500</strong></td>
+</tr>
+<tr>
+<td><strong>FCS</strong> (CRC de 32 bits)</td>
+<td><strong>4</strong></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>Tamaño: <strong>mínimo 64 y máximo 1518 bytes</strong>. Con etiqueta VLAN, máximo <strong>1522</strong> y el mínimo sigue siendo 64.</li>
+<li>Si hay menos de 46 bytes de datos, se <strong>rellena</strong>.</li>
+<li><strong>FCS:</strong> detecta errores. La trama errónea <strong>se descarta</strong>; Ethernet no la reenvía.</li>
+<li><strong>Tipo o longitud:</strong> hasta 1500 es <strong>longitud</strong> (802.3); desde 1536 (0x0600) es <strong>tipo</strong> (Ethernet II).</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>EtherType</th>
+<th>Protocolo</th>
+</tr>
+<tr>
+<td><strong>0x0800</strong></td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td>0x0806</td>
+<td>ARP</td>
+</tr>
+<tr>
+<td><strong>0x86DD</strong></td>
+<td>IPv6</td>
+</tr>
+<tr>
+<td><strong>0x8100</strong></td>
+<td>Etiqueta 802.1Q</td>
+</tr>
+</table></div>
+<p><strong>MTU:</strong> el mayor paquete que cabe en los datos: <strong>1500 bytes</strong>.</p>
+<ul class="tema-lista">
+<li><strong><em>Jumbo frame</em>:</strong> trama con más de 1500 bytes de datos, normalmente <strong>hasta 9000</strong>. No es parte de la norma IEEE 802.3. Se usa en <strong>redes de almacenamiento</strong> (iSCSI) y debe estar activado en <strong>todos los equipos del camino</strong>.</li>
+<li>En Linux: <code>ip link set dev eth0 mtu 9000</code>.</li>
+</ul>
+<p><strong>Dirección MAC:</strong> <strong>48 bits</strong>, en hexadecimal (<code>00:1A:2B:3C:4D:5E</code>).</p>
+<ul class="tema-lista">
+<li>Los <strong>24 primeros</strong> suelen ser el <strong>OUI</strong>, que identifica al <strong>fabricante</strong>. El IEEE también asigna prefijos de 28 y 36 bits.</li>
+<li><strong>Difusión:</strong> <code>FF:FF:FF:FF:FF:FF</code>.</li>
+<li>El último bit del primer byte indica si es <strong>individual (0) o de grupo (1)</strong>. El penúltimo, si es <strong>universal (0) o local (1)</strong>, como las MAC aleatorias de los móviles.</li>
+</ul>
+<h2 id="7-la-etiqueta-vlan-802-1q" class="tema-h2">7 · La etiqueta VLAN (802.1Q)</h2>
+<p>Son <strong>4 bytes</strong> entre la MAC de origen y el tipo:</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Campo</th>
+<th>Bits</th>
+<th>Función</th>
+</tr>
+<tr>
+<td><strong>TPID</strong></td>
+<td>16</td>
+<td>Identifica la trama como etiquetada: <strong>0x8100</strong></td>
+</tr>
+<tr>
+<td><strong>PCP</strong></td>
+<td><strong>3</strong></td>
+<td><strong>Prioridad: 8 niveles</strong> (0 a 7). Viene de <strong>802.1p</strong> (CoS)</td>
+</tr>
+<tr>
+<td><strong>DEI</strong> (antes <strong>CFI</strong>)</td>
+<td>1</td>
+<td>Se puede descartar si hay congestión</td>
+</tr>
+<tr>
+<td><strong>VID</strong></td>
+<td><strong>12</strong></td>
+<td>Número de VLAN: <strong>1 a 4094</strong> (0: solo prioridad; 4095: reservado)</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Q-in-Q (802.1ad):</strong> doble etiqueta; la usan los operadores.</li>
+<li><strong>VXLAN:</strong> lleva redes de capa 2 sobre UDP (puerto <strong>4789</strong>). Su identificador es de <strong>24 bits</strong>: unos <strong>16 millones</strong> de redes.</li>
+</ul>
+<p>La configuración de VLAN y de puertos está en el tema IV.4.</p>
+<h2 id="8-dispositivos-de-interconexion" class="tema-h2">8 · Dispositivos de interconexión</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dispositivo</th>
+<th>Capa</th>
+<th>Decide por</th>
+<th>Dominios de colisión</th>
+<th>Dominios de difusión</th>
+</tr>
+<tr>
+<td><strong>Repetidor</strong></td>
+<td>1</td>
+<td>Nada: regenera la señal</td>
+<td>Uno</td>
+<td>Uno</td>
+</tr>
+<tr>
+<td><strong><em>Hub</strong></em></td>
+<td>1</td>
+<td>Nada: repite por <strong>todos</strong> los puertos</td>
+<td><strong>Uno solo</strong></td>
+<td>Uno</td>
+</tr>
+<tr>
+<td><strong>Puente</strong> (<em>bridge</em>)</td>
+<td>2</td>
+<td>MAC; une <strong>dos o más segmentos</strong></td>
+<td>Uno por puerto</td>
+<td>Uno</td>
+</tr>
+<tr>
+<td><strong><em>Switch</strong></em></td>
+<td>2</td>
+<td><strong>MAC</strong></td>
+<td><strong>Uno por puerto</strong></td>
+<td><strong>Uno por VLAN</strong></td>
+</tr>
+<tr>
+<td><strong>Switch de capa 3</strong></td>
+<td>2 y 3</td>
+<td>MAC e IP</td>
+<td>Uno por puerto</td>
+<td>Uno por VLAN</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>3</td>
+<td><strong>IP</strong></td>
+<td>Uno por puerto</td>
+<td><strong>Uno por puerto</strong></td>
+</tr>
+<tr>
+<td><strong>Pasarela</strong> (<em>gateway</em>)</td>
+<td>Hasta la 7</td>
+<td>Traduce entre protocolos distintos</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</table></div>
+<p><strong>Cómo aprende un <em>switch</em>:</strong></p>
+<ol class="tema-lista">
+<li>Anota la <strong>MAC de origen</strong> y el puerto en su tabla (<strong>CAM</strong>).</li>
+<li>Si conoce la MAC de destino, envía <strong>solo por ese puerto</strong>.</li>
+<li>Si no la conoce, o es una difusión, envía por <strong>todos los de esa VLAN menos el de entrada</strong> (inundación).</li>
+</ol>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Modo de conmutación</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong><em>Store and forward</strong></em></td>
+<td>Recibe la trama <strong>entera</strong> y comprueba el <strong>FCS</strong></td>
+</tr>
+<tr>
+<td><strong><em>Cut-through</strong></em></td>
+<td>Reenvía en cuanto lee el <strong>destino</strong>. Más rápido, pero <strong>pasa errores</strong></td>
+</tr>
+<tr>
+<td><strong><em>Fragment free</strong></em></td>
+<td>Espera a los primeros <strong>64 bytes</strong></td>
+</tr>
+</table></div>
+<p><strong>Diseño por capas:</strong> <strong>acceso</strong> (equipos de usuario), <strong>distribución</strong> (une y filtra) y <strong>núcleo</strong> (<em>core</em>, alta velocidad). En los CPD se usa <strong><em>spine-leaf</strong></em>: cada switch de acceso (<em>leaf</em>) se une a todos los <em>spine</em>.</p>
+<p><strong>Ejemplo:</strong> un router con dos puertos; en cada uno, un switch con 10 equipos y una sola VLAN. Hay <strong>2 dominios de difusión</strong> y <strong>22 de colisión</strong>: 20 de los equipos y 2 de los enlaces con el router.</p>
+<h2 id="9-transceptores" class="tema-h2">9 · Transceptores</h2>
+<p>Módulos que se insertan en el switch o la tarjeta para elegir el medio (fibra o cobre) <strong>sin cambiar el equipo</strong>. Se cambian en caliente.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Formato</th>
+<th>Velocidad habitual</th>
+<th>Canales</th>
+</tr>
+<tr>
+<td><strong>SFP</strong></td>
+<td><strong>1 Gbps</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>SFP+</strong></td>
+<td><strong>10 Gbps</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>SFP28</strong></td>
+<td><strong>25 Gbps</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>QSFP+</strong></td>
+<td><strong>40 Gbps</strong></td>
+<td>4 × 10</td>
+</tr>
+<tr>
+<td><strong>QSFP28</strong></td>
+<td><strong>100 Gbps</strong></td>
+<td>4 × 25</td>
+</tr>
+<tr>
+<td>QSFP56</td>
+<td>200 Gbps</td>
+<td>4 × 50</td>
+</tr>
+<tr>
+<td>QSFP-DD</td>
+<td>400 Gbps o más</td>
+<td>8</td>
+</tr>
+<tr>
+<td>OSFP</td>
+<td>400 y 800 Gbps</td>
+<td>8</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>La <strong>Q</strong> es de <em>quad</em>: <strong>cuatro canales</strong>. QSFP-DD los dobla.</li>
+<li><strong>GBIC:</strong> el antecesor del SFP, más grande.</li>
+<li><strong>DAC:</strong> cable de cobre con los módulos ya montados, para pocos metros. <strong>AOC:</strong> igual, pero de fibra.</li>
+</ul>
+<h2 id="10-conexion-y-averias" class="tema-h2">10 · Conexión y averías</h2>
+<ul class="tema-lista">
+<li><strong>Autonegociación:</strong> los dos extremos acuerdan la <strong>mejor velocidad y el dúplex</strong> comunes. Si uno está fijo y el otro en automático, puede haber <strong>discordancia de dúplex</strong> (<em>duplex mismatch</em>): la red funciona, pero lenta y con errores.</li>
+<li><strong>Auto-MDI/X:</strong> detecta si el cable es directo o cruzado. Por eso ya casi no hacen falta cables cruzados.</li>
+<li><strong>Bucles:</strong> dos caminos de capa 2 provocan una <strong>tormenta de difusión</strong>. Lo evita <strong>STP</strong> (tema IV.4).</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Luz de la tarjeta o del puerto</th>
+<th>Significado habitual</th>
+</tr>
+<tr>
+<td>Apagada</td>
+<td><strong>No hay enlace</strong>: cable, puerto o tarjeta</td>
+</tr>
+<tr>
+<td><strong>Verde</strong></td>
+<td>Enlace a la <strong>velocidad máxima</strong></td>
+</tr>
+<tr>
+<td><strong>Naranja o ámbar</strong></td>
+<td>Enlace a una <strong>velocidad menor</strong></td>
+</tr>
+<tr>
+<td>Parpadeo</td>
+<td>Hay <strong>tráfico</strong></td>
+</tr>
+</table></div>
+<p>El color <strong>depende del fabricante</strong>: hay que mirar su manual. El examen de 2024 siguió esta regla.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+<tr>
+<td><code>ethtool eth0</code></td>
+<td>Velocidad, dúplex y enlace (Linux)</td>
+</tr>
+<tr>
+<td><code>ip link show</code></td>
+<td>Estado, MAC y MTU (Linux)</td>
+</tr>
+<tr>
+<td><code>ip -s link</code></td>
+<td>Contadores de errores (Linux)</td>
+</tr>
+<tr>
+<td><code>Get-NetAdapter</code></td>
+<td>Estado, MAC y velocidad (PowerShell)</td>
+</tr>
+<tr>
+<td><code>ipconfig /all</code> · <code>getmac</code></td>
+<td>Dirección MAC (Windows)</td>
+</tr>
+</table></div>
+  </div>
+</article>
