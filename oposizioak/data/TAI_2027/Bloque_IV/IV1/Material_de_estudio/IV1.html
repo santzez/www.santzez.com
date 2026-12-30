@@ -1,0 +1,1099 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.1</div>
+    <h1 class="tema-cabecera__titulo">Administración del sistema operativo</h1>
+    <div class="tema-cabecera__meta">TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839) · Elaboración propia con fuentes primarias</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-conceptos-sistema-operativo-y-software-de-base">1 · Conceptos · Sistema operativo y software de base</a></li>
+<li><a href="#2-arranque-del-sistema">2 · Arranque del sistema</a></li>
+<li><a href="#3-linux-estructura-y-primeros-pasos">3 · Linux · Estructura y primeros pasos</a></li>
+<li><a href="#4-linux-usuarios-grupos-y-privilegios">4 · Linux · Usuarios, grupos y privilegios</a></li>
+<li><a href="#5-linux-permisos">5 · Linux · Permisos</a></li>
+<li><a href="#6-linux-procesos">6 · Linux · Procesos</a></li>
+<li><a href="#7-linux-servicios-con-systemd">7 · Linux · Servicios con systemd</a></li>
+<li><a href="#8-linux-registros-logs">8 · Linux · Registros (logs)</a></li>
+<li><a href="#9-linux-tareas-programadas">9 · Linux · Tareas programadas</a></li>
+<li><a href="#10-linux-discos-sistemas-de-ficheros-y-lvm">10 · Linux · Discos, sistemas de ficheros y LVM</a></li>
+<li><a href="#11-linux-red-administracion-basica">11 · Linux · Red (administración básica)</a></li>
+<li><a href="#12-linux-selinux">12 · Linux · SELinux</a></li>
+<li><a href="#13-linux-gestion-de-software">13 · Linux · Gestión de software</a></li>
+<li><a href="#14-windows-herramientas-de-administracion">14 · Windows · Herramientas de administración</a></li>
+<li><a href="#15-windows-consola-clasica-cmd">15 · Windows · Consola clásica (cmd)</a></li>
+<li><a href="#16-windows-powershell">16 · Windows · PowerShell</a></li>
+<li><a href="#17-windows-servicios-eventos-y-sistemas-de-ficheros">17 · Windows · Servicios, eventos y sistemas de ficheros</a></li>
+<li><a href="#18-actualizacion-del-sistema-operativo">18 · Actualización del sistema operativo</a></li>
+<li><a href="#19-mantenimiento">19 · Mantenimiento</a></li>
+<li><a href="#20-reparacion-del-sistema-operativo">20 · Reparación del sistema operativo</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<h2 id="1-conceptos-sistema-operativo-y-software-de-base" class="tema-h2">1 · Conceptos · Sistema operativo y software de base</h2>
+<p><strong>Software de base</strong> (o de sistema) es el que hace funcionar el equipo y sirve de plataforma a las aplicaciones. Clasificación habitual:</p>
+<ul class="tema-lista">
+<li><strong>Firmware:</strong> BIOS o UEFI, firmware de controladoras y dispositivos.</li>
+<li><strong>Sistema operativo:</strong> núcleo (kernel) y servicios del sistema.</li>
+<li><strong>Controladores</strong> (drivers) de dispositivos.</li>
+<li><strong>Utilidades del sistema:</strong> intérprete de órdenes (shell), herramientas de administración, copias, diagnóstico.</li>
+<li><strong>Herramientas de desarrollo y ejecución:</strong> compiladores, intérpretes, bibliotecas y entornos de ejecución (JVM, .NET runtime).</li>
+</ul>
+<p><strong>Funciones del sistema operativo:</strong></p>
+<ul class="tema-lista">
+<li><strong>Gestión de procesos:</strong> creación, planificación y sincronización. Un proceso puede tener varios <strong>hilos</strong> (threads), que comparten su memoria y permiten ejecutar tareas concurrentes.</li>
+<li><strong>Gestión de memoria:</strong> memoria virtual, paginación, segmentación e intercambio (swap).</li>
+<li><strong>Gestión de ficheros y almacenamiento.</strong></li>
+<li><strong>Gestión de entrada/salida y dispositivos.</strong></li>
+<li><strong>Seguridad y control de acceso:</strong> usuarios, permisos y auditoría.</li>
+<li><strong>Interfaz con el usuario:</strong> consola o entorno gráfico.</li>
+</ul>
+<p><strong>El núcleo (kernel)</strong> es la parte del SO que se ejecuta en modo privilegiado. Controla el hardware, reparte la CPU entre procesos (multitarea) y atiende las llamadas al sistema de los procesos.</p>
+<ul class="tema-lista">
+<li><strong>Cuidado:</strong> no es «el núcleo del procesador» (core). Ese error sale como opción falsa en examen.</li>
+</ul>
+<p><strong>Tareas del administrador de sistemas:</strong></p>
+<ul class="tema-lista">
+<li>Instalar y configurar.</li>
+<li>Gestionar usuarios y permisos.</li>
+<li>Gestionar servicios y procesos.</li>
+<li>Gestionar almacenamiento y sistemas de ficheros.</li>
+<li>Gestionar red.</li>
+<li>Programar tareas.</li>
+<li>Supervisar registros (logs) y rendimiento.</li>
+<li>Aplicar actualizaciones.</li>
+<li>Hacer copias de seguridad (tema IV.2).</li>
+<li>Reparar fallos.</li>
+</ul>
+<h2 id="2-arranque-del-sistema" class="tema-h2">2 · Arranque del sistema</h2>
+<h3 class="tema-h3">Secuencia general</h3>
+<ol class="tema-lista">
+<li>Firmware (BIOS o UEFI): prueba del hardware (POST).</li>
+<li>Cargador de arranque.</li>
+<li>Núcleo.</li>
+<li>Primer proceso de usuario (PID 1).</li>
+<li>Servicios.</li>
+<li>Inicio de sesión.</li>
+</ol>
+<h3 class="tema-h3">BIOS y UEFI</h3>
+<ul class="tema-lista">
+<li><strong>BIOS:</strong> firmware heredado. Normalmente arranca de discos con tabla de particiones MBR: hasta 4 particiones primarias y 2 TiB, con sectores de 512 bytes.</li>
+<li><strong>UEFI:</strong> firmware actual. Usa la tabla GPT, que <strong>Windows exige</strong> para arrancar en modo UEFI, y una partición de sistema EFI (ESP, en FAT32). Admite <strong>arranque seguro</strong> (Secure Boot), que solo carga cargadores firmados.</li>
+</ul>
+<h3 class="tema-h3">Linux</h3>
+<ul class="tema-lista">
+<li><strong>Cargador de arranque:</strong> GRUB 2. Su configuración se genera con <code>grub2-mkconfig</code> en RHEL y con <code>update-grub</code> en Debian/Ubuntu.</li>
+<li><strong>PID 1:</strong> <strong>systemd</strong> en las distribuciones actuales. Sustituye al antiguo <code>init</code> de System V.
+<ul class="tema-lista">
+<li>En UNIX, <code>init</code> es el proceso de <strong>arranque del sistema</strong> (PID 1), no «el arranque de un usuario». Es una trampa de examen.</li>
+</ul></li>
+<li><strong>Targets de systemd</strong> (equivalen a los antiguos <em>runlevels</em>):
+<ul class="tema-lista">
+<li><code>multi-user.target</code>: multiusuario, sin entorno gráfico (antiguo nivel 3).</li>
+<li><code>graphical.target</code>: con entorno gráfico (antiguo nivel 5).</li>
+<li><code>rescue.target</code>: modo de rescate, con un solo usuario y los sistemas de ficheros locales montados.</li>
+<li><code>emergency.target</code>: modo de emergencia. Shell mínima, sin montar otros sistemas de ficheros ni arrancar servicios. La raíz suele estar en solo lectura, pero depende de cómo se haya llegado a este modo.</li>
+</ul></li>
+<li><strong>Órdenes sobre los targets:</strong>
+<ul class="tema-lista">
+<li><code>systemctl get-default</code> y <code>systemctl set-default multi-user.target</code>: ver y cambiar el target de arranque.</li>
+<li><code>systemctl isolate rescue.target</code>: cambiar de target en caliente.</li>
+</ul></li>
+</ul>
+<h3 class="tema-h3">Windows</h3>
+<ul class="tema-lista">
+<li><strong>Cargadores:</strong> el Administrador de arranque de Windows lee el almacén <strong>BCD</strong> (Boot Configuration Data), que se edita con <code>bcdedit</code>. En BIOS es <code>bootmgr</code>; en UEFI, <code>bootmgfw.efi</code>, que está en la ESP.</li>
+<li><strong>Entorno de recuperación de Windows (WinRE):</strong> opciones avanzadas de inicio con reparación de inicio, restaurar sistema, símbolo del sistema y desinstalar actualizaciones.</li>
+</ul>
+<h2 id="3-linux-estructura-y-primeros-pasos" class="tema-h2">3 · Linux · Estructura y primeros pasos</h2>
+<h3 class="tema-h3">Jerarquía de directorios (FHS 3.0)</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Directorio</th>
+<th>Contenido</th>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Raíz del sistema de ficheros</td>
+</tr>
+<tr>
+<td><code>/bin</code>, <code>/sbin</code></td>
+<td>Órdenes esenciales y de administración. En RHEL actual son enlaces a <code>/usr/bin</code> y <code>/usr/sbin</code></td>
+</tr>
+<tr>
+<td><code>/boot</code></td>
+<td>Núcleo, initramfs y GRUB</td>
+</tr>
+<tr>
+<td><code>/dev</code></td>
+<td>Ficheros de dispositivo (<code>/dev/sda</code>, <code>/dev/nvme0n1</code>)</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td><strong>Ficheros de configuración del sistema</strong> (<code>/etc/passwd</code>, <code>/etc/fstab</code>, <code>/etc/hosts</code>…)</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>Directorios personales de los usuarios</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>Directorio personal del administrador</td>
+</tr>
+<tr>
+<td><code>/var</code></td>
+<td>Datos variables: <strong>registros en <code>/var/log</code></strong>, colas y cachés</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>Ficheros temporales</td>
+</tr>
+<tr>
+<td><code>/usr</code></td>
+<td>Programas y bibliotecas de usuario</td>
+</tr>
+<tr>
+<td><code>/opt</code></td>
+<td>Software adicional de terceros</td>
+</tr>
+<tr>
+<td><code>/proc</code>, <code>/sys</code></td>
+<td>Sistemas de ficheros virtuales con información del núcleo y de los procesos</td>
+</tr>
+<tr>
+<td><code>/mnt</code>, <code>/media</code></td>
+<td>Puntos de montaje temporales y de soportes extraíbles</td>
+</tr>
+</table></div>
+<h3 class="tema-h3">Identificar el sistema</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué muestra</th>
+</tr>
+<tr>
+<td><code>uname -r</code></td>
+<td><strong>Versión del núcleo</strong> (release)</td>
+</tr>
+<tr>
+<td><code>uname -a</code></td>
+<td>Toda la información del núcleo</td>
+</tr>
+<tr>
+<td><code>uname -o</code></td>
+<td>El sistema operativo (GNU/Linux)</td>
+</tr>
+<tr>
+<td><code>cat /etc/os-release</code></td>
+<td>Distribución y versión. Es el método estándar en todas las distribuciones actuales</td>
+</tr>
+<tr>
+<td><code>cat /etc/redhat-release</code></td>
+<td>Versión de RHEL (y derivadas)</td>
+</tr>
+<tr>
+<td><code>hostnamectl</code></td>
+<td>Nombre del equipo, SO, núcleo y arquitectura. <code>hostnamectl set-hostname nombre</code> cambia el nombre</td>
+</tr>
+<tr>
+<td><code>hostname</code> / <code>hostname -f</code></td>
+<td>Nombre configurado del equipo, normalmente el corto (<code>-s</code> lo asegura) / <strong>nombre completo cualificado (FQDN)</strong></td>
+</tr>
+<tr>
+<td><code>lscpu</code>, <code>free -h</code>, <code>lsblk</code>, <code>lspci</code>, <code>lsusb</code></td>
+<td>CPU, memoria, discos, PCI y USB</td>
+</tr>
+<tr>
+<td><code>uptime</code></td>
+<td>Tiempo encendido y carga media</td>
+</tr>
+</table></div>
+<h3 class="tema-h3">Órdenes básicas de ficheros</h3>
+<ul class="tema-lista">
+<li><strong>Moverse y listar:</strong> <code>pwd</code>, <code>cd</code>, <code>ls -l</code>, <code>ls -la</code> (incluye ocultos).</li>
+<li><strong>Crear:</strong> <code>mkdir dir</code> (con <code>-p</code> crea también los directorios padres); <code>touch fichero</code> crea un fichero vacío o actualiza su fecha. <code>md</code> es de Windows.</li>
+<li><strong>Copiar, mover y borrar:</strong>
+<ul class="tema-lista">
+<li><code>cp</code>; con <code>-r</code>, recursivo.</li>
+<li><code>mv</code>, que mueve <strong>o renombra</strong>: <code>mv PAGOS RECIBOS</code>.</li>
+<li><code>rm</code>; con <code>-r</code>, recursivo; con <code>-f</code>, sin preguntar.</li>
+<li><code>rmdir</code>, que borra directorios vacíos.</li>
+</ul></li>
+<li><strong>Ver contenido:</strong>
+<ul class="tema-lista">
+<li><code>cat</code> y <code>less</code>.</li>
+<li><code>head -n 20</code> y <code>tail -n 50</code>.</li>
+<li><strong><code>tail -f fichero</code>:</strong> sigue el fichero en tiempo real a medida que crece. Es lo habitual con los registros.</li>
+</ul></li>
+<li><strong>Buscar:</strong> <code>find /ruta -name "*.log"</code>, <code>grep patrón fichero</code> (con <code>-r</code>, recursivo; con <code>-i</code>, sin distinguir mayúsculas), <code>which orden</code>.</li>
+<li><strong>Enlaces:</strong> <code>ln fichero enlace</code> crea un enlace duro; <code>ln -s destino enlace</code>, un enlace simbólico.</li>
+<li><strong>Redirecciones y tuberías:</strong> <code>&gt;</code> sobrescribe, <code>&gt;&gt;</code> añade, <code>2&gt;</code> redirige los errores y <code>|</code> encadena órdenes.</li>
+<li><strong>Ayuda:</strong> <code>man orden</code>, <code>orden --help</code>.</li>
+<li><strong>Archivar y comprimir:</strong> <code>tar -czvf copia.tar.gz /ruta</code> crea un archivo comprimido con gzip; <code>tar -xzvf copia.tar.gz</code> lo extrae. Las copias de seguridad se tratan en el tema IV.2.</li>
+</ul>
+<h2 id="4-linux-usuarios-grupos-y-privilegios" class="tema-h2">4 · Linux · Usuarios, grupos y privilegios</h2>
+<p><strong>Ficheros:</strong></p>
+<ul class="tema-lista">
+<li><code>/etc/passwd</code>: una línea por usuario con siete campos separados por <code>:</code>.
+<ul class="tema-lista">
+<li>Los campos son nombre, <code>x</code>, UID, GID, comentario, directorio personal y shell.</li>
+<li>La contraseña no está aquí.</li>
+</ul></li>
+<li><code>/etc/shadow</code>: contraseñas cifradas (hash) y datos de caducidad. Los usuarios normales no pueden leerlo.</li>
+<li><code>/etc/group</code>: grupos y sus miembros. <code>/etc/gshadow</code> guarda sus contraseñas.</li>
+</ul>
+<p><strong>Identificadores:</strong></p>
+<ul class="tema-lista">
+<li><strong>UID:</strong> número de identificación de usuario.</li>
+<li><strong>GID:</strong> número de identificación de grupo.</li>
+<li><strong>root:</strong> tiene UID 0 y es el administrador del sistema.</li>
+<li>En RHEL, los usuarios normales empiezan en UID 1000.</li>
+</ul>
+<p><strong>Órdenes:</strong></p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><code>useradd -m -s /bin/bash ana</code></td>
+<td>Crea el usuario. <code>-m</code> crea su directorio personal; en RHEL se crea por defecto</td>
+</tr>
+<tr>
+<td><code>passwd ana</code></td>
+<td>Asigna o cambia la contraseña. <code>passwd -l</code> bloquea la contraseña y <code>passwd -u</code> la desbloquea; no impide otros accesos, como una clave SSH</td>
+</tr>
+<tr>
+<td><code>usermod -aG wheel ana</code></td>
+<td><strong>Añade</strong> el usuario a un grupo secundario. Sin <code>-a</code>, sustituye sus grupos secundarios</td>
+</tr>
+<tr>
+<td><code>userdel -r ana</code></td>
+<td>Borra el usuario y, con <code>-r</code>, su directorio personal</td>
+</tr>
+<tr>
+<td><code>groupadd</code>, <code>groupdel</code>, <code>gpasswd</code></td>
+<td>Gestionan los grupos</td>
+</tr>
+<tr>
+<td><code>id ana</code>, <code>groups ana</code></td>
+<td>UID, GID y grupos del usuario</td>
+</tr>
+<tr>
+<td><code>chage -l ana</code></td>
+<td>Caducidad de la contraseña</td>
+</tr>
+<tr>
+<td><code>su - usuario</code></td>
+<td>Abre una sesión como otro usuario</td>
+</tr>
+<tr>
+<td><code>sudo orden</code></td>
+<td>Ejecuta una orden con privilegios, según <code>/etc/sudoers</code>, que se edita con <code>visudo</code>. En RHEL, el grupo administrador es <strong><code>wheel</code></strong>; en Debian/Ubuntu, <code>sudo</code></td>
+</tr>
+<tr>
+<td><code>who</code>, <code>w</code>, <code>last</code></td>
+<td>Usuarios conectados e historial de accesos</td>
+</tr>
+</table></div>
+<h2 id="5-linux-permisos" class="tema-h2">5 · Linux · Permisos</h2>
+<p><strong>Permisos básicos:</strong></p>
+<ul class="tema-lista">
+<li>Cada fichero tiene un <strong>propietario</strong> (u), un <strong>grupo</strong> (g) y el resto de usuarios (o, <em>others</em>). Las tres clases juntas son <em>all</em> (a).</li>
+<li>Para cada clase hay tres permisos: lectura (r = 4), escritura (w = 2) y ejecución (x = 1).</li>
+<li>En un <strong>directorio</strong>, r permite listar los nombres, x entrar en él y w, junto con x, crear y borrar entradas.</li>
+<li><code>ls -l</code> los muestra así: <code>-rwxr-xr--</code>. El primer carácter es el tipo: <code>-</code> fichero, <code>d</code> directorio, <code>l</code> enlace.</li>
+</ul>
+<p><strong>Cálculo octal:</strong> se suman los valores de cada clase.</p>
+<ul class="tema-lista">
+<li><code>chmod 755</code> = <code>rwxr-xr-x</code></li>
+<li><code>chmod 644</code> = <code>rw-r--r--</code></li>
+<li><code>chmod 640</code> = <code>rw-r-----</code>: el propietario lee y escribe, el grupo solo lee y el resto no tiene acceso.</li>
+<li><code>chmod 600</code> = <code>rw-------</code></li>
+</ul>
+<p><strong>Notación simbólica:</strong></p>
+<ul class="tema-lista">
+<li><code>chmod u+x fichero</code>: añade la ejecución <strong>solo al propietario</strong>, sin tocar grupo ni otros.</li>
+<li><code>chmod a+x</code>: la añade a las tres clases. <code>chmod +x</code> hace lo mismo, salvo los permisos que quite la umask; con la habitual (022), también a las tres.</li>
+<li><code>chmod g-w</code> quita la escritura al grupo; <code>chmod o=r</code> deja a los demás solo lectura.</li>
+</ul>
+<p><strong>Propietario y grupo:</strong></p>
+<ul class="tema-lista">
+<li><code>chown usuario:grupo fichero</code>. Con <code>-R</code>, de forma recursiva.</li>
+<li><code>chgrp grupo fichero</code>.</li>
+</ul>
+<p><strong>umask:</strong> máscara de bits que <strong>quita</strong> permisos a los ficheros nuevos. Se parte de 666 en los ficheros y 777 en los directorios.</p>
+<ul class="tema-lista">
+<li>Con <code>umask 022</code>, los ficheros nuevos se crean con 644 y los directorios con 755.</li>
+</ul>
+<p><strong>Permisos especiales:</strong></p>
+<ul class="tema-lista">
+<li><strong>SUID (4):</strong> el programa se ejecuta con los permisos de su propietario, como <code>passwd</code>. Aparece como <code>s</code> en la posición x del propietario.</li>
+<li><strong>SGID (2):</strong> en un ejecutable, se ejecuta con el grupo del fichero; en un directorio, lo creado dentro hereda su grupo.</li>
+<li><strong>Sticky bit (1):</strong> en un directorio, solo pueden borrar o renombrar cada fichero su propietario, el del directorio y root. Es el caso de <code>/tmp</code> (<code>drwxrwxrwt</code>).</li>
+<li>Se ponen con un cuarto dígito delante: <code>chmod 4755</code>, <code>chmod 1777</code>.</li>
+</ul>
+<p><strong>ACL:</strong> permisos para usuarios o grupos concretos además de los básicos.</p>
+<ul class="tema-lista">
+<li><code>setfacl -m u:ana:rw fichero</code> los asigna y <code>getfacl fichero</code> los muestra.</li>
+</ul>
+<h2 id="6-linux-procesos" class="tema-h2">6 · Linux · Procesos</h2>
+<p><strong>Ver procesos:</strong></p>
+<ul class="tema-lista">
+<li><code>ps aux</code> y <code>ps -ef</code> los listan todos.</li>
+<li><code>top</code> y <code>htop</code> los muestran de forma interactiva.</li>
+<li><code>pgrep nombre</code> busca el PID de un proceso por su nombre.</li>
+</ul>
+<p><strong>Señales</strong> (con <code>kill -SEÑAL PID</code>, o <code>killall</code>/<code>pkill</code> por nombre):</p>
+<ul class="tema-lista">
+<li><strong>15 SIGTERM:</strong> pide terminar de forma ordenada. Es la señal por defecto de <code>kill</code>.</li>
+<li><strong>9 SIGKILL:</strong> fuerza la terminación inmediata; el proceso no puede capturarla.</li>
+<li><strong>1 SIGHUP:</strong> muchos servicios la usan para releer su configuración.</li>
+<li><strong>2 SIGINT:</strong> es la que envía Ctrl+C.</li>
+</ul>
+<p><strong>Prioridad:</strong></p>
+<ul class="tema-lista">
+<li><code>nice -n 10 orden</code> lanza un proceso con otra prioridad; <code>renice</code> la cambia a uno en marcha.</li>
+<li>El valor <em>nice</em> va de −20 (máxima prioridad) a 19 (mínima). Para bajarlo hacen falta privilegios.</li>
+</ul>
+<p><strong>Primer y segundo plano:</strong></p>
+<ul class="tema-lista">
+<li><code>orden &amp;</code> la lanza en segundo plano.</li>
+<li><code>jobs</code>, <code>fg</code> y <code>bg</code> gestionan las tareas.</li>
+<li><code>nohup orden &amp;</code> la hace inmune a la señal SIGHUP que se envía al cerrar la sesión. <code>nohup</code> solo no la pasa a segundo plano.</li>
+</ul>
+<h2 id="7-linux-servicios-con-systemd" class="tema-h2">7 · Linux · Servicios con systemd</h2>
+<p><strong>systemd</strong> gestiona el arranque y los servicios mediante <strong>unidades</strong> (<em>units</em>). Tipos principales:</p>
+<ul class="tema-lista">
+<li><code>.service</code>: servicios.</li>
+<li><code>.socket</code>: activación por socket.</li>
+<li><code>.timer</code>: temporizadores.</li>
+<li><code>.mount</code>: puntos de montaje.</li>
+<li><code>.target</code>: agrupaciones de unidades.</li>
+</ul>
+<p>Los ficheros de unidad están en <code>/usr/lib/systemd/system/</code> (los del paquete) y en <code>/etc/systemd/system/</code> (los del administrador, que tienen prioridad).</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Efecto</th>
+</tr>
+<tr>
+<td><code>systemctl start nginx</code></td>
+<td>Arranca el servicio <strong>ahora</strong></td>
+</tr>
+<tr>
+<td><code>systemctl stop nginx</code></td>
+<td>Lo detiene</td>
+</tr>
+<tr>
+<td><code>systemctl restart nginx</code></td>
+<td>Lo reinicia (para y arranca)</td>
+</tr>
+<tr>
+<td><code>systemctl reload nginx</code></td>
+<td>Relee la configuración sin pararlo, si el servicio lo admite</td>
+</tr>
+<tr>
+<td><code>systemctl status nginx</code></td>
+<td>Estado, PID y últimas líneas de su registro</td>
+</tr>
+<tr>
+<td><strong><code>systemctl enable nginx</code></strong></td>
+<td><strong>Lo activa en el arranque.</strong> No lo arranca ahora; <code>enable --now</code> hace las dos cosas</td>
+</tr>
+<tr>
+<td><code>systemctl disable nginx</code></td>
+<td>Lo quita del arranque</td>
+</tr>
+<tr>
+<td><code>systemctl is-active</code> / <code>is-enabled</code></td>
+<td>Comprueban si está en marcha o activado en el arranque</td>
+</tr>
+<tr>
+<td><code>systemctl mask nginx</code></td>
+<td>Impide arrancarlo, ni a mano ni como dependencia (<code>unmask</code> lo revierte)</td>
+</tr>
+<tr>
+<td><code>systemctl list-units --type=service</code></td>
+<td>Servicios cargados. Con <code>--state=running</code>, solo los que están en marcha</td>
+</tr>
+<tr>
+<td><code>systemctl daemon-reload</code></td>
+<td>Recarga los ficheros de unidad tras modificarlos</td>
+</tr>
+<tr>
+<td><code>systemctl reboot</code> / <code>poweroff</code></td>
+<td>Reinicia o apaga el equipo</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li>El nombre del servicio es el de su unidad. Por ejemplo, el paquete de Tomcat 9 de Debian/Ubuntu instala la unidad <code>tomcat9</code>, así que se reinicia con <code>systemctl restart tomcat9</code>.</li>
+<li><strong>Ojo:</strong> el nombre depende de cómo se instaló el producto. Se comprueba con <code>systemctl list-unit-files --type=service</code>, que lista los instalados.</li>
+<li>La orden antigua <code>service nginx start</code> sigue funcionando como envoltorio de systemd.</li>
+</ul>
+<h2 id="8-linux-registros-logs" class="tema-h2">8 · Linux · Registros (logs)</h2>
+<p><strong>journald</strong> (parte de systemd) guarda el registro del sistema. Se consulta con <strong><code>journalctl</code></strong>:</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><code>journalctl -u nginx</code></td>
+<td>Registro de una unidad</td>
+</tr>
+<tr>
+<td><code>journalctl -u nginx -n 50</code></td>
+<td>Sus <strong>50 últimas líneas</strong></td>
+</tr>
+<tr>
+<td><code>journalctl -f</code></td>
+<td>Sigue el registro en tiempo real, como <code>tail -f</code></td>
+</tr>
+<tr>
+<td><code>journalctl -b</code></td>
+<td>Registro del arranque actual; <code>-b -1</code>, del anterior, si se conserva. <code>--list-boots</code> enumera los disponibles</td>
+</tr>
+<tr>
+<td><code>journalctl -p err</code></td>
+<td>Solo los mensajes de prioridad <em>error</em> o más grave</td>
+</tr>
+<tr>
+<td><code>journalctl --since "2026-12-29 08:00"</code></td>
+<td>Desde una fecha</td>
+</tr>
+<tr>
+<td><code>journalctl -k</code></td>
+<td>Mensajes del núcleo, como <code>dmesg</code></td>
+</tr>
+</table></div>
+<p><strong>Ficheros clásicos en <code>/var/log</code></strong> (con rsyslog):</p>
+<ul class="tema-lista">
+<li><code>messages</code> (RHEL) o <code>syslog</code> (Debian): registro general.</li>
+<li><code>secure</code> (RHEL) o <code>auth.log</code> (Debian): autenticación.</li>
+<li><code>audit/audit.log</code>: auditoría y SELinux.</li>
+</ul>
+<p><strong>Rotación de registros:</strong> <code>logrotate</code> los rota, comprime y borra según <code>/etc/logrotate.conf</code> y <code>/etc/logrotate.d/</code>.</p>
+<p><strong>Auditoría con auditd:</strong> el núcleo genera eventos de accesos y cambios en ficheros, directorios y llamadas al sistema según unas reglas; el demonio <code>auditd</code> los recibe y los escribe en disco.</p>
+<ul class="tema-lista">
+<li>Las reglas se definen con <code>auditctl</code> o, de forma persistente, en <code>/etc/audit/rules.d/</code>. Por ejemplo, <code>auditctl -a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wa -k cuentas</code> vigila las escrituras y los cambios de atributos. La forma abreviada <code>auditctl -w /etc/passwd -p wa -k cuentas</code> sigue siendo muy conocida, pero el manual la da por obsoleta.</li>
+<li>Los eventos se consultan con <code>ausearch</code> y se resumen con <code>aureport</code>.</li>
+<li>Se guardan en <code>/var/log/audit/audit.log</code>.</li>
+<li>Es la herramienta indicada para monitorizar accesos y modificaciones a ficheros con reglas predefinidas.</li>
+</ul>
+<h2 id="9-linux-tareas-programadas" class="tema-h2">9 · Linux · Tareas programadas</h2>
+<h3 class="tema-h3">cron</h3>
+<p>El demonio <code>crond</code> ejecuta las tareas de cada usuario.</p>
+<ul class="tema-lista">
+<li><code>crontab -e</code> edita las tareas, <code>crontab -l</code> las lista y <code>crontab -r</code> las borra.</li>
+<li>Las del sistema están en <code>/etc/crontab</code> y <code>/etc/cron.d/</code>.</li>
+</ul>
+<p><strong>Formato de cada línea:</strong> cinco campos de tiempo y la orden. En <code>/etc/crontab</code> y <code>/etc/cron.d/</code> va además el <strong>usuario</strong>, entre los campos de tiempo y la orden.</p>
+<pre class="tema-codigo"><code>minuto  hora  día-del-mes  mes  día-de-la-semana  orden
+ 0-59   0-23     1-31      1-12  0-7 (0 y 7 = domingo)</code></pre>
+<p><strong>Ejemplos:</strong></p>
+<ul class="tema-lista">
+<li><code>0 5 8 11 * orden</code>: a las <strong>05:00 del 8 de noviembre</strong>. Se lee minuto 0, hora 5, día 8, mes 11, cualquier día de la semana.</li>
+<li><code>*/15 * * * *</code>: cada 15 minutos.</li>
+<li><code>30 2 * * 1-5</code>: a las 02:30 de lunes a viernes.</li>
+<li>Abreviaturas: <code>@reboot</code>, <code>@daily</code>, <code>@weekly</code>, <code>@monthly</code>.</li>
+</ul>
+<p><strong>Regla de los dos campos de día:</strong> si se restringen tanto el día del mes como el de la semana, la tarea se ejecuta cuando coincide <strong>cualquiera</strong> de los dos (man 5 crontab).</p>
+<h3 class="tema-h3">Otras formas de programar</h3>
+<ul class="tema-lista">
+<li><strong>at:</strong> ejecución única. <code>at 22:00</code> o <code>atq</code>.</li>
+<li><strong>Temporizadores de systemd:</strong> unidades <code>.timer</code> asociadas a un servicio. Se listan con <code>systemctl list-timers</code>.</li>
+</ul>
+<h2 id="10-linux-discos-sistemas-de-ficheros-y-lvm" class="tema-h2">10 · Linux · Discos, sistemas de ficheros y LVM</h2>
+<h3 class="tema-h3">Ver discos y espacio</h3>
+<ul class="tema-lista">
+<li><code>lsblk</code>: discos y particiones en árbol.</li>
+<li><code>blkid</code>: UUID y tipo de sistema de ficheros.</li>
+<li><code>df -h</code>: espacio libre por sistema de ficheros.</li>
+<li><code>du -sh dir</code>: tamaño de un directorio.</li>
+<li><code>fdisk -l</code> y <code>parted</code>: particiones (<code>gdisk</code> para GPT).</li>
+</ul>
+<h3 class="tema-h3">Sistemas de ficheros</h3>
+<ul class="tema-lista">
+<li><strong>ext4.</strong></li>
+<li><strong>XFS:</strong> es el predeterminado en RHEL. <strong>Puede crecer pero no reducirse.</strong></li>
+<li><strong>Btrfs.</strong></li>
+<li><strong>swap:</strong> espacio de intercambio. Se activa con <code>mkswap</code> y <code>swapon</code>.</li>
+<li>Se crean con <code>mkfs.xfs /dev/sdb1</code>, <code>mkfs.ext4</code> y equivalentes.</li>
+</ul>
+<h3 class="tema-h3">Montaje</h3>
+<ul class="tema-lista">
+<li><code>mount /dev/sdb1 /datos</code> monta un sistema de ficheros y <code>umount /datos</code> lo desmonta.</li>
+<li>Para que el montaje sea persistente se usa <strong><code>/etc/fstab</code></strong>, con seis campos:
+<ul class="tema-lista">
+<li>dispositivo (mejor por UUID);</li>
+<li>punto de montaje;</li>
+<li>tipo;</li>
+<li>opciones;</li>
+<li><em>dump</em>;</li>
+<li>orden de comprobación (<code>fsck</code>).</li>
+</ul></li>
+<li><code>mount -a</code> monta lo que figure en fstab, salvo lo marcado como <code>noauto</code>. Sirve para probar el fichero antes de reiniciar.</li>
+</ul>
+<h3 class="tema-h3">Comprobación y reparación de sistemas de ficheros</h3>
+<ul class="tema-lista">
+<li>Se hace siempre <strong>con el sistema de ficheros desmontado.</strong></li>
+<li><strong><code>fsck</code>:</strong> llama al comprobador propio de cada sistema de ficheros. Con <code>-y</code>, responde «sí» a todas las reparaciones, de forma automática. Ejemplo: <code>fsck -y /dev/sda8</code>.</li>
+<li><strong>ext:</strong> <code>e2fsck</code> es el programa que usa <code>fsck</code> para ext2/3/4.</li>
+<li><strong>XFS:</strong> se usa <code>xfs_repair</code>, no <code>fsck</code>.</li>
+</ul>
+<h3 class="tema-h3">LVM (Logical Volume Manager)</h3>
+<p>Separa los discos físicos de los volúmenes lógicos y permite redimensionar en caliente.</p>
+<ul class="tema-lista">
+<li><strong>Niveles:</strong> volumen físico (PV) → grupo de volúmenes (VG) → volumen lógico (LV).</li>
+<li><strong>Crear:</strong> <code>pvcreate /dev/sdb</code>, <code>vgcreate vg_datos /dev/sdb</code> y <code>lvcreate -L 100G -n lv_datos vg_datos</code>.</li>
+<li><strong>Consultar:</strong> <code>pvs</code>, <code>vgs</code> y <code>lvs</code>, o <code>pvdisplay</code>, <code>vgdisplay</code> y <code>lvdisplay</code>.</li>
+<li><strong>Ampliar:</strong>
+<ul class="tema-lista">
+<li><code>vgextend</code> añade discos al grupo.</li>
+<li><strong><code>lvextend -r -L +50G /dev/vg_datos/lv_datos</code></strong> amplía el volumen y, con <code>-r</code>, también su sistema de ficheros.</li>
+<li>Sin <code>-r</code>, hay que ampliar el sistema de ficheros aparte: <code>xfs_growfs</code> para XFS y <code>resize2fs</code> para ext4.</li>
+</ul></li>
+<li><strong>Snapshots:</strong> LVM admite instantáneas (<code>lvcreate -s</code>). Su uso en las copias se trata en el tema IV.2.</li>
+</ul>
+<h2 id="11-linux-red-administracion-basica" class="tema-h2">11 · Linux · Red (administración básica)</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><code>ip addr</code> (<code>ip a</code>)</td>
+<td>Direcciones IP de las interfaces</td>
+</tr>
+<tr>
+<td><code>ip link</code></td>
+<td>Estado de las interfaces</td>
+</tr>
+<tr>
+<td><strong><code>ip route show</code></strong> (<code>ip r</code>)</td>
+<td><strong>Tabla de enrutamiento</strong></td>
+</tr>
+<tr>
+<td><code>ip route get 10.30.20.30</code></td>
+<td>Ruta efectiva (interfaz y siguiente salto) que usará el núcleo hacia un destino</td>
+</tr>
+<tr>
+<td><code>ip route add 10.0.5.0/24 via 10.0.5.150</code></td>
+<td>Añade una ruta. No es persistente: hay que guardarla en la configuración de NetworkManager</td>
+</tr>
+<tr>
+<td><strong><code>ss -ltn</code></strong></td>
+<td><strong>Puertos TCP en escucha</strong> (l = escucha, t = TCP, n = numérico). <code>-u</code> muestra UDP y <code>-p</code>, el proceso. Sustituye a <code>netstat</code></td>
+</tr>
+<tr>
+<td><code>nmcli</code></td>
+<td>Configuración persistente con NetworkManager (RHEL): <code>nmcli con show</code>, <code>nmcli con mod … ipv4.addresses …</code>, <code>nmcli con up …</code></td>
+</tr>
+<tr>
+<td><code>ping</code>, <code>traceroute</code> / <code>tracepath</code>, <code>dig</code> / <code>nslookup</code></td>
+<td>Conectividad, camino y resolución DNS</td>
+</tr>
+<tr>
+<td><code>nc -zv host 3306</code></td>
+<td>Comprueba si un puerto TCP acepta conexión (capa 4) sin usar el cliente de la aplicación</td>
+</tr>
+<tr>
+<td><code>curl</code></td>
+<td>Prueba de servicios HTTP</td>
+</tr>
+<tr>
+<td><code>/etc/hosts</code>, <code>/etc/resolv.conf</code></td>
+<td>Resolución local y servidores DNS</td>
+</tr>
+<tr>
+<td><code>resolvectl flush-caches</code></td>
+<td>Vacía la caché DNS local cuando el equipo usa systemd-resolved (Ubuntu, por ejemplo)</td>
+</tr>
+<tr>
+<td><code>nmap host</code></td>
+<td>Explora los puertos abiertos de un equipo, local o remoto. Es una herramienta de auditoría y solo se usa sobre equipos autorizados</td>
+</tr>
+</table></div>
+<p>Otros sistemas UNIX tienen su propia sintaxis. Por ejemplo, en Solaris una ruta persistente se crea con <code>route -p add</code>. El cortafuegos (firewalld) se trata en el tema IV.9.</p>
+<h2 id="12-linux-selinux" class="tema-h2">12 · Linux · SELinux</h2>
+<p><strong>SELinux</strong> es el control de acceso obligatorio (MAC) de RHEL. Etiqueta procesos y ficheros con <strong>contextos</strong> y aplica una política.</p>
+<p><strong>Modos:</strong></p>
+<ul class="tema-lista">
+<li><strong>enforcing:</strong> aplica la política y bloquea lo que no permite.</li>
+<li><strong>permissive:</strong> no bloquea, solo registra.</li>
+<li><strong>disabled:</strong> desactivado. En RHEL 9 se consigue con el parámetro del núcleo <code>selinux=0</code>, y no se recomienda.</li>
+</ul>
+<p><strong>Órdenes:</strong></p>
+<ul class="tema-lista">
+<li><code>getenforce</code> y <code>sestatus</code> muestran el modo. <code>setenforce 0</code> o <code>setenforce 1</code> lo cambia hasta el siguiente reinicio.</li>
+<li>El modo permanente (enforcing o permissive) se fija en <code>/etc/selinux/config</code>.</li>
+</ul>
+<p><strong>Diagnóstico de un bloqueo</strong> (por ejemplo, un «permission denied» con los permisos UNIX correctos):</p>
+<ul class="tema-lista">
+<li><code>ausearch -m AVC</code> busca los mensajes AVC de denegación en el registro de auditoría.</li>
+<li><strong><code>sealert -a /var/log/audit/audit.log</code></strong> analiza la causa concreta y propone la solución. Viene en el paquete <em>setroubleshoot</em>.</li>
+</ul>
+<p><strong>Corrección:</strong></p>
+<ul class="tema-lista">
+<li><code>restorecon -Rv /var/www/html</code> devuelve a los ficheros el contexto que les corresponde.</li>
+<li><code>semanage fcontext -a -t httpd_sys_content_t "/web(/.*)?"</code> define de forma persistente el contexto de una ruta. Después se aplica con <code>restorecon -Rv /web</code>.</li>
+<li><code>getsebool</code> y <code>setsebool -P nombre on</code> consultan y cambian los booleanos de la política.</li>
+</ul>
+<h2 id="13-linux-gestion-de-software" class="tema-h2">13 · Linux · Gestión de software</h2>
+<h3 class="tema-h3">Paquetes RPM (RHEL, Fedora): <code>dnf</code></h3>
+<p><code>yum</code> es el nombre anterior, y en RHEL 8/9 es un enlace a <code>dnf</code>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><code>dnf install paquete</code></td>
+<td>Instala, resolviendo las dependencias desde los repositorios</td>
+</tr>
+<tr>
+<td><code>dnf remove paquete</code></td>
+<td>Desinstala</td>
+</tr>
+<tr>
+<td><code>dnf check-update</code></td>
+<td>Lista las actualizaciones disponibles</td>
+</tr>
+<tr>
+<td><code>dnf update</code> (= <code>dnf upgrade</code>)</td>
+<td>Actualiza los paquetes instalados</td>
+</tr>
+<tr>
+<td><code>dnf search</code>, <code>dnf info</code>, <code>dnf list installed</code></td>
+<td>Buscar, ver información, listar lo instalado</td>
+</tr>
+<tr>
+<td><code>dnf history</code>, <code>dnf history undo N</code></td>
+<td>Historial de operaciones y deshacer una, si los paquetes anteriores siguen disponibles</td>
+</tr>
+<tr>
+<td><code>dnf repolist</code></td>
+<td>Repositorios activos, configurados en <code>/etc/yum.repos.d/</code></td>
+</tr>
+<tr>
+<td><code>rpm -qa</code>, <code>rpm -qi</code>, <code>rpm -ql</code>, <code>rpm -qf /ruta</code></td>
+<td>Consultas a la base de datos RPM: todos, información, ficheros de un paquete, a qué paquete pertenece un fichero</td>
+</tr>
+<tr>
+<td><code>rpm -ivh fichero.rpm</code>, <code>rpm -Uvh</code>, <code>rpm -e</code></td>
+<td>Instalar, actualizar o borrar un fichero RPM, sin resolver dependencias</td>
+</tr>
+</table></div>
+<h3 class="tema-h3">Paquetes DEB (Debian, Ubuntu): <code>apt</code></h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong><code>apt update</code></strong></td>
+<td><strong>Descarga la información de los paquetes desde todas las fuentes configuradas.</strong> No instala nada</td>
+</tr>
+<tr>
+<td><code>apt upgrade</code></td>
+<td>Instala las versiones nuevas de los paquetes instalados. Puede instalar paquetes nuevos si una dependencia lo exige, pero <strong>nunca borra</strong></td>
+</tr>
+<tr>
+<td><code>apt full-upgrade</code></td>
+<td>Igual, pero <strong>puede borrar</strong> paquetes si hace falta para actualizar el sistema. Equivale al antiguo <code>apt-get dist-upgrade</code></td>
+</tr>
+<tr>
+<td><code>apt install</code>, <code>apt remove</code>, <code>apt purge</code>, <code>apt autoremove</code></td>
+<td>Instalar; desinstalar; desinstalar con la configuración; quitar dependencias que ya no se usan</td>
+</tr>
+<tr>
+<td><code>apt search</code>, <code>apt show</code>, <code>apt list --installed</code></td>
+<td>Buscar, ver información, listar lo instalado</td>
+</tr>
+<tr>
+<td><code>dpkg -i fichero.deb</code>, <code>dpkg -l</code>, <code>dpkg -L paquete</code></td>
+<td>Instalar un fichero .deb y consultar paquetes</td>
+</tr>
+</table></div>
+<p>Las fuentes de paquetes se configuran en <code>/etc/apt/sources.list</code> y <code>/etc/apt/sources.list.d/</code>.</p>
+<h2 id="14-windows-herramientas-de-administracion" class="tema-h2">14 · Windows · Herramientas de administración</h2>
+<p><strong>Consolas gráficas</strong> (MMC, Microsoft Management Console):</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Consola</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td>Administrador del servidor (Server Manager)</td>
+<td>Roles y características en Windows Server</td>
+</tr>
+<tr>
+<td><code>compmgmt.msc</code></td>
+<td>Administración de equipos (agrupa varias de las siguientes)</td>
+</tr>
+<tr>
+<td><code>services.msc</code></td>
+<td>Servicios</td>
+</tr>
+<tr>
+<td><code>eventvwr.msc</code></td>
+<td>Visor de eventos</td>
+</tr>
+<tr>
+<td><code>lusrmgr.msc</code></td>
+<td>Usuarios y grupos locales</td>
+</tr>
+<tr>
+<td><code>diskmgmt.msc</code></td>
+<td>Administración de discos</td>
+</tr>
+<tr>
+<td><code>devmgmt.msc</code></td>
+<td>Administrador de dispositivos (controladores). En consola, <code>pnputil /enum-drivers</code> los lista y <code>pnputil /add-driver x.inf /install</code> los instala</td>
+</tr>
+<tr>
+<td><code>taskschd.msc</code></td>
+<td>Programador de tareas</td>
+</tr>
+<tr>
+<td><code>gpedit.msc</code></td>
+<td>Directiva de grupo local</td>
+</tr>
+<tr>
+<td><code>dsa.msc</code></td>
+<td><strong>Usuarios y equipos de Active Directory.</strong> Es la herramienta gráfica para gestionar cuentas y grupos del dominio desde un controlador de dominio (tema IV.4)</td>
+</tr>
+<tr>
+<td><code>regedit</code></td>
+<td>Editor del registro</td>
+</tr>
+<tr>
+<td><code>msconfig</code>, <code>msinfo32</code>, <code>perfmon</code>, <code>resmon</code>, <code>taskmgr</code></td>
+<td>Configuración del sistema, información del sistema, Monitor de rendimiento, Monitor de recursos, Administrador de tareas</td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Windows Server Core</strong> (sin escritorio) se administra con <code>sconfig</code>, PowerShell o de forma remota.</li>
+<li><strong>Windows Admin Center</strong> es la consola web de administración.</li>
+</ul>
+<h2 id="15-windows-consola-clasica-cmd" class="tema-h2">15 · Windows · Consola clásica (cmd)</h2>
+<p>Referencia: Microsoft Learn, <em>Comandos de Windows</em>.</p>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Orden</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><code>ipconfig /all</code></td>
+<td>Configuración IP completa</td>
+</tr>
+<tr>
+<td><strong><code>ipconfig /flushdns</code></strong></td>
+<td><strong>Vacía la caché de resolución DNS.</strong> <code>/displaydns</code> la muestra; <code>/release</code> y <code>/renew</code> liberan y renuevan la concesión DHCP. Funciona también desde PowerShell</td>
+</tr>
+<tr>
+<td><strong><code>route print</code></strong></td>
+<td><strong>Tabla de enrutamiento.</strong> <code>route add</code> añade una ruta; con <code>-p</code>, persistente</td>
+</tr>
+<tr>
+<td><code>netstat -ano</code></td>
+<td>Conexiones y puertos con el PID del proceso</td>
+</tr>
+<tr>
+<td><code>tracert</code>, <code>pathping</code>, <code>nslookup</code>, <code>ping</code></td>
+<td>Diagnóstico de red</td>
+</tr>
+<tr>
+<td><code>netsh</code></td>
+<td>Configuración de red y del cortafuegos (<code>netsh advfirewall</code>, tema IV.9)</td>
+</tr>
+<tr>
+<td><strong><code>net start</code></strong></td>
+<td><strong>Lista los servicios en ejecución.</strong> <code>net start servicio</code> y <code>net stop servicio</code> los arrancan y detienen</td>
+</tr>
+<tr>
+<td><strong><code>net user nombre</code></strong></td>
+<td><strong>Información de una cuenta de usuario.</strong> También la crea, la modifica o la borra: <code>net user ana Clave /add</code></td>
+</tr>
+<tr>
+<td><code>net localgroup Administradores</code></td>
+<td>Miembros de un grupo local; <code>/add</code> añade</td>
+</tr>
+<tr>
+<td><code>sc query</code>, <code>sc config servicio start= auto</code></td>
+<td>Consulta y configuración de servicios</td>
+</tr>
+<tr>
+<td><code>tasklist</code>, <code>taskkill /PID n /F</code></td>
+<td>Procesos y terminación forzada</td>
+</tr>
+<tr>
+<td><code>systeminfo</code>, <code>winver</code>, <code>hostname</code></td>
+<td>Información del sistema y de la versión</td>
+</tr>
+<tr>
+<td><code>schtasks /create …</code></td>
+<td>Tareas programadas</td>
+</tr>
+<tr>
+<td><code>gpupdate /force</code>, <code>gpresult /r</code></td>
+<td>Aplica las directivas de grupo y muestra las aplicadas (RSoP)</td>
+</tr>
+<tr>
+<td><code>shutdown /r /t 0</code></td>
+<td>Reinicio inmediato</td>
+</tr>
+<tr>
+<td><strong><code>iisreset</code></strong></td>
+<td>Reinicia los servicios de IIS (servidor web de Microsoft)</td>
+</tr>
+<tr>
+<td><code>xcopy origen destino /E /I</code></td>
+<td>Copia de directorios (heredada)</td>
+</tr>
+<tr>
+<td><strong><code>robocopy origen destino /E</code></strong></td>
+<td>Copia robusta de directorios: <code>/E</code> incluye subdirectorios vacíos, <code>/S</code> los excluye, <code>/MIR</code> hace un espejo (<strong>borra en el destino</strong> lo que no está en el origen), <code>/Z</code> usa el modo reiniciable, <code>/COPYALL</code> copia toda la información del archivo, <code>/LOG:</code> guarda un registro</td>
+</tr>
+</table></div>
+<h2 id="16-windows-powershell" class="tema-h2">16 · Windows · PowerShell</h2>
+<p><strong>Conceptos:</strong></p>
+<ul class="tema-lista">
+<li><strong>cmdlet:</strong> orden con forma <strong>Verbo-Sustantivo</strong>, como <code>Get-Service</code>.</li>
+<li><strong>Tubería</strong> (<code>|</code>): pasa <strong>objetos</strong>, no texto.</li>
+<li><strong>Ayuda:</strong> <code>Get-Help cmdlet</code> y <code>Get-Command</code>.</li>
+<li><strong>Política de ejecución de scripts:</strong> <code>Get-ExecutionPolicy</code> y <code>Set-ExecutionPolicy RemoteSigned</code>.</li>
+<li><strong>Variables:</strong> empiezan por <code>$</code>. <code>$_</code> es el objeto actual de la tubería.</li>
+</ul>
+<p><strong>Filtrar y elegir propiedades:</strong></p>
+<ul class="tema-lista">
+<li><code>Where-Object { $_.Status -eq "Running" }</code> filtra; los operadores son <code>-eq</code>, <code>-ne</code>, <code>-like</code>, <code>-gt</code>, etc.</li>
+<li><code>Select-Object Name</code> elige propiedades.</li>
+<li><code>Sort-Object</code> ordena y <code>Format-Table</code> presenta en tabla.</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Cmdlet</th>
+<th>Uso</th>
+</tr>
+<tr>
+<td><strong><code>Get-Service | Where-Object {$_.Status -eq "Running"} | Select-Object Name</code></strong></td>
+<td>Nombres de los servicios <strong>en ejecución</strong>. Los estados de un servicio son <em>Running</em>, <em>Stopped</em> y <em>Paused</em>, entre otros; «Enabled» o «Active» no son estados</td>
+</tr>
+<tr>
+<td><code>Start-Service</code>, <code>Stop-Service</code>, <code>Restart-Service</code>, <code>Set-Service -StartupType Automatic</code></td>
+<td>Gestión de servicios</td>
+</tr>
+<tr>
+<td><code>Get-Process</code>, <code>Stop-Process -Id n</code></td>
+<td>Procesos</td>
+</tr>
+<tr>
+<td><strong><code>Copy-Item -Path "C:\DirectorioA\*" -Destination "C:\DirectorioB" -Recurse</code></strong></td>
+<td>Copia recursiva. El parámetro es <code>-Recurse</code>, no <code>-Recursive</code>, y no existe <code>Copy-Path</code></td>
+</tr>
+<tr>
+<td><code>Move-Item</code>, <code>Remove-Item</code>, <code>New-Item -ItemType Directory</code>, <code>Get-ChildItem</code></td>
+<td>Mover, borrar, crear y listar (<code>ls</code>/<code>dir</code> son alias de <code>Get-ChildItem</code>)</td>
+</tr>
+<tr>
+<td><code>Get-LocalUser</code>, <code>New-LocalUser</code>, <code>Add-LocalGroupMember</code></td>
+<td>Usuarios y grupos locales</td>
+</tr>
+<tr>
+<td><code>Get-WindowsFeature</code>, <strong><code>Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools</code></strong></td>
+<td>Ver e <strong>instalar roles y características</strong> en Windows Server. Este ejemplo instala el rol de Servicios de dominio de Active Directory. Después, <code>Install-ADDSForest</code> o <code>Install-ADDSDomainController</code> promueven el servidor a controlador de dominio (tema IV.4)</td>
+</tr>
+<tr>
+<td><code>Get-NetIPAddress</code>, <code>Get-NetRoute</code>, <code>Test-NetConnection host -Port 443</code></td>
+<td>Red y comprobación de puertos</td>
+</tr>
+<tr>
+<td><code>Get-WinEvent</code></td>
+<td>Registros de eventos. <code>Get-EventLog</code> es el antiguo y no está en PowerShell 7</td>
+</tr>
+<tr>
+<td><code>Get-HotFix</code></td>
+<td>Revisiones (KB) instaladas; no es un inventario completo de actualizaciones</td>
+</tr>
+<tr>
+<td><code>Restart-Computer</code>, <code>Stop-Computer</code></td>
+<td>Reiniciar y apagar</td>
+</tr>
+<tr>
+<td><code>Enter-PSSession</code>, <code>Invoke-Command</code></td>
+<td>Administración remota (WinRM)</td>
+</tr>
+</table></div>
+<h2 id="17-windows-servicios-eventos-y-sistemas-de-ficheros" class="tema-h2">17 · Windows · Servicios, eventos y sistemas de ficheros</h2>
+<p><strong>Servicios:</strong></p>
+<ul class="tema-lista">
+<li><strong>Tipos de inicio:</strong> Automático, Automático (inicio retrasado), Manual y Deshabilitado.</li>
+<li><strong>Cuentas con las que se ejecutan:</strong> LocalSystem, LocalService, NetworkService o una cuenta de servicio.</li>
+</ul>
+<p><strong>Visor de eventos:</strong></p>
+<ul class="tema-lista">
+<li><strong>Registros de Windows:</strong> <em>Aplicación</em>, <em>Seguridad</em> (auditoría de inicios de sesión y accesos), <em>Instalación</em>, <em>Sistema</em> y <em>Eventos reenviados</em>.</li>
+<li>Además están los registros de aplicaciones y servicios.</li>
+<li><strong>Niveles:</strong> Crítico, Error, Advertencia, Información; en Seguridad, Auditoría correcta y Auditoría con errores.</li>
+</ul>
+<p><strong>Sistemas de ficheros:</strong></p>
+<ul class="tema-lista">
+<li><strong>NTFS:</strong> el habitual de Windows. Tiene permisos (ACL), cifrado (EFS), compresión, cuotas y registro por diario.</li>
+<li><strong>ReFS:</strong> sistema resiliente para servidores y grandes volúmenes.</li>
+<li><strong>FAT32:</strong> Windows solo permitía formatear volúmenes de hasta <strong>32 GB</strong>, que es la cifra que han usado los exámenes. Desde la actualización KB5083631 (30-4-2026), Windows 11 llega a 2 TB por línea de órdenes. Cada fichero puede tener como máximo 4 GB (menos 1 byte).</li>
+<li><strong>exFAT:</strong> pensado para soportes extraíbles grandes. Windows y macOS lo leen y escriben <strong>de forma nativa</strong>, así que es el formato común para un volumen de más de 32 GB. En cambio, <strong>APFS</strong> y <strong>HFS+</strong> son de Apple, y <strong>ReFS</strong> es de Windows.</li>
+</ul>
+<p><strong>Operaciones con discos:</strong></p>
+<ul class="tema-lista">
+<li><code>diskpart</code> y <code>diskmgmt.msc</code>: particiones y volúmenes.</li>
+<li><code>format</code>: formatear un volumen.</li>
+</ul>
+<h2 id="18-actualizacion-del-sistema-operativo" class="tema-h2">18 · Actualización del sistema operativo</h2>
+<p><strong>Tipos de actualización:</strong></p>
+<ul class="tema-lista">
+<li><strong>Seguridad:</strong> corrigen vulnerabilidades. Sus identificadores son los <strong>CVE</strong>.</li>
+<li><strong>Corrección de errores.</strong></li>
+<li><strong>Funcionalidad o versión.</strong></li>
+<li><strong>Controladores y firmware.</strong></li>
+</ul>
+<p><strong>Linux:</strong></p>
+<ul class="tema-lista">
+<li>RHEL: <code>dnf check-update</code> y <code>dnf update</code>. Se puede limitar a las de seguridad con <code>dnf update --security</code>.</li>
+<li>Debian/Ubuntu: <code>apt update</code> y después <code>apt upgrade</code> o <code>apt full-upgrade</code>.</li>
+<li><strong>Núcleo:</strong>
+<ul class="tema-lista">
+<li>Un núcleo nuevo se instala junto al anterior, de modo que el antiguo queda disponible en GRUB por si falla.</li>
+<li>Hace falta <strong>reiniciar</strong> para usar el nuevo.</li>
+<li><code>uname -r</code> muestra el núcleo en uso.</li>
+<li>Ante una vulnerabilidad del núcleo, se compara la versión exacta del paquete con el aviso <strong>de la distribución</strong>: las correcciones se suelen incorporar a versiones antiguas (<em>backport</em>).</li>
+</ul></li>
+<li><strong>Actualizaciones automáticas:</strong> <code>dnf-automatic</code> en RHEL y <code>unattended-upgrades</code> en Debian/Ubuntu.</li>
+</ul>
+<p><strong>Windows:</strong></p>
+<ul class="tema-lista">
+<li><strong>Windows Update:</strong> actualizaciones <strong>acumulativas</strong> mensuales. Microsoft publica las de seguridad el <strong>segundo martes de cada mes</strong>, el llamado <em>Patch Tuesday</em> o «martes de actualizaciones».</li>
+<li><strong>WSUS</strong> (Windows Server Update Services): servidor local en el que el administrador aprueba las actualizaciones y desde el que se distribuyen a los equipos de la organización. Los clientes se configuran por directiva de grupo. Microsoft ya no lo desarrolla, pero sigue disponible y con soporte.</li>
+<li><strong>Software:</strong> <code>winget</code> es el gestor de paquetes de Windows.</li>
+<li><strong>Desinstalar una actualización que da problemas:</strong> Configuración, en el historial de actualizaciones, o WinRE.</li>
+</ul>
+<p><strong>Buenas prácticas:</strong></p>
+<ul class="tema-lista">
+<li>Inventario de sistemas y versiones.</li>
+<li>Pruebas en un entorno de preproducción antes de producción.</li>
+<li>Ventanas de mantenimiento.</li>
+<li>Copia de seguridad o instantánea antes de actualizar.</li>
+<li>Plan de vuelta atrás.</li>
+<li>Registro de cambios.</li>
+<li>Seguir el ciclo de vida del fabricante: no mantener sistemas fuera de soporte. Windows 10 lo terminó el 14-10-2025, salvo las ediciones LTSC y las actualizaciones de pago (ESU).</li>
+<li>El ENS exige mantener los sistemas actualizados (tema I.8).</li>
+</ul>
+<h2 id="19-mantenimiento" class="tema-h2">19 · Mantenimiento</h2>
+<p><strong>Supervisión del rendimiento:</strong></p>
+<ul class="tema-lista">
+<li><strong>Linux:</strong>
+<ul class="tema-lista">
+<li><code>top</code> y <code>htop</code>.</li>
+<li><code>free -h</code> (memoria).</li>
+<li><code>vmstat</code> e <code>iostat</code> (CPU y disco).</li>
+<li><code>df -h</code> y <code>du</code> (espacio).</li>
+<li><code>uptime</code> (carga media).</li>
+</ul></li>
+<li><strong>Windows:</strong>
+<ul class="tema-lista">
+<li>Administrador de tareas.</li>
+<li>Monitor de recursos (<code>resmon</code>).</li>
+<li>Monitor de rendimiento (<code>perfmon</code>), con contadores y conjuntos de recopiladores.</li>
+</ul></li>
+</ul>
+<p><strong>Limpieza y espacio:</strong></p>
+<ul class="tema-lista">
+<li>Rotación de registros (<code>logrotate</code>).</li>
+<li>Limpiar la caché de paquetes: <code>dnf clean all</code> y <code>apt clean</code>.</li>
+<li>Liberador de espacio y Sensor de almacenamiento en Windows.</li>
+</ul>
+<p><strong>Optimizar discos en Windows:</strong></p>
+<ul class="tema-lista">
+<li><code>defrag C: /O</code> u <code>Optimize-Volume</code>.</li>
+<li>En los SSD, la optimización se basa en TRIM; no conviene desfragmentarlos a mano. <code>/O</code> elige lo adecuado para cada disco.</li>
+</ul>
+<p><strong>Revisión periódica:</strong></p>
+<ul class="tema-lista">
+<li>Registros y alertas.</li>
+<li>Estado de las copias.</li>
+<li>Cuentas sin uso.</li>
+<li>Espacio libre.</li>
+<li>Certificados próximos a caducar.</li>
+</ul>
+<p><strong>Monitorización centralizada</strong> de servidores y servicios (Nagios, Checkmk, Zabbix): se trata en el tema IV.4.</p>
+<h2 id="20-reparacion-del-sistema-operativo" class="tema-h2">20 · Reparación del sistema operativo</h2>
+<h3 class="tema-h3">Linux</h3>
+<ul class="tema-lista">
+<li><strong>Modos de arranque para reparar:</strong> desde GRUB se arranca con el target <code>rescue</code> o <code>emergency</code> (se añade <code>systemd.unit=rescue.target</code> a la línea del núcleo), o con el soporte de instalación en modo rescate.</li>
+<li><strong>Sistema de ficheros dañado:</strong> se desmonta y se usa <code>fsck -y</code> (ext) o <code>xfs_repair</code> (XFS).</li>
+<li><strong>Arranque dañado:</strong> se regenera GRUB (<code>grub2-mkconfig -o …</code> / <code>update-grub</code>), se reinstala o se regenera el initramfs (<code>dracut -f</code> en RHEL). Para reinstalar GRUB en RHEL: con BIOS, <code>grub2-install /dev/sda</code>; con UEFI, <code>dnf reinstall grub2-efi-x64 shim</code>.</li>
+<li><strong>Paquetes dañados:</strong>
+<ul class="tema-lista">
+<li>RHEL: <code>dnf reinstall paquete</code> reinstala y <code>rpm -V paquete</code> comprueba los ficheros del paquete.</li>
+<li>Debian: <code>apt --fix-broken install</code> (<code>apt -f install</code>) y <code>dpkg --configure -a</code>.</li>
+</ul></li>
+<li><strong>Contraseña de root olvidada:</strong> se interrumpe el arranque, se remonta la raíz en lectura y escritura, se usa <code>passwd</code> y, con SELinux, se fuerza el reetiquetado. Es un procedimiento documentado por Red Hat.</li>
+</ul>
+<h3 class="tema-h3">Windows</h3>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Herramienta</th>
+<th>Qué hace</th>
+</tr>
+<tr>
+<td><strong><code>sfc /scannow</code></strong></td>
+<td><strong>Examina todos los archivos protegidos del sistema y repara los dañados</strong> con una copia en caché. <code>sfc /verifyonly</code> solo comprueba</td>
+</tr>
+<tr>
+<td><strong><code>DISM /Online /Cleanup-Image /CheckHealth</code></strong></td>
+<td>Informa de si la imagen de Windows está dañada y es reparable (rápido)</td>
+</tr>
+<tr>
+<td><code>DISM /Online /Cleanup-Image /ScanHealth</code></td>
+<td>Análisis más completo de la imagen</td>
+</tr>
+<tr>
+<td><strong><code>DISM /Online /Cleanup-Image /RestoreHealth</code></strong></td>
+<td><strong>Repara la imagen</strong> de Windows. Admite <code>/Source:</code> para indicar el origen de reparación</td>
+</tr>
+<tr>
+<td><code>chkdsk C: /f</code></td>
+<td>Comprueba el disco y <strong>corrige los errores</strong> del sistema de ficheros. <code>/r</code> además localiza los sectores defectuosos y recupera la información legible. Si el volumen está en uso, se programa para el siguiente arranque</td>
+</tr>
+<tr>
+<td><code>bootrec /fixmbr</code>, <code>/fixboot</code>, <code>/scanos</code>, <code>/rebuildbcd</code></td>
+<td>Reparación del arranque desde WinRE: escribe el MBR, escribe el sector de arranque, busca instalaciones y reconstruye el BCD</td>
+</tr>
+<tr>
+<td><code>bcdedit /enum</code></td>
+<td>Muestra el almacén BCD</td>
+</tr>
+<tr>
+<td><code>bcdboot C:\Windows</code></td>
+<td>Vuelve a crear los archivos de arranque y el BCD. Es la opción habitual para reparar el arranque UEFI</td>
+</tr>
+<tr>
+<td>Reparación de inicio (WinRE)</td>
+<td>Diagnóstico y reparación automática del arranque</td>
+</tr>
+<tr>
+<td>Restaurar sistema (<code>rstrui</code>)</td>
+<td>Vuelve a un punto de restauración. Afecta al sistema y a los programas, no a los documentos</td>
+</tr>
+<tr>
+<td>Modo seguro</td>
+<td>Arranque con lo mínimo, para aislar un controlador o un programa</td>
+</tr>
+<tr>
+<td>Restablecer este PC</td>
+<td>Reinstala Windows, conservando o no los archivos</td>
+</tr>
+</table></div>
+<p><strong>Orden recomendado por Microsoft ante archivos de sistema dañados:</strong> primero DISM con <code>/RestoreHealth</code>, para reparar el almacén de componentes, y después <code>sfc /scannow</code>.</p>
+  </div>
+</article>

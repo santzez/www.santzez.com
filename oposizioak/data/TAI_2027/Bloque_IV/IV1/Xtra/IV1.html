@@ -1,0 +1,350 @@
+<article class="tema-articulo">
+  <header class="tema-cabecera">
+    <div class="tema-cabecera__id">IV.1</div>
+    <h1 class="tema-cabecera__titulo">Administración del sistema operativo</h1>
+    <div class="tema-cabecera__meta">Xtra · TAI 2027 · Técnico/a Auxiliar de Informática (AGE) · Ingreso libre · Anexo V de la convocatoria (BOE-A-2026-24839)</div>
+  </header>
+
+  <nav class="tema-indice" aria-label="Índice del tema"><div class="tema-indice__titulo">Contenido</div><ol class="tema-indice__lista">
+<li><a href="#1-esquema-del-tema">1. Esquema del tema</a></li>
+<li><a href="#2-cifras-y-datos-exactos">2. Cifras y datos exactos</a></li>
+<li><a href="#3-anclas-de-memoria">3. Anclas de memoria</a></li>
+<li><a href="#4-no-confundir">4. No confundir</a></li>
+<li><a href="#5-trampas-tipicas-de-examen">5. Trampas típicas de examen</a></li>
+<li><a href="#6-resumen-en-10-lineas">6. Resumen en 10 líneas</a></li>
+</ol></nav>
+
+  <div class="tema-cuerpo">
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th><strong>📌 Qué entra</strong><br><strong>IV.1 · Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.</strong> Es el tema más práctico del bloque IV y <strong>el que más pesa en el supuesto II+IV</strong>: en los exámenes de 2019 a 2025 salen de media <strong>4,2 preguntas de 20</strong> en el supuesto y unas 2 en la primera parte [Estimación, a partir de las plantillas oficiales]. Casi todo son <strong>comandos</strong>: Linux (RHEL y Debian/Ubuntu) y Windows (cmd y PowerShell). Los apuntes son de elaboración propia y están contrastados con las páginas de manual, la documentación de Red Hat y Microsoft Learn. Aquí se cita por apartado de los apuntes.</th>
+</tr>
+</table></div>
+<h2 id="1-esquema-del-tema" class="tema-h2">1. Esquema del tema</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Apartado</th>
+<th>Contenido</th>
+<th>Idea clave</th>
+</tr>
+<tr>
+<td>1 · Conceptos</td>
+<td>Software de base, funciones del SO, núcleo</td>
+<td>El núcleo <strong>no</strong> es el núcleo del procesador</td>
+</tr>
+<tr>
+<td>2 · Arranque</td>
+<td>BIOS/UEFI, GRUB, systemd, targets, BCD, WinRE</td>
+<td><code>init</code>/systemd es el PID 1, el arranque <strong>del sistema</strong></td>
+</tr>
+<tr>
+<td>3 · Linux · estructura</td>
+<td>FHS, identificar el sistema, órdenes básicas</td>
+<td><code>uname -r</code> = versión del núcleo; <code>/etc</code> = configuración</td>
+</tr>
+<tr>
+<td>4 · Usuarios</td>
+<td>passwd, shadow, group, useradd, sudo</td>
+<td>root = UID 0; <code>usermod -aG</code> <strong>añade</strong></td>
+</tr>
+<tr>
+<td>5 · Permisos</td>
+<td>rwx, octal, simbólico, especiales, ACL</td>
+<td><code>chmod u+x</code> = solo el propietario</td>
+</tr>
+<tr>
+<td>6 · Procesos</td>
+<td>ps, top, kill, nice</td>
+<td>SIGTERM (15) por defecto; SIGKILL (9) forzado</td>
+</tr>
+<tr>
+<td>7 · systemd</td>
+<td>start, enable, status, mask</td>
+<td><code>enable</code> = en el arranque; <code>start</code> = ahora</td>
+</tr>
+<tr>
+<td>8 · Registros</td>
+<td>journalctl, /var/log, logrotate, auditd</td>
+<td><code>journalctl -u nginx -n 50</code></td>
+</tr>
+<tr>
+<td>9 · Tareas</td>
+<td>cron, at, timers</td>
+<td>min · hora · día · mes · día-semana</td>
+</tr>
+<tr>
+<td>10 · Discos</td>
+<td>lsblk, df, fstab, fsck, LVM</td>
+<td>XFS crece pero no se reduce; <code>fsck -y</code> desmontado</td>
+</tr>
+<tr>
+<td>11 · Red</td>
+<td>ip, ss, nmcli, nc</td>
+<td><code>ip route show</code>; <code>ss -ltn</code></td>
+</tr>
+<tr>
+<td>12 · SELinux</td>
+<td>Modos, contextos, diagnóstico</td>
+<td><code>sealert</code> explica el bloqueo</td>
+</tr>
+<tr>
+<td>13 · Software</td>
+<td>dnf/rpm, apt/dpkg</td>
+<td><code>apt update</code> = descarga la información, no instala</td>
+</tr>
+<tr>
+<td>14-17 · Windows</td>
+<td>Consolas, cmd, PowerShell, servicios, NTFS/exFAT</td>
+<td><code>ipconfig /flushdns</code>, <code>route print</code>, <code>net start</code></td>
+</tr>
+<tr>
+<td>18 · Actualización</td>
+<td>Tipos, Linux, Windows Update, WSUS</td>
+<td>Probar, copiar, ventana de mantenimiento, vuelta atrás</td>
+</tr>
+<tr>
+<td>19 · Mantenimiento</td>
+<td>Rendimiento, espacio, revisión periódica</td>
+<td><code>perfmon</code>, <code>resmon</code>, <code>vmstat</code></td>
+</tr>
+<tr>
+<td>20 · Reparación</td>
+<td>Rescate, fsck, GRUB, sfc, DISM, chkdsk, bootrec</td>
+<td>Primero DISM <code>/RestoreHealth</code>, después <code>sfc /scannow</code></td>
+</tr>
+</table></div>
+<h2 id="2-cifras-y-datos-exactos" class="tema-h2">2. Cifras y datos exactos</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Dato</th>
+<th>Regla</th>
+<th>Dónde</th>
+</tr>
+<tr>
+<td><strong>UID 0</strong></td>
+<td>root, el administrador</td>
+<td>4 · Usuarios</td>
+</tr>
+<tr>
+<td><strong>1000</strong></td>
+<td>Primer UID de usuario normal en RHEL</td>
+<td>4 · Usuarios</td>
+</tr>
+<tr>
+<td><strong>7 campos</strong></td>
+<td><code>/etc/passwd</code> (nombre:x:UID:GID:comentario:home:shell)</td>
+<td>4 · Usuarios</td>
+</tr>
+<tr>
+<td><strong>6 campos</strong></td>
+<td><code>/etc/fstab</code></td>
+<td>10 · Discos</td>
+</tr>
+<tr>
+<td><strong>r 4 · w 2 · x 1</strong></td>
+<td>Valores de los permisos</td>
+<td>5 · Permisos</td>
+</tr>
+<tr>
+<td><strong>755 / 644 / 640 / 600</strong></td>
+<td>rwxr-xr-x / rw-r--r-- / rw-r----- / rw-------</td>
+<td>5 · Permisos</td>
+</tr>
+<tr>
+<td><strong>umask 022</strong></td>
+<td>Ficheros 644, directorios 755</td>
+<td>5 · Permisos</td>
+</tr>
+<tr>
+<td><strong>SUID 4 · SGID 2 · sticky 1</strong></td>
+<td>Cuarto dígito delante: <code>chmod 4755</code>, <code>1777</code></td>
+<td>5 · Permisos</td>
+</tr>
+<tr>
+<td><strong>SIGHUP 1 · SIGINT 2 · SIGKILL 9 · SIGTERM 15</strong></td>
+<td>Señales</td>
+<td>6 · Procesos</td>
+</tr>
+<tr>
+<td><strong>−20 a 19</strong></td>
+<td>Valores <em>nice</em>; menor = más prioridad</td>
+<td>6 · Procesos</td>
+</tr>
+<tr>
+<td><strong>5 campos</strong></td>
+<td>Tiempo en cron; día de la semana 0-7 (0 y 7 = domingo)</td>
+<td>9 · Tareas</td>
+</tr>
+<tr>
+<td><strong>4 primarias / 2 TiB</strong></td>
+<td>Límites de MBR</td>
+<td>2 · Arranque</td>
+</tr>
+<tr>
+<td><strong>32 GB</strong></td>
+<td>Límite clásico de Windows para formatear en FAT32; Windows 11 actualizado (KB5083631, 2026) llega a 2 TB por línea de órdenes</td>
+<td>17 · Windows</td>
+</tr>
+<tr>
+<td><strong>4 GB</strong></td>
+<td>Tamaño máximo de un fichero en FAT32</td>
+<td>17 · Windows</td>
+</tr>
+<tr>
+<td><strong>2.º martes de cada mes</strong></td>
+<td>Actualizaciones de seguridad de Microsoft (<em>Patch Tuesday</em>)</td>
+<td>18 · Actualización</td>
+</tr>
+</table></div>
+<h2 id="3-anclas-de-memoria" class="tema-h2">3. Anclas de memoria</h2>
+<ul class="tema-lista">
+<li><strong>cron, «Mi Hora Dice Mes Semana»:</strong> <strong>mi</strong>nuto · <strong>ho</strong>ra · <strong>dí</strong>a del mes · <strong>mes</strong> · día de la <strong>semana</strong>. <code>0 5 8 11 *</code> = 05:00 del 8 de noviembre.</li>
+<li><strong>systemd en dos tiempos:</strong> <code>start</code> = <strong>ahora</strong> · <code>enable</code> = <strong>en cada arranque</strong> · <code>enable --now</code> = las dos cosas · <code>mask</code> = nunca.</li>
+<li><strong><code>ss -ltn</code>:</strong> <strong>l</strong>isten · <strong>t</strong>cp · <strong>n</strong>umérico (añade <code>u</code> para UDP y <code>p</code> para el proceso).</li>
+<li><strong>apt, de menos a más:</strong> <code>update</code> (solo la lista) → <code>upgrade</code> (actualiza, nunca borra) → <code>full-upgrade</code> (puede borrar).</li>
+<li><strong>Ruta y DNS, por sistema:</strong></li>
+</ul>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>Para…</th>
+<th>Linux</th>
+<th>Windows</th>
+</tr>
+<tr>
+<td>Tabla de rutas</td>
+<td><code>ip route show</code></td>
+<td><code>route print</code></td>
+</tr>
+<tr>
+<td>Puertos en escucha</td>
+<td><code>ss -ltn</code></td>
+<td><code>netstat -ano</code></td>
+</tr>
+<tr>
+<td>Vaciar la caché DNS</td>
+<td><code>resolvectl flush-caches</code> (con systemd-resolved)</td>
+<td><code>ipconfig /flushdns</code></td>
+</tr>
+<tr>
+<td>Servicios en marcha</td>
+<td><code>systemctl list-units --type=service --state=running</code></td>
+<td><code>net start</code> / <code>Get-Service | Where-Object Status -eq Running</code></td>
+</tr>
+<tr>
+<td>Información de un usuario</td>
+<td><code>id ana</code></td>
+<td><code>net user ana</code></td>
+</tr>
+<tr>
+<td>Versión del sistema</td>
+<td><code>cat /etc/os-release</code>, <code>uname -r</code></td>
+<td><code>winver</code>, <code>systeminfo</code></td>
+</tr>
+</table></div>
+<ul class="tema-lista">
+<li><strong>Reparar Windows, según el fallo:</strong> archivos del sistema, primero la imagen (<code>DISM /RestoreHealth</code>) y después <code>sfc /scannow</code> · disco, <code>chkdsk /f</code> · arranque, <code>bootrec</code> o <code>bcdboot</code>.</li>
+<li><strong>PowerShell = Verbo-Sustantivo</strong> y parámetros enteros: <code>-Recurse</code>, <code>-Path</code>, <code>-Destination</code>. No existen <code>Copy-Path</code> ni <code>-Recursive</code>.</li>
+</ul>
+<h2 id="4-no-confundir" class="tema-h2">4. No confundir</h2>
+<div class="tabla-wrap"><table class="tabla-tema">
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+<tr>
+<td><code>uname -r</code>: versión del núcleo</td>
+<td><code>uname -o</code>: nombre del sistema operativo</td>
+</tr>
+<tr>
+<td><code>hostname</code>: nombre configurado, normalmente el corto</td>
+<td><code>hostname -f</code>: FQDN</td>
+</tr>
+<tr>
+<td><code>chmod u+x</code>: solo el propietario</td>
+<td><code>chmod a+x</code>: todos (<code>chmod +x</code>, también, salvo lo que quite la umask)</td>
+</tr>
+<tr>
+<td><code>usermod -aG grupo</code>: añade</td>
+<td><code>usermod -G grupo</code>: sustituye los grupos secundarios</td>
+</tr>
+<tr>
+<td><code>systemctl restart</code>: para y arranca</td>
+<td><code>systemctl reload</code>: relee la configuración sin parar</td>
+</tr>
+<tr>
+<td><code>kill</code> (SIGTERM): termina de forma ordenada</td>
+<td><code>kill -9</code> (SIGKILL): fuerza</td>
+</tr>
+<tr>
+<td><code>fsck</code> (<code>e2fsck</code>): ext2/3/4</td>
+<td><code>xfs_repair</code>: XFS</td>
+</tr>
+<tr>
+<td><code>lvextend -r</code>: amplía también el sistema de ficheros</td>
+<td>Sin <code>-r</code>: hay que usar <code>xfs_growfs</code> o <code>resize2fs</code></td>
+</tr>
+<tr>
+<td><code>journalctl -n 50</code>: últimas 50 líneas</td>
+<td><code>journalctl -f</code>: en tiempo real</td>
+</tr>
+<tr>
+<td><code>tail -f</code>: sigue el fichero</td>
+<td><code>tail -n 50</code>: últimas 50 líneas</td>
+</tr>
+<tr>
+<td>SELinux <strong>enforcing</strong>: bloquea</td>
+<td><strong>permissive</strong>: solo registra</td>
+</tr>
+<tr>
+<td><code>sealert</code>: analiza la causa</td>
+<td><code>restorecon</code>: corrige el contexto</td>
+</tr>
+<tr>
+<td><code>robocopy /E</code>: incluye subdirectorios vacíos</td>
+<td><code>/S</code>: los excluye · <code>/MIR</code>: espejo, <strong>borra</strong> en el destino</td>
+</tr>
+<tr>
+<td><code>sfc /scannow</code>: repara archivos del sistema</td>
+<td><code>sfc /verifyonly</code>: solo comprueba</td>
+</tr>
+<tr>
+<td><code>chkdsk /f</code>: corrige errores</td>
+<td><code>chkdsk /r</code>: además sectores defectuosos</td>
+</tr>
+<tr>
+<td><code>Install-WindowsFeature AD-Domain-Services</code>: instala el rol</td>
+<td><code>Install-ADDSForest</code>: promueve a controlador de un bosque nuevo</td>
+</tr>
+<tr>
+<td>exFAT: Windows y macOS, nativo</td>
+<td>APFS y HFS+: Apple · ReFS y NTFS: Windows</td>
+</tr>
+<tr>
+<td>Proceso: espacio de memoria propio</td>
+<td>Hilo: comparte la memoria del proceso</td>
+</tr>
+</table></div>
+<h2 id="5-trampas-tipicas-de-examen" class="tema-h2">5. Trampas típicas de examen</h2>
+<ul class="tema-lista">
+<li><strong>Órdenes inventadas o del otro sistema:</strong> <code>ifconfig /flushdns</code>, <code>ipconfig /cleardns</code>, <code>Copy-Path</code>, <code>systemctl autostart</code>, <code>md</code> en Linux, <code>route print</code> en RHEL. Todas son opciones falsas que han salido.</li>
+<li><strong>El nombre exacto del servicio:</strong> <code>systemctl restart tomcat9</code>, no <code>tomcat</code>, si el paquete instala la unidad <code>tomcat9</code>.</li>
+<li><strong>Estados de servicio en PowerShell:</strong> «Running», no «Enabled», «Active» ni «Started».</li>
+<li><strong>Opciones parecidas:</strong> <code>tail -f</code> y no <code>tail -w</code>; <code>fsck -y</code> y no <code>fsck -m</code>; <code>ss -ltn</code> y no <code>route -n</code>.</li>
+<li><strong>Definiciones con una palabra cambiada:</strong> el núcleo «del procesador», <code>init</code> como «arranque de un usuario».</li>
+<li><strong>Orden de los campos de cron:</strong> se suele dar la fecha con los campos de hora y minuto intercambiados.</li>
+</ul>
+<h2 id="6-resumen-en-10-lineas" class="tema-h2">6. Resumen en 10 líneas</h2>
+<ol class="tema-lista">
+<li>El SO gestiona procesos, memoria, ficheros, E/S y seguridad; el núcleo corre en modo privilegiado.</li>
+<li>Arranque de Linux: firmware → GRUB → núcleo → PID 1 (systemd) → servicios. De Windows: firmware → Administrador de arranque (BCD) → winload → núcleo.</li>
+<li>En Linux, la configuración vive en <code>/etc</code> y los registros en <code>/var/log</code> y en el journal.</li>
+<li>Permisos rwx en octal (4-2-1) o simbólicos (u, g, o, a); especiales SUID, SGID y sticky.</li>
+<li>systemd: <code>start</code>/<code>stop</code>/<code>restart</code>/<code>status</code> ahora, <code>enable</code>/<code>disable</code> en el arranque.</li>
+<li>Registros: <code>journalctl -u servicio -n N</code>, <code>-f</code>, <code>-b</code>, <code>-p err</code>; auditoría con auditd.</li>
+<li>Discos: <code>lsblk</code>, <code>df -h</code>, <code>/etc/fstab</code>, LVM (PV → VG → LV), <code>fsck -y</code> desmontado.</li>
+<li>Software: <code>dnf</code> en RHEL; en Debian, <code>apt update</code> y luego <code>upgrade</code> o <code>full-upgrade</code>.</li>
+<li>Windows: <code>ipconfig</code>, <code>route print</code>, <code>net start</code>, <code>net user</code>, PowerShell Verbo-Sustantivo.</li>
+<li>Reparar Windows: DISM <code>/RestoreHealth</code>, <code>sfc /scannow</code>, <code>chkdsk /f</code>, <code>bootrec</code> y WinRE.</li>
+</ol>
+  </div>
+</article>
