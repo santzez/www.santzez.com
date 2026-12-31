@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "Host (anfitrión) = equipo físico; guest (invitado) = cada SO virtualizado; máquina virtual = el «ordenador» definido por software sobre el que se instala cada guest.",
+      "mnemotecnico": "🧠 Host: el anfitrión de carne y hueso.",
       "origen": "T10 §1",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -55,6 +56,7 @@
         }
       ],
       "razonamiento": "El hipervisor (también llamado VMM, Virtual Machine Monitor) es la capa responsable de crear y gestionar las máquinas virtuales, repartir los recursos del host y aislar unas VM de otras.",
+      "mnemotecnico": "🧠 Hipervisor: el casero que reparte la máquina.",
       "origen": "T10 §2",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -83,6 +85,7 @@
         }
       ],
       "razonamiento": "El tipo 1 (bare-metal o nativo) se sitúa directamente sobre el hardware y actúa como capa base del sistema: ofrece mejor rendimiento y es el modelo habitual en servidores y producción.",
+      "mnemotecnico": "🧠 Tipo 1: primero sobre el metal.",
       "origen": "T10 §2",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -111,6 +114,7 @@
         }
       ],
       "razonamiento": "VirtualBox, VMware Workstation/Fusion y Parallels Desktop son de tipo 2: se instalan como una aplicación más sobre un SO existente. ESXi, Xen y Hyper-V son de tipo 1; KVM se suele clasificar como tal por funcionar en el núcleo, y Proxmox VE es una plataforma que lo integra.",
+      "mnemotecnico": "🧠 VirtualBox: una aplicación más, tipo 2.",
       "origen": "T10 §2",
       "dificultad": "Media",
       "tipo": "Clasificación",
@@ -139,6 +143,7 @@
         }
       ],
       "razonamiento": "Es el caso especial más preguntado: aunque se active desde Windows, al habilitar Hyper-V el hipervisor se coloca bajo el sistema operativo, que pasa a ser una VM privilegiada (partición raíz). Técnicamente es tipo 1.",
+      "mnemotecnico": "🧠 Con Hyper-V, Windows sube un piso y se vuelve VM.",
       "origen": "T10 §2",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
@@ -167,6 +172,7 @@
         }
       ],
       "razonamiento": "KVM (Kernel-based Virtual Machine) es un módulo del núcleo Linux, que suele usarse con QEMU y gestionarse mediante plataformas como Proxmox VE. ESXi es de VMware y Hyper-V, de Microsoft.",
+      "mnemotecnico": "🧠 KVM: K de Kernel.",
       "origen": "T10 §2",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -195,6 +201,7 @@
         }
       ],
       "razonamiento": "El tipo 1 evita la capa intermedia del SO anfitrión, lo que suele darle mejor rendimiento: es el modelo de servidores y producción. El tipo 2 es más cómodo de desplegar y se reserva para escritorio, pruebas y desarrollo.",
+      "mnemotecnico": "🧠 Producción: tipo 1, sin capa de más.",
       "origen": "T10 §2",
       "dificultad": "Fácil",
       "tipo": "Relación",
@@ -223,6 +230,7 @@
         }
       ],
       "razonamiento": "En la virtualización completa el invitado no necesita modificaciones (aunque puede detectar que está virtualizado e instalar herramientas o drivers paravirtualizados); se apoya en extensiones de hardware (Intel VT-x, AMD-V). Usar interfaces específicas es paravirtualización.",
+      "mnemotecnico": "🧠 Completa: el invitado no se entera.",
       "origen": "T10 §3",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -251,6 +259,7 @@
         }
       ],
       "razonamiento": "La paravirtualización sustituye parte de la simulación de hardware por llamadas directas al hipervisor (hypercalls), lo que mejora el rendimiento a cambio de exigir un SO invitado compatible. Compartir núcleo es propio de los contenedores.",
+      "mnemotecnico": "🧠 Para: el invitado sabe y colabora.",
       "origen": "T10 §3",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -279,6 +288,7 @@
         }
       ],
       "razonamiento": "VT-x (Intel) y AMD-V (AMD) son extensiones del procesador que dan soporte hardware a la virtualización, reduciendo notablemente la sobrecarga (overhead) frente a la simulación puramente software.",
+      "mnemotecnico": "🧠 VT-x de Intel y AMD-V de AMD: ayuda desde el chip.",
       "origen": "T10 §3",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -307,6 +317,7 @@
         }
       ],
       "razonamiento": "La VM incluye un sistema operativo completo por cada instancia; el contenedor empaqueta una aplicación con sus dependencias y comparte el núcleo del host, por lo que es mucho más ligero y arranca en segundos.",
+      "mnemotecnico": "🧠 VM, casa entera; contenedor, una habitación.",
       "origen": "T10 §3",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -335,6 +346,7 @@
         }
       ],
       "razonamiento": "La VM gana en aislamiento porque cada una lleva su propio SO; el contenedor gana en ligereza y velocidad de arranque (segundos frente a minutos) al compartir núcleo. Son enfoques complementarios, no excluyentes.",
+      "mnemotecnico": "🧠 VM, más aislada; contenedor, más ligero.",
       "origen": "T10 §3",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -363,6 +375,7 @@
         }
       ],
       "razonamiento": "La consolidación de servidores es el caso de uso principal de la virtualización: mejor aprovechamiento del hardware y ahorro de espacio, energía y refrigeración en el CPD.",
+      "mnemotecnico": "🧠 Consolidar: muchos en uno.",
       "origen": "T10 §4",
       "dificultad": "Fácil",
       "tipo": "Identificación",
@@ -391,6 +404,7 @@
         }
       ],
       "razonamiento": "La migración en caliente traslada una VM en funcionamiento entre hosts con una pausa mínima, lo que permite el mantenimiento planificado del hardware. No garantiza «cero corte» en cualquier situación.",
+      "mnemotecnico": "🧠 Migrar en caliente: mudanza sin apagar la luz.",
       "origen": "T10 §4",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -419,6 +433,7 @@
         }
       ],
       "razonamiento": "El snapshot congela el estado de la VM y permite revertir con rapidez: es muy útil antes de aplicar un cambio arriesgado (una actualización, un parche). No sustituye a una copia de seguridad real (Tema 23).",
+      "mnemotecnico": "🧠 Snapshot: una foto para volver.",
       "origen": "T10 §5",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -447,6 +462,7 @@
         }
       ],
       "razonamiento": "El snapshot previo es la práctica estándar antes de un cambio arriesgado: si la actualización falla, se revierte en minutos. Debe complementarse con la copia de seguridad habitual, no sustituirla.",
+      "mnemotecnico": "🧠 Antes de arriesgar, foto.",
       "origen": "T10 §5",
       "dificultad": "Fácil",
       "tipo": "Caso práctico",
@@ -475,6 +491,7 @@
         }
       ],
       "razonamiento": "VDI (Virtual Desktop Infrastructure) centraliza los escritorios como VM en el CPD, facilitando su gestión y actualización. No debe confundirse con los perfiles móviles de Windows (Tema 14), que son otra cosa.",
+      "mnemotecnico": "🧠 VDI: tu escritorio vive en el CPD.",
       "origen": "T10 §4",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -503,6 +520,7 @@
         }
       ],
       "razonamiento": "Concentrar muchas VM en un host implica que su fallo afecta a todas a la vez, a diferencia de un servidor físico dedicado, cuyo fallo solo afecta a un servicio. Por eso se despliegan configuraciones de alta disponibilidad. Esas configuraciones suelen reiniciar las VM en otro host, con un corte breve.",
+      "mnemotecnico": "🧠 Cae el host y caen todas.",
       "origen": "T10 §5",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -531,6 +549,7 @@
         }
       ],
       "razonamiento": "El sobreaprovisionamiento aprovecha que no todas las VM usan sus recursos al máximo a la vez, pero mal controlado degrada el rendimiento de todas las máquinas del host. Exige planificación cuidadosa.",
+      "mnemotecnico": "🧠 Overcommit: vender más plazas que asientos.",
       "origen": "T10 §5",
       "dificultad": "Difícil",
       "tipo": "Definición",
@@ -559,6 +578,7 @@
         }
       ],
       "razonamiento": "El overhead es la penalización de rendimiento derivada de la propia capa de virtualización, hoy muy reducida gracias a las extensiones por hardware (VT-x, AMD-V). El coste de licencias es una desventaja distinta.",
+      "mnemotecnico": "🧠 Overhead: el peaje de virtualizar.",
       "origen": "T10 §5",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -587,6 +607,7 @@
         }
       ],
       "razonamiento": "La virtualización no elimina la necesidad de copias de seguridad: un snapshot no es un backup y el host sigue siendo un punto único de fallo. Las demás sí son ventajas reconocidas.",
+      "mnemotecnico": "🧠 La foto no es una copia de seguridad.",
       "origen": "T10 §5",
       "dificultad": "Media",
       "tipo": "Detección de errores",
@@ -615,6 +636,7 @@
         }
       ],
       "razonamiento": "vMotion (VMware) o Live Migration (Hyper-V), como ejemplos. Requiere hosts compatibles y capacidad; el almacenamiento compartido es lo habitual, aunque hay variantes que mueven también los discos. La expectativa correcta es interrupción mínima, no cero garantizado.",
+      "mnemotecnico": "🧠 En caliente, pero con hosts compatibles.",
       "origen": "T10 §6",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -643,6 +665,7 @@
         }
       ],
       "razonamiento": "KVM (integrado en el núcleo Linux) gestionado mediante Proxmox VE es la opción de código abierto de referencia. ESXi y Hyper-V son soluciones propietarias, y VirtualBox es un hipervisor de tipo 2 para escritorio.",
+      "mnemotecnico": "🧠 Libre: KVM con Proxmox.",
       "origen": "T10 §6",
       "dificultad": "Media",
       "tipo": "Aplicación",
@@ -671,6 +694,7 @@
         }
       ],
       "razonamiento": "🔁 Pregunta recurrente: también aparece en T32. La virtualización es la base técnica de la nube: permite ofrecer capacidad de cómputo elástica y bajo demanda. El detalle de los modelos de servicio y despliegue de la nube se estudia en el Tema 32.",
+      "mnemotecnico": "🧠 La nube está hecha de máquinas virtuales.",
       "origen": "T10 §4",
       "dificultad": "Fácil",
       "tipo": "Relación",
@@ -699,6 +723,7 @@
         }
       ],
       "razonamiento": "La consolidación de servidores puede reducir costes, pero no es un resultado automático: hay que valorar licencias, almacenamiento compartido, red, HA y la carga de administración.",
+      "mnemotecnico": "🧠 Ahorra o no, según licencias y escala.",
       "dificultad": "Media",
       "tipo": "Detección de errores",
       "concepto": "Costes de la virtualización",
@@ -726,6 +751,7 @@
         }
       ],
       "razonamiento": "Imprecisión frecuente. KVM es un componente del kernel Linux; las plataformas que lo integran (como Proxmox VE) sí son productos con gestión, interfaz y funcionalidades añadidas. Suele trabajar junto a QEMU, que emula los dispositivos.",
+      "mnemotecnico": "🧠 KVM es el motor; ESXi, el coche.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "KVM frente a ESXi",
@@ -781,6 +807,7 @@
         }
       ],
       "razonamiento": "Describirlo como «un hipervisor» es impreciso: aporta además interfaz de gestión, clúster, copias y administración, y combina virtualización completa (KVM) con contenedores (LXC).",
+      "mnemotecnico": "🧠 Proxmox: KVM + LXC + panel de mandos.",
       "dificultad": "Difícil",
       "tipo": "Precisión",
       "concepto": "Proxmox VE",

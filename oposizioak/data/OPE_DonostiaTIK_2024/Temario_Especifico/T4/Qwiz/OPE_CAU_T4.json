@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "La jerarquía clásica es: carácter (unidad mínima) → campo (dato con significado, p. ej. el DNI) → registro (conjunto de campos de una misma entidad) → fichero (conjunto de registros del mismo tipo). Un nivel más arriba estaría la base de datos (Tema 5).",
+      "mnemotecnico": "🧠 Letra, palabra, frase, libro: carácter, campo, registro, fichero.",
       "origen": "T4 §1",
       "dificultad": "Fácil",
       "tipo": "Procedimiento",
@@ -55,6 +56,7 @@
         }
       ],
       "razonamiento": "La clave primaria identifica de forma única e inequívoca cada registro (no puede repetirse); una clave secundaria sirve para buscar u ordenar pero su valor puede repetirse. La clave foránea pertenece al modelo relacional (Tema 5).",
+      "mnemotecnico": "🧠 Se repite, luego no identifica: secundaria.",
       "origen": "T4 §1",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -83,6 +85,7 @@
         }
       ],
       "razonamiento": "En la organización directa, una función de dispersión (hash) transforma la clave en una dirección de almacenamiento, permitiendo acceso muy rápido sin recorrer el fichero; su inconveniente son las colisiones.",
+      "mnemotecnico": "🧠 Hash: de la clave, directo al sitio.",
       "origen": "T4 §2",
       "dificultad": "Fácil",
       "tipo": "Identificación",
@@ -111,6 +114,7 @@
         }
       ],
       "razonamiento": "La colisión ocurre cuando la función hash calcula la misma dirección para dos claves diferentes; debe resolverse con alguna estrategia (encadenar los registros en conflicto o usar una zona de desbordamiento).",
+      "mnemotecnico": "🧠 Colisión: dos claves para una misma plaza.",
       "origen": "T4 §2",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -139,6 +143,7 @@
         }
       ],
       "razonamiento": "La secuencial indexada combina lo mejor de ambas: registros ordenados secuencialmente (recorridos eficientes) más un índice para el acceso rápido a registros concretos. Es la organización típica cuando se necesitan ambos tipos de acceso.",
+      "mnemotecnico": "🧠 Todo seguido y a veces un salto: secuencial indexada.",
       "origen": "T4 §2",
       "dificultad": "Media",
       "tipo": "Aplicación",
@@ -167,6 +172,7 @@
         }
       ],
       "razonamiento": "ISAM (Indexed Sequential Access Method): se consulta el índice para situarse cerca del registro y se remata con un recorrido secuencial corto. Combina la eficiencia del acceso directo con la simplicidad del secuencial.",
+      "mnemotecnico": "🧠 ISAM: IS de Indexed Sequential.",
       "origen": "T4 §3",
       "dificultad": "Fácil",
       "tipo": "Precisión",
@@ -195,6 +201,7 @@
         }
       ],
       "razonamiento": "La zona de desbordamiento (overflow) evita el coste de desplazar registros en cada inserción ordenada; a cambio, exige reorganizar periódicamente el fichero para no perder eficiencia.",
+      "mnemotecnico": "🧠 Overflow: la sala de espera de los nuevos.",
       "origen": "T4 §3",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -223,6 +230,7 @@
         }
       ],
       "razonamiento": "Organización y método de acceso son dos caras de la misma decisión de diseño: la organización física condiciona qué accesos son posibles y eficientes. No son conceptos independientes.",
+      "mnemotecnico": "🧠 Cada organización con su acceso del mismo nombre.",
       "origen": "T4 §3",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -251,6 +259,7 @@
         }
       ],
       "razonamiento": "El índice denso tiene una entrada por registro (más grande, localización directa); el disperso, una entrada por bloque (más compacto, exige una búsqueda corta dentro del bloque). Denso/disperso es la clasificación por densidad.",
+      "mnemotecnico": "🧠 Denso: uno por cada uno.",
       "origen": "T4 §4",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -279,6 +288,7 @@
         }
       ],
       "razonamiento": "Son dos criterios distintos: el rol indica sobre qué campo se construye (primario define el orden físico; secundario, otro campo) y la densidad cuántas entradas tiene. Un índice puede ser, por ejemplo, secundario y denso a la vez.",
+      "mnemotecnico": "🧠 Densidad y rol son dos preguntas distintas.",
       "origen": "T4 §4",
       "dificultad": "Difícil",
       "tipo": "Relación",
@@ -307,6 +317,7 @@
         }
       ],
       "razonamiento": "El índice multinivel indexa a su vez el propio índice, formando varios niveles jerárquicos. En sistemas reales se implementa típicamente con estructuras en árbol (B/B+), que mantienen tiempos de búsqueda predecibles.",
+      "mnemotecnico": "🧠 Multinivel: el índice del índice.",
       "origen": "T4 §4",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -335,6 +346,7 @@
         }
       ],
       "razonamiento": "El índice primario se construye sobre el campo que determina el orden físico del fichero, y por eso solo puede haber uno. Los índices secundarios (puede haber varios) permiten buscar por otros criterios sin reordenar el fichero.",
+      "mnemotecnico": "🧠 Primario: manda en el orden físico, y solo hay uno.",
       "origen": "T4 §4",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -363,6 +375,7 @@
         }
       ],
       "razonamiento": "Si todos los registros ocupan el mismo número de bytes, la posición del registro n se calcula multiplicando: por eso la organización directa exige longitud fija. La longitud variable ahorra espacio, pero complica ese cálculo.",
+      "mnemotecnico": "🧠 Longitud fija: multiplico y sé dónde está.",
       "origen": "T4 §5",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -391,6 +404,7 @@
         }
       ],
       "razonamiento": "En los ficheros de campos delimitados, un carácter reservado (coma en CSV, punto y coma, tabulador) separa los valores, en lugar de reservar un ancho fijo por campo. CSV, JSON y XML son los formatos de intercambio de texto más habituales hoy.",
+      "mnemotecnico": "🧠 CSV: C de Comas.",
       "origen": "T4 §5",
       "dificultad": "Fácil",
       "tipo": "Identificación",
@@ -419,6 +433,7 @@
         }
       ],
       "razonamiento": "El fichero maestro guarda los datos relativamente estables (p. ej., el catálogo de personas empleadas); el de movimientos acumula las transacciones (altas, bajas, modificaciones) que se aplican sobre el maestro en un proceso posterior.",
+      "mnemotecnico": "🧠 Maestro, estable; movimientos, lo que cambia.",
       "origen": "T4 §5",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -447,6 +462,7 @@
         }
       ],
       "razonamiento": "El texto es legible e intercambiable; el binario suele ser más compacto y rápido de procesar, pero requiere el programa adecuado para interpretarlo. Es exactamente al revés de lo que afirman los distractores.",
+      "mnemotecnico": "🧠 Texto lo leo yo; binario, el programa.",
       "origen": "T4 §5",
       "dificultad": "Media",
       "tipo": "Detección de errores",
@@ -475,6 +491,7 @@
         }
       ],
       "razonamiento": "Los metadatos típicos son: nombre y extensión, tamaño, fechas, atributos, ubicación (ruta) y permisos. La clave primaria pertenece a la organización lógica interna de los datos, no a los metadatos del sistema de archivos.",
+      "mnemotecnico": "🧠 La clave primaria es del contenido, no del fichero.",
       "origen": "T4 §5",
       "dificultad": "Media",
       "tipo": "Detección de errores",
@@ -503,6 +520,7 @@
         }
       ],
       "razonamiento": "El borrado lógico es rápido y reversible mientras no se reorganice el fichero: el registro sigue ocupando espacio, solo está marcado. El físico elimina de verdad y es irreversible. La reversibilidad es justo la contraria a la del distractor.",
+      "mnemotecnico": "🧠 Lógico, tachado; físico, arrancado.",
       "origen": "T4 §6",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -531,6 +549,7 @@
         }
       ],
       "razonamiento": "La reorganización o compactación devuelve al fichero su eficiencia original: convierte los borrados lógicos acumulados en liberación física real y reintegra la zona de desbordamiento.",
+      "mnemotecnico": "🧠 Compactar: tirar de verdad lo tachado.",
       "origen": "T4 §6",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -559,6 +578,7 @@
         }
       ],
       "razonamiento": "La fusión (merge) combina dos o más ficheros ya ordenados por la misma clave en un único fichero resultante que conserva ese orden. Sin ese orden previo común, la operación no puede mantener el resultado ordenado.",
+      "mnemotecnico": "🧠 Para mezclar, los dos en el mismo orden.",
       "origen": "T4 §6",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -587,6 +607,7 @@
         }
       ],
       "razonamiento": "Operaciones de fichero completo: crear, abrir, cerrar, eliminar, renombrar, copiar, mover, ordenar, fusionar, reorganizar. Operaciones de registro: leer, insertar, actualizar, buscar y borrar (lógico o físico).",
+      "mnemotecnico": "🧠 Actualizar toca un registro, no el fichero entero.",
       "origen": "T4 §6",
       "dificultad": "Media",
       "tipo": "Clasificación",
@@ -615,6 +636,7 @@
         }
       ],
       "razonamiento": "La organización secuencial es la más eficiente para procesar el fichero completo, pero para llegar a un registro concreto hay que recorrer los anteriores. Las colisiones son propias de la organización directa, no de la secuencial.",
+      "mnemotecnico": "🧠 Secuencial: para el último pasas por todos.",
       "origen": "T4 §2",
       "dificultad": "Fácil",
       "tipo": "Relación",
@@ -643,6 +665,7 @@
         }
       ],
       "razonamiento": "La cinta magnética solo permite acceso secuencial (avanzar o rebobinar), por lo que fue durante décadas el soporte natural de los ficheros secuenciales. Aun así, la organización es un concepto lógico: un fichero secuencial puede residir también en disco.",
+      "mnemotecnico": "🧠 Secuencial como un casete: cinta magnética.",
       "origen": "T4 §2 / Tema 6",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -671,6 +694,7 @@
         }
       ],
       "razonamiento": "Los árboles B y B+ se mantienen equilibrados y garantizan tiempos de búsqueda predecibles aunque el índice crezca mucho. Basta con saber que existen y para qué sirven: equilibrar velocidad de búsqueda y tamaño del índice.",
+      "mnemotecnico": "🧠 Índices en árbol: B y B+.",
       "origen": "T4 §4",
       "dificultad": "Difícil",
       "tipo": "Conocimiento directo",
@@ -699,6 +723,7 @@
         }
       ],
       "razonamiento": "Muchas consultas puntuales por clave única y pocos recorridos completos es el escenario ideal de la organización directa: el hash calcula la posición sin recorrer nada. El precio es gestionar colisiones y renunciar a recorridos ordenados eficientes.",
+      "mnemotecnico": "🧠 Muchas consultas sueltas por clave única: hash.",
       "origen": "T4 §2-3",
       "dificultad": "Difícil",
       "tipo": "Caso práctico",
@@ -727,6 +752,7 @@
         }
       ],
       "razonamiento": "El índice con una entrada por registro es el denso; el disperso tiene una entrada solo para algunos registros (por ejemplo, el primero de cada bloque). El resto de afirmaciones son correctas según el tema.",
+      "mnemotecnico": "🧠 Disperso es de unos pocos; el de todos es el denso.",
       "origen": "T4 §4-5",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
@@ -755,6 +781,7 @@
         }
       ],
       "razonamiento": "El modelo relacional reutiliza con otro nombre el vocabulario de los ficheros: tabla = fichero, fila (tupla) = registro, columna (atributo) = campo, y la idea de índice reaparece aplicada a tablas. Los ficheros siguen plenamente vigentes (configuración, logs, intercambio de datos).",
+      "mnemotecnico": "🧠 Tabla = fichero, fila = registro, columna = campo.",
       "origen": "T4 §7",
       "dificultad": "Fácil",
       "tipo": "Relación",
@@ -811,6 +838,7 @@
         }
       ],
       "razonamiento": "En la organización directa o relativa la posición es derivable de la clave o de un número relativo; el hash es un mecanismo posible para obtenerla, no la definición de la organización.",
+      "mnemotecnico": "🧠 Hash es una forma de lograr acceso directo, no la única.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "Organización directa y hashing",
@@ -838,6 +866,7 @@
         }
       ],
       "razonamiento": "Las formulaciones absolutas («siempre», «nunca») son la marca de las opciones incorrectas. Lo correcto es señalar que puede ofrecer ventajas según el caso.",
+      "mnemotecnico": "🧠 «Siempre» huele a falso.",
       "dificultad": "Media",
       "tipo": "Detección de errores",
       "concepto": "Ficheros de texto y binarios",
@@ -865,6 +894,7 @@
         }
       ],
       "razonamiento": "«Lógico = reversible / físico = irreversible» es una formulación imprecisa que conviene evitar: la recuperabilidad depende del mecanismo concreto y de si se ha reorganizado el fichero.",
+      "mnemotecnico": "🧠 Lógico marca, físico quita.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "Borrado lógico y físico",

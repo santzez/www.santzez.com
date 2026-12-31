@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "El artículo 26 recoge la continuidad de la actividad: los sistemas deben disponer de copias de seguridad y de mecanismos para garantizar la continuidad ante la pérdida de los medios habituales.",
+      "mnemotecnico": "🧠 Artículo 26: que la actividad continúe.",
       "origen": "T23 §1",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -55,6 +56,7 @@
         }
       ],
       "razonamiento": "La copia completa duplica todo el conjunto seleccionado: restaurar exige una única copia, pero su generación es lenta y consume mucho espacio.",
+      "mnemotecnico": "🧠 Completa: lenta de hacer, fácil de volver.",
       "origen": "T23 §2",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -112,6 +114,7 @@
         }
       ],
       "razonamiento": "La diferencial copia todo lo cambiado desde la última copia completa, por lo que cada diferencial crece de tamaño conforme se aleja de ella, pero la restauración solo necesita dos copias.",
+      "mnemotecnico": "🧠 Diferencial: siempre mira a la completa.",
       "origen": "T23 §2",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -140,6 +143,7 @@
         }
       ],
       "razonamiento": "Con incrementales hace falta la completa del domingo más las incrementales de lunes, martes, miércoles y jueves: 1 + 4 = 5 copias, aplicadas en orden. Con diferenciales bastarían 2.",
+      "mnemotecnico": "🧠 Domingo + L, M, X, J = 5.",
       "origen": "T23 §2",
       "dificultad": "Difícil",
       "tipo": "Caso práctico",
@@ -168,6 +172,7 @@
         }
       ],
       "razonamiento": "La diferencial del jueves ya contiene todo lo cambiado desde la completa del domingo, así que no se necesitan las diferenciales intermedias: solo 2 copias.",
+      "mnemotecnico": "🧠 Diferencial: la completa y la última, 2.",
       "origen": "T23 §2",
       "dificultad": "Difícil",
       "tipo": "Caso práctico",
@@ -196,6 +201,7 @@
         }
       ],
       "razonamiento": "La incremental solo copia lo cambiado desde la última copia, sea del tipo que sea: es la más rápida y compacta, a costa de una restauración más compleja. Es lo habitual, no una garantía: si cambian muchos datos ese día, también será grande.",
+      "mnemotecnico": "🧠 Incremental: poquito y rápido.",
       "origen": "T23 §2",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -224,6 +230,7 @@
         }
       ],
       "razonamiento": "La retención equilibra la necesidad de recuperar información antigua con el coste de almacenamiento. El tiempo máximo de parada es el RTO, otro concepto distinto.",
+      "mnemotecnico": "🧠 Retención: cuánto tiempo guardo.",
       "origen": "T23 §3",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -252,6 +259,7 @@
         }
       ],
       "razonamiento": "En GFS: hijo = copias diarias, padre = semanales y abuelo = mensuales o de largo plazo. Cuánto se conserva cada nivel lo fija la política de retención: no hay plazos universales.",
+      "mnemotecnico": "🧠 Hijo, a diario; padre, a la semana; abuelo, al mes.",
       "origen": "T23 §3",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -280,6 +288,7 @@
         }
       ],
       "razonamiento": "La regla 3-2-1 recomienda al menos 3 copias de los datos (el original más dos), en 2 tipos de soporte distintos, con 1 de ellas fuera de las instalaciones (offsite) para sobrevivir a un desastre que afecte a toda la ubicación.",
+      "mnemotecnico": "🧠 3 copias, 2 soportes, 1 fuera.",
       "origen": "T23 §4",
       "dificultad": "Fácil",
       "tipo": "Precisión",
@@ -308,6 +317,7 @@
         }
       ],
       "razonamiento": "La 3-2-1-1-0 responde a la amenaza del ransomware: recomienda al menos una copia aislada de la red o inmutable, y verificar que las copias existentes se restauran sin fallos.",
+      "mnemotecnico": "🧠 Más 1 desconectada y 0 errores.",
       "origen": "T23 §4",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -336,6 +346,7 @@
         }
       ],
       "razonamiento": "Si el atacante puede alcanzar y cifrar también las copias, la organización queda sin capacidad de recuperación. Una copia verdaderamente aislada o inmutable es la última línea de defensa frente al ransomware (Tema 25).",
+      "mnemotecnico": "🧠 Lo que no está en la red no se cifra.",
       "origen": "T23 §4",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -364,6 +375,7 @@
         }
       ],
       "razonamiento": "Una copia offsite sin cifrar es un volcado completo de la información de la organización expuesto fuera de su perímetro: el cifrado es imprescindible para mantener la confidencialidad.",
+      "mnemotecnico": "🧠 La copia que viaja lleva todo dentro: cífrala.",
       "origen": "T23 §4",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -421,6 +433,7 @@
         }
       ],
       "razonamiento": "El RPO mira «hacia atrás»: ¿cuánta información podemos permitirnos perder? Es un objetivo, no la frecuencia de copia: copiar o replicar cada hora es una forma de perseguir un RPO de una hora, si las copias no fallan.",
+      "mnemotecnico": "🧠 RPO: P de Perder datos.",
       "origen": "T23 §5",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -449,6 +462,7 @@
         }
       ],
       "razonamiento": "El RPO es la pérdida admisible. Copiar o replicar al menos cada 15 minutos es una forma de alcanzarlo, no su definición ni una garantía. Restaurar en menos de 15 minutos sería un RTO.",
+      "mnemotecnico": "🧠 RPO 15: como mucho, pierdo un cuarto de hora.",
       "origen": "T23 §5",
       "dificultad": "Difícil",
       "tipo": "Aplicación",
@@ -477,6 +491,7 @@
         }
       ],
       "razonamiento": "RTO y RPO se fijan por separado según las necesidades del negocio: uno mide tiempo de indisponibilidad y otro, pérdida de datos. Pueden combinarse en cualquier proporción.",
+      "mnemotecnico": "🧠 RPO y RTO van cada uno por su lado.",
       "origen": "T23 §5",
       "dificultad": "Difícil",
       "tipo": "Relación",
@@ -505,6 +520,7 @@
         }
       ],
       "razonamiento": "El BCP cubre la continuidad del negocio en su conjunto y el DRP, específicamente, la recuperación de los servicios tras un desastre, dentro de los objetivos de RTO y RPO definidos.",
+      "mnemotecnico": "🧠 DRP recupera la TI dentro del BCP.",
       "origen": "T23 §6",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -533,6 +549,7 @@
         }
       ],
       "razonamiento": "op.cont.1 (análisis de impacto) se aplica en MEDIO y ALTO; op.cont.2 (plan de continuidad), op.cont.3 (pruebas periódicas) y op.cont.4 (medios alternativos), solo en ALTO.",
+      "mnemotecnico": "🧠 Nivel ALTO: impacto, plan, pruebas y medios alternativos.",
       "origen": "T23 §6",
       "dificultad": "Difícil",
       "tipo": "Conocimiento directo",
@@ -561,6 +578,7 @@
         }
       ],
       "razonamiento": "Es el error más habitual del tema: una copia nunca probada no ofrece ninguna garantía. Las pruebas periódicas de restauración son tan esenciales como la propia realización de las copias.",
+      "mnemotecnico": "🧠 Copia sin probar, copia de fe.",
       "origen": "T23 §6",
       "dificultad": "Media",
       "tipo": "Caso práctico",
@@ -589,6 +607,7 @@
         }
       ],
       "razonamiento": "La conmutación automática es una de las formas de recuperar en minutos. El RTO no obliga a usar un clúster: entre estas opciones, es la única compatible con ese objetivo. Un clúster tampoco sustituye a las copias.",
+      "mnemotecnico": "🧠 RTO de minutos: clúster que conmuta solo.",
       "origen": "T23 §5",
       "dificultad": "Difícil",
       "tipo": "Aplicación",
@@ -617,6 +636,7 @@
         }
       ],
       "razonamiento": "La política de salvaguarda cubre cualquier incidente que ponga en riesgo la información: averías, errores humanos, ataques y desastres físicos, en línea con la clasificación de amenazas del Tema 22.",
+      "mnemotecnico": "🧠 Averías, errores, ataques y desastres: de todo.",
       "origen": "T23 §1",
       "dificultad": "Fácil",
       "tipo": "Conocimiento directo",
@@ -729,6 +749,7 @@
         }
       ],
       "razonamiento": "Matiz importante: la ventaja de la copia completa es la simplicidad del procedimiento (una sola copia frente a la completa más la cadena de incrementales), no una superioridad universal en tiempo.",
+      "mnemotecnico": "🧠 Más sencilla no es siempre más rápida.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "Restauración desde copia completa",
@@ -756,6 +777,7 @@
         }
       ],
       "razonamiento": "Delimitación: aquí se estudian los tipos de copia, las estrategias, los soportes, RTO y RPO, las pruebas de restauración y los planes de continuidad y recuperación.",
+      "mnemotecnico": "🧠 Discos, virtualización y ransomware: 6, 10 y 25.",
       "dificultad": "Media",
       "tipo": "Relación",
       "concepto": "Delimitación del tema",

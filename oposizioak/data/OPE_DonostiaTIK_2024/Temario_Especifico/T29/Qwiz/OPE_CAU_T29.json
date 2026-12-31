@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "El cortafuegos filtra tráfico según reglas y se sitúa en la frontera entre una red de confianza y una no confiable. Eliminar malware es función del antivirus (Tema 25) y segmentar lógicamente, de las VLAN (Tema 28).",
+      "mnemotecnico": "🧠 Cortafuegos: pasa o no pasa, según las reglas.",
       "origen": "T29 §1",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -55,6 +56,7 @@
         }
       ],
       "razonamiento": "Las reglas clásicas se expresan con IP origen/destino, puerto, protocolo y sentido (entrante o saliente). El filtrado por identidad de usuario o por contenido corresponde a modelos más avanzados (proxy de aplicación, NGFW).",
+      "mnemotecnico": "🧠 IP, puerto, protocolo y sentido.",
       "origen": "T29 §1",
       "dificultad": "Fácil",
       "tipo": "Conocimiento directo",
@@ -112,6 +114,7 @@
         }
       ],
       "razonamiento": "Es el modelo más básico y antiguo: rápido, pero sin memoria del contexto. Recordar el estado de la conexión es propio del stateful; inspeccionar contenido, del proxy de aplicación; e integrar IPS y DPI, del NGFW.",
+      "mnemotecnico": "🧠 Filtrado simple: mira cada paquete y se olvida.",
       "origen": "T29 §2",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -140,6 +143,7 @@
         }
       ],
       "razonamiento": "El stateful recuerda el estado de cada conexión, lo que le permite decisiones más inteligentes sin abrir reglas de entrada innecesarias. Es el modelo estándar en la mayoría de cortafuegos actuales.",
+      "mnemotecnico": "🧠 Stateful: si salió, deja volver.",
       "origen": "T29 §2",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -168,6 +172,7 @@
         }
       ],
       "razonamiento": "El proxy de aplicación inspecciona el contenido, no solo las cabeceras: es más lento pero mucho más granular en el control.",
+      "mnemotecnico": "🧠 Proxy: abre la carta y la lee.",
       "origen": "T29 §2",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -196,6 +201,7 @@
         }
       ],
       "razonamiento": "El NGFW es hoy el estándar de referencia corporativo: combina las capacidades clásicas con DPI, IPS, identificación de aplicaciones e inteligencia de amenazas actualizada.",
+      "mnemotecnico": "🧠 NGFW: DPI, IPS y sabe qué aplicación es.",
       "origen": "T29 §2",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -224,6 +230,7 @@
         }
       ],
       "razonamiento": "El cortafuegos personal (host-based) forma parte de la seguridad integral del puesto (Tema 25); el de red (network-based) protege el conjunto desde la frontera. No son excluyentes: se complementan en una defensa en profundidad.",
+      "mnemotecnico": "🧠 Personal, tu equipo; perimetral, toda la red.",
       "origen": "T29 §2",
       "dificultad": "Fácil",
       "tipo": "Diferenciación",
@@ -252,6 +259,7 @@
         }
       ],
       "razonamiento": "La DMZ (zona desmilitarizada) permite publicar servicios (web público, correo) sin exponer directamente la red interna al tráfico de Internet.",
+      "mnemotecnico": "🧠 DMZ: el recibidor, ni calle ni salón.",
       "origen": "T29 §3",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -280,6 +288,7 @@
         }
       ],
       "razonamiento": "La DMZ limita el impacto, pero no garantiza la contención: si el cortafuegos interno permite conexiones amplias desde la DMZ, la separación pierde su sentido. El esquema clásico es Internet → cortafuegos externo → DMZ → cortafuegos interno → red interna.",
+      "mnemotecnico": "🧠 Cae la DMZ y aún queda otra puerta.",
       "origen": "T29 §3",
       "dificultad": "Media",
       "tipo": "Caso práctico",
@@ -337,6 +346,7 @@
         }
       ],
       "razonamiento": "TLS aporta las tres propiedades: confidencialidad (cifrado), autenticación (certificados, Tema 24) e integridad. Opera conceptualmente entre la capa de Transporte y la de Aplicación.",
+      "mnemotecnico": "🧠 TLS: cifra, autentica y avisa si algo cambia.",
       "origen": "T29 §4",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -365,6 +375,7 @@
         }
       ],
       "razonamiento": "Es el esquema híbrido: la criptografía asimétrica autentica y permite acordar las claves, y la simétrica protege los datos. Ojo con simplificarlo más: en TLS 1.3 la clave no se envía cifrada con la pública del servidor, sino que se acuerda con claves efímeras y el servidor firma.",
+      "mnemotecnico": "🧠 Asimétrica para el saludo, simétrica para la charla.",
       "origen": "T29 §4",
       "dificultad": "Difícil",
       "tipo": "Procedimiento",
@@ -393,6 +404,7 @@
         }
       ],
       "razonamiento": "Es el matiz terminológico clásico del tema: SSL está en desuso por vulnerabilidades conocidas; las versiones vigentes son TLS 1.2 y, cada vez más, TLS 1.3.",
+      "mnemotecnico": "🧠 SSL murió; vive TLS.",
       "origen": "T29 §4",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -421,6 +433,7 @@
         }
       ],
       "razonamiento": "Al actuar en la propia capa IP, IPSec es transparente para las aplicaciones, a diferencia de TLS, que opera en capas superiores. Es una comparación muy preguntable.",
+      "mnemotecnico": "🧠 IPsec va en IP: la aplicación ni se entera.",
       "origen": "T29 §5",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -507,6 +520,7 @@
         }
       ],
       "razonamiento": "La VPN crea una red privada lógica sobre otra compartida. El cifrado es lo habitual sobre Internet, aunque depende del protocolo y la configuración. No confundir con la VLAN (segmentación de capa 2, Tema 28), con la línea dedicada ni con la DMZ.",
+      "mnemotecnico": "🧠 VPN: un túnel por la calle pública.",
       "origen": "T29 §6",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -535,6 +549,7 @@
         }
       ],
       "razonamiento": "Client-to-site: una persona usuaria individual se conecta a la red de su organización. La sitio a sitio interconecta de forma permanente dos redes completas, por ejemplo dos sedes.",
+      "mnemotecnico": "🧠 Tú y tu casa: client-to-site.",
       "origen": "T29 §6",
       "dificultad": "Fácil",
       "tipo": "Caso práctico",
@@ -563,6 +578,7 @@
         }
       ],
       "razonamiento": "IPSec, al operar en capa de Red y disponer de modo túnel, es la base técnica habitual de las VPN sitio a sitio. Las «SSL VPN» basadas en navegador o cliente ligero son más propias del acceso remoto individual.",
+      "mnemotecnico": "🧠 Sede a sede: IPsec.",
       "origen": "T29 §6",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -591,6 +607,7 @@
         }
       ],
       "razonamiento": "OpenVPN (basada en TLS) y WireGuard (protocolo moderno y sencillo, con criptografía propia sobre UDP, sin TLS) se citan como ejemplos de VPN. Los datos de rendimiento, adopción o fechas se recogen, en su caso, en el apartado de actualidad.",
+      "mnemotecnico": "🧠 WireGuard: moderno y sencillo.",
       "origen": "T29 §6",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -619,6 +636,7 @@
         }
       ],
       "razonamiento": "La VPN protege el tránsito de los datos, pero no sustituye a ninguna otra medida: el equipo remoto sigue necesitando antivirus, cortafuegos personal y actualizaciones (Tema 25).",
+      "mnemotecnico": "🧠 La VPN no es un antivirus.",
       "origen": "T29 §6",
       "dificultad": "Media",
       "tipo": "Detección de errores",
@@ -647,6 +665,7 @@
         }
       ],
       "razonamiento": "La secuencia va de menos a más capacidad de inspección y contexto: paquete aislado, estado de conexión, contenido de aplicación y, finalmente, NGFW con DPI, IPS e identificación de aplicaciones.",
+      "mnemotecnico": "🧠 Paquete, estado, aplicación, nueva generación.",
       "origen": "T29 §2",
       "dificultad": "Media",
       "tipo": "Procedimiento",
@@ -675,6 +694,7 @@
         }
       ],
       "razonamiento": "Trampa frecuente. En la navegación web común, el navegador comprueba el certificado del servidor; la autenticación mutua se configura de forma expresa (por ejemplo, acceso con certificado a una sede electrónica).",
+      "mnemotecnico": "🧠 En la web enseña el carné el servidor; tú, casi nunca.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "Autenticación en TLS",
@@ -758,6 +778,7 @@
         }
       ],
       "razonamiento": "Matiz importante: lo definitorio de una VPN es crear una red privada sobre una infraestructura compartida. La protección criptográfica es lo habitual y lo deseable, pero depende de la tecnología y de cómo se configure.",
+      "mnemotecnico": "🧠 VPN no siempre es cifrado: depende del protocolo.",
       "dificultad": "Difícil",
       "tipo": "Precisión",
       "concepto": "Definición de VPN",
@@ -785,6 +806,7 @@
         }
       ],
       "razonamiento": "Las afirmaciones categóricas sobre dependencias de capa son arriesgadas. Lo exigible es saber que TLS protege comunicaciones de aplicación y que HTTPS es HTTP sobre TLS.",
+      "mnemotecnico": "🧠 TLS suele ir sobre TCP, pero no siempre.",
       "dificultad": "Difícil",
       "tipo": "Precisión",
       "concepto": "TLS y capa de transporte",
@@ -812,6 +834,7 @@
         }
       ],
       "razonamiento": "Delimitación: aquí se estudian los tipos de cortafuegos, la DMZ, los protocolos seguros (TLS, IPSec) y las VPN con sus modalidades.",
+      "mnemotecnico": "🧠 ENS, certificados y equipos: 21, 24 y 28.",
       "dificultad": "Media",
       "tipo": "Relación",
       "concepto": "Delimitación del tema",

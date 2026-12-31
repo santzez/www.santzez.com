@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "Linux, en sentido estricto, es solo el kernel. Lo que se instala y usa es una distribución: kernel + gestor de paquetes + herramientas + configuración por defecto.",
+      "mnemotecnico": "🧠 Linux es el motor; la distro, el coche.",
       "origen": "T13 §1",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -84,6 +85,7 @@
         }
       ],
       "razonamiento": "Rocky Linux y AlmaLinux son hoy las opciones de referencia compatibles con RHEL sin coste de licencia. CentOS Stream es la rama de desarrollo que va por delante de las versiones menores de RHEL, no un clon de una versión ya publicada como lo era la antigua CentOS Linux.",
+      "mnemotecnico": "🧠 Murió CentOS y nacieron Rocky y Alma.",
       "origen": "T13 §1",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -112,6 +114,7 @@
         }
       ],
       "razonamiento": "LTS (Long Term Support) garantiza soporte prolongado, pero con fecha de fin: cinco años de soporte estándar, ampliables hasta diez con Ubuntu Pro. Por eso es idónea para servidores en producción frente a las versiones intermedias de ciclo corto.",
+      "mnemotecnico": "🧠 LTS: L de Largo soporte, cada dos años.",
       "origen": "T13 §1 y §6",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -140,6 +143,7 @@
         }
       ],
       "razonamiento": "La filosofía minimalista, equivalente a Server Core en Windows (Tema 12), reduce superficie de ataque, consumo y número de actualizaciones. La administración se realiza por línea de comandos, habitualmente con la shell Bash.",
+      "mnemotecnico": "🧠 Servidor Linux: solo lo justo y sin ventanas.",
       "origen": "T13 §2",
       "dificultad": "Fácil",
       "tipo": "Conocimiento directo",
@@ -168,6 +172,7 @@
         }
       ],
       "razonamiento": "Kickstart automatiza la instalación en la familia Red Hat. En Debian, el instalador clásico usa preseed; Ubuntu Server actual usa Autoinstall, que procesa su instalador (cloud-init solo puede entregar esa configuración). Sysprep pertenece al mundo Windows y Zypper es el gestor de paquetes de SUSE.",
+      "mnemotecnico": "🧠 Kickstart: patada inicial de Red Hat.",
       "origen": "T13 §2",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -196,6 +201,7 @@
         }
       ],
       "razonamiento": "LVM organiza el almacenamiento en tres capas: PV (discos o particiones) → VG (grupo) → LV (volúmenes lógicos). Ampliar un LV exige espacio libre en el VG y crecer después el sistema de archivos; reducir depende de este (XFS no se reduce). La duplicación de datos es RAID y el cifrado, otra capa distinta (LUKS).",
+      "mnemotecnico": "🧠 LVM: PV, VG, LV: discos, bolsa, trozos.",
       "origen": "T13 §2",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -224,6 +230,7 @@
         }
       ],
       "razonamiento": "Los habituales en Linux son ext4 (el más extendido por defecto), XFS (frecuente en la familia Red Hat) y Btrfs (con instantáneas y subvolúmenes). NTFS y ReFS son de Windows y APFS, de macOS.",
+      "mnemotecnico": "🧠 ext4: el de siempre en Linux.",
       "origen": "T13 §2",
       "dificultad": "Fácil",
       "tipo": "Clasificación",
@@ -232,26 +239,27 @@
     },
     {
       "id": "OPE_CAU_T13_009",
-      "pregunta": "¿Qué diferencia hay entre `apt update` y `apt upgrade`?",
+      "pregunta": "¿Qué diferencia hay entre apt update y apt upgrade?",
       "opciones": [
         {
-          "texto": "`apt update` refresca la lista de versiones disponibles en los repositorios; `apt upgrade` descarga e instala las versiones más recientes de los paquetes instalados.",
+          "texto": "apt update refresca la lista de versiones disponibles en los repositorios; apt upgrade descarga e instala las versiones más recientes de los paquetes instalados.",
           "correcta": true
         },
         {
-          "texto": "`apt update` actualiza el kernel y los componentes del sistema; `apt upgrade` descarga e instala las versiones más recientes de las aplicaciones de usuario.",
+          "texto": "apt update actualiza el kernel y los componentes del sistema; apt upgrade descarga e instala las versiones más recientes de las aplicaciones de usuario.",
           "correcta": false
         },
         {
-          "texto": "`apt update` descarga e instala las versiones más recientes de los paquetes; `apt upgrade` solo refresca la lista de versiones disponibles en los repositorios.",
+          "texto": "apt update descarga e instala las versiones más recientes de los paquetes; apt upgrade solo refresca la lista de versiones disponibles en los repositorios.",
           "correcta": false
         },
         {
-          "texto": "Son sinónimos: cualquiera de los dos refresca la lista de los repositorios e instala las versiones más recientes; `upgrade` se mantiene por compatibilidad.",
+          "texto": "Son sinónimos: cualquiera de los dos refresca la lista de los repositorios e instala las versiones más recientes; upgrade se mantiene por compatibilidad.",
           "correcta": false
         }
       ],
-      "razonamiento": "Es el error habitual: `update` solo refresca el índice, no instala nada; `upgrade` es el que realmente actualiza. Olvidar el primer paso lleva a instalar versiones desactualizadas sin darse cuenta.",
+      "razonamiento": "Es el error habitual: update solo refresca el índice, no instala nada; upgrade es el que realmente actualiza. Olvidar el primer paso lleva a instalar versiones desactualizadas sin darse cuenta.",
+      "mnemotecnico": "🧠 update mira el catálogo; upgrade compra.",
       "origen": "T13 §3",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -260,7 +268,7 @@
     },
     {
       "id": "OPE_CAU_T13_010",
-      "pregunta": "¿Qué ventaja principal ofrece instalar software mediante un gestor de paquetes frente a instalar un paquete suelto con `dpkg` o `rpm`?",
+      "pregunta": "¿Qué ventaja principal ofrece instalar software mediante un gestor de paquetes frente a instalar un paquete suelto con dpkg o rpm?",
       "opciones": [
         {
           "texto": "Que instala siempre la versión más antigua y estable del repositorio, evitando las novedades.",
@@ -280,6 +288,7 @@
         }
       ],
       "razonamiento": "Los gestores de alto nivel (APT, DNF, Zypper) descargan desde repositorios y resuelven dependencias automáticamente. Con dpkg o rpm a bajo nivel, esas dependencias deben resolverse manualmente.",
+      "mnemotecnico": "🧠 El gestor trae también las piezas que faltan.",
       "origen": "T13 §3",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -308,6 +317,7 @@
         }
       ],
       "razonamiento": "systemd es el init system adoptado por la mayoría de distribuciones (Ubuntu, Debian, RHEL, SUSE), en sustitución de SysV init y Upstart. No es el kernel: es el primer proceso de espacio de usuario, con PID 1.",
+      "mnemotecnico": "🧠 systemd: el primero en levantarse.",
       "origen": "T13 §4",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -336,6 +346,7 @@
         }
       ],
       "razonamiento": "Cuando systemd es el sistema de inicio, es el primer proceso que arranca el núcleo: recibe el PID 1 y es el antecesor de los demás procesos. No todas las distribuciones ni todos los contenedores usan systemd como init.",
+      "mnemotecnico": "🧠 systemd, el número 1.",
       "origen": "T13 §4",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -344,10 +355,10 @@
     },
     {
       "id": "OPE_CAU_T13_013",
-      "pregunta": "¿Qué diferencia hay entre `systemctl start` y `systemctl enable`?",
+      "pregunta": "¿Qué diferencia hay entre systemctl start y systemctl enable?",
       "opciones": [
         {
-          "texto": "`start` arranca el servicio en ese momento; `enable` hace que arranque automáticamente con el sistema.",
+          "texto": "start arranca el servicio en ese momento; enable hace que arranque automáticamente con el sistema.",
           "correcta": true
         },
         {
@@ -355,15 +366,15 @@
           "correcta": false
         },
         {
-          "texto": "`enable` instala el servicio en el sistema y `start` lo configura para que arranque con él.",
+          "texto": "enable instala el servicio en el sistema y start lo configura para que arranque con él.",
           "correcta": false
         },
         {
-          "texto": "`start` hace que el servicio arranque automáticamente con el sistema; `enable` lo arranca en ese momento sin dejarlo configurado.",
+          "texto": "start hace que el servicio arranque automáticamente con el sistema; enable lo arranca en ese momento sin dejarlo configurado.",
           "correcta": false
         }
       ],
-      "razonamiento": "Distinción clásica de examen: `start`/`stop`/`restart` controlan la ejecución en el momento; `enable`/`disable` determinan si el servicio arranca automáticamente en cada inicio del sistema.",
+      "razonamiento": "Distinción clásica de examen: start/stop/restart controlan la ejecución en el momento; enable/disable determinan si el servicio arranca automáticamente en cada inicio del sistema.",
       "mnemotecnico": "🧠 start = ahora · enable = al arrancar.",
       "origen": "T13 §4",
       "dificultad": "Media",
@@ -393,6 +404,7 @@
         }
       ],
       "razonamiento": "journalctl consulta el «journal», el registro centralizado de systemd (equivalente conceptual al Visor de eventos de Windows). Junto a él siguen existiendo los ficheros de registro clásicos en /var/log.",
+      "mnemotecnico": "🧠 journalctl: el diario del sistema.",
       "origen": "T13 §4",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -421,6 +433,7 @@
         }
       ],
       "razonamiento": "SSH usa el puerto 22. El 21 es FTP, el 23 Telnet (sin cifrar, en desuso) y el 443 HTTPS. SSH cifra toda la comunicación y sustituye a Telnet por motivos de seguridad.",
+      "mnemotecnico": "🧠 SSH, 22.",
       "origen": "T13 §5",
       "dificultad": "Fácil",
       "tipo": "Precisión",
@@ -449,6 +462,7 @@
         }
       ],
       "razonamiento": "Con claves, la privada nunca sale del cliente y la pública queda autorizada en el servidor: se elimina el riesgo de ataques de fuerza bruta o diccionario contra contraseñas. La comunicación va cifrada en ambos casos; la identidad del servidor la confirma, aparte, su clave de host.",
+      "mnemotecnico": "🧠 La clave privada nunca sale de casa.",
       "origen": "T13 §5",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -460,7 +474,7 @@
       "pregunta": "¿Cuál es la buena práctica de seguridad respecto al usuario root?",
       "opciones": [
         {
-          "texto": "Iniciar sesión como usuario normal y usar `sudo` para ejecutar puntualmente comandos con privilegios elevados.",
+          "texto": "Iniciar sesión como usuario normal y usar sudo para ejecutar puntualmente comandos con privilegios elevados.",
           "correcta": true
         },
         {
@@ -472,11 +486,12 @@
           "correcta": false
         },
         {
-          "texto": "Iniciar siempre sesión directamente como root para agilizar la administración y evitar teclear `sudo` en cada comando.",
+          "texto": "Iniciar siempre sesión directamente como root para agilizar la administración y evitar teclear sudo en cada comando.",
           "correcta": false
         }
       ],
-      "razonamiento": "Trabajar con `sudo` desde una cuenta normal limita el daño de un error y deja traza auditable de quién ejecutó cada comando privilegiado. Compartir la contraseña de root destruiría esa trazabilidad.",
+      "razonamiento": "Trabajar con sudo desde una cuenta normal limita el daño de un error y deja traza auditable de quién ejecutó cada comando privilegiado. Compartir la contraseña de root destruiría esa trazabilidad.",
+      "mnemotecnico": "🧠 sudo: poder de root, solo un rato.",
       "origen": "T13 §5",
       "dificultad": "Fácil",
       "tipo": "Aplicación",
@@ -505,6 +520,7 @@
         }
       ],
       "razonamiento": "unattended-upgrades automatiza los parches de seguridad en Debian/Ubuntu; su equivalente en la familia Red Hat es dnf-automatic. Kickstart es instalación desatendida y journalctl, consulta de registros.",
+      "mnemotecnico": "🧠 unattended: se actualiza sin que nadie lo atienda.",
       "origen": "T13 §6",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -533,6 +549,7 @@
         }
       ],
       "razonamiento": "Actualizar el kernel normalmente requiere reiniciar. Algunas distribuciones ofrecen live patching (kpatch en Red Hat, Livepatch en Ubuntu) para aplicar determinados parches en caliente y posponer el reinicio a una ventana de mantenimiento; reduce los reinicios, no los elimina todos.",
+      "mnemotecnico": "🧠 Núcleo nuevo, reinicio.",
       "origen": "T13 §6",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -590,6 +607,7 @@
         }
       ],
       "razonamiento": "top/htop muestran de forma interactiva los procesos y su consumo de recursos, equivalente al Administrador de tareas de Windows. ss muestra conexiones de red y uptime, el tiempo activo y la carga media.",
+      "mnemotecnico": "🧠 top: los que más consumen, arriba.",
       "origen": "T13 §7",
       "dificultad": "Fácil",
       "tipo": "Caso práctico",
@@ -618,6 +636,7 @@
         }
       ],
       "razonamiento": "ss es la herramienta actual para inspeccionar conexiones y puertos en escucha, sustituta del clásico netstat. Es fundamental para comprobar si un servicio está realmente escuchando.",
+      "mnemotecnico": "🧠 ss jubiló a netstat.",
       "origen": "T13 §7",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -646,6 +665,7 @@
         }
       ],
       "razonamiento": "journalctl y /var/log son el histórico de sucesos del sistema, igual que el Visor de eventos en Windows. Otras equivalencias útiles: top ↔ Administrador de tareas y systemctl ↔ consola de servicios (services.msc).",
+      "mnemotecnico": "🧠 journalctl y /var/log: el Visor de eventos de Linux.",
       "origen": "T13 §7",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -674,6 +694,7 @@
         }
       ],
       "razonamiento": "Las herramientas puntuales (top, df, ss) sirven para diagnosticar un servidor concreto; para un parque amplio se recurre a soluciones de monitorización centralizada que recogen métricas de forma continua y alertan: Nagios, Zabbix o Prometheus+Grafana.",
+      "mnemotecnico": "🧠 Muchos servidores: Nagios, Zabbix o Prometheus.",
       "origen": "T13 §7",
       "dificultad": "Media",
       "tipo": "Aplicación",
@@ -730,6 +751,7 @@
         }
       ],
       "razonamiento": "Trampa habitual en diagnóstico: si el registro buscado no aparece en journalctl, conviene revisar /var/log. Son dos vías complementarias, no excluyentes.",
+      "mnemotecnico": "🧠 Si no está en el journal, mira /var/log.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "journalctl y /var/log",
@@ -785,6 +807,7 @@
         }
       ],
       "razonamiento": "Formulación absoluta que debe evitarse. La administración por línea de órdenes y acceso remoto mediante SSH es lo habitual, y por eso se prescinde del entorno gráfico.",
+      "mnemotecnico": "🧠 Puede tener ventanas, pero no le hacen falta.",
       "dificultad": "Media",
       "tipo": "Detección de errores",
       "concepto": "Entorno gráfico en servidores",
@@ -812,6 +835,7 @@
         }
       ],
       "razonamiento": "Equivalencia falsa muy preguntable. apt update refresca los metadatos; dnf check-update comprueba qué actualizaciones hay. Lo más parecido a apt update en DNF es dnf makecache. En ambos casos, aplicar las actualizaciones es otro paso (apt upgrade, dnf upgrade).",
+      "mnemotecnico": "🧠 apt update refresca; dnf check-update comprueba.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "Gestión de paquetes: apt y dnf",
@@ -839,6 +863,7 @@
         }
       ],
       "razonamiento": "Matiz importante en administración: activar actualizaciones automáticas no exime de comprobar qué se está aplicando realmente ni de planificar los reinicios.",
+      "mnemotecnico": "🧠 Automático, según lo configures.",
       "dificultad": "Media",
       "tipo": "Detección de errores",
       "concepto": "Actualizaciones automáticas",

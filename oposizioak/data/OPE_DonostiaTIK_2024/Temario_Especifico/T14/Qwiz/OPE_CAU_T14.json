@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "La cuenta local reside en el SAM del equipo y solo sirve para iniciar sesión en ese equipo. La cuenta de dominio se almacena de forma centralizada en AD DS y vale para cualquier equipo unido al dominio.",
+      "mnemotecnico": "🧠 SAM guarda a los de casa.",
       "origen": "T14 §1",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -55,6 +56,7 @@
         }
       ],
       "razonamiento": "Es el error habitual: crear un usuario «en Windows» desde el propio equipo genera una cuenta local en su SAM, sin ninguna relación con el dominio. Para una cuenta de dominio hay que crearla en AD DS (por ejemplo, con ADUC).",
+      "mnemotecnico": "🧠 Creado en local, se queda en local.",
       "origen": "T14 §1",
       "dificultad": "Media",
       "tipo": "Caso práctico",
@@ -83,6 +85,7 @@
         }
       ],
       "razonamiento": "Windows compara SID, no nombres, al conceder o denegar permisos. Por eso, si se elimina una cuenta y se crea otra con el mismo nombre, la nueva tiene un SID distinto y no hereda los permisos de la anterior.",
+      "mnemotecnico": "🧠 Windows no mira el nombre, mira el SID.",
       "origen": "T14 §1",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -111,6 +114,7 @@
         }
       ],
       "razonamiento": "Invitado (privilegios muy limitados) viene deshabilitada y debe seguir así salvo necesidad. Administrador (privilegios completos) también viene deshabilitada en Windows cliente; en Windows Server, en cambio, es la cuenta de administración inicial. Hay además otras cuentas del sistema, como DefaultAccount. Root es la cuenta equivalente en Linux.",
+      "mnemotecnico": "🧠 Administrador e Invitado: los dos dormidos.",
       "origen": "T14 §1",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -139,6 +143,7 @@
         }
       ],
       "razonamiento": "Solo los grupos de seguridad pueden recibir permisos sobre carpetas, impresoras u otros recursos. Los de distribución se limitan al envío de correo y no participan en el control de accesos.",
+      "mnemotecnico": "🧠 Seguridad abre puertas; distribución reparte correo.",
       "origen": "T14 §2",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -167,6 +172,7 @@
         }
       ],
       "razonamiento": "El grupo local de dominio admite cuentas y grupos de cualquier dominio del bosque (y de dominios de confianza), pero solo recibe permisos en su propio dominio. El global es al revés: solo miembros de su dominio y permisos en cualquier dominio del bosque. El universal admite miembros y recibe permisos en todo el bosque.",
+      "mnemotecnico": "🧠 Local de dominio: entran de todas partes, manda solo en casa.",
       "origen": "T14 §2",
       "dificultad": "Difícil",
       "tipo": "Precisión",
@@ -224,6 +230,7 @@
         }
       ],
       "razonamiento": "ADUC (dsa.msc) es la consola de referencia para crear, modificar y eliminar objetos del dominio y organizarlos en OU. lusrmgr.msc administra usuarios y grupos locales de un equipo concreto.",
+      "mnemotecnico": "🧠 dsa.msc: usuarios del dominio.",
       "origen": "T14 §3",
       "dificultad": "Fácil",
       "tipo": "Conocimiento directo",
@@ -252,6 +259,7 @@
         }
       ],
       "razonamiento": "PowerShell con el módulo ActiveDirectory permite crear o modificar cuentas de forma masiva a partir de un fichero de datos, con menos errores y muchísimo menos tiempo. Las cuentas compartidas están desaconsejadas por trazabilidad.",
+      "mnemotecnico": "🧠 200 altas a mano, no: New-ADUser.",
       "origen": "T14 §3",
       "dificultad": "Media",
       "tipo": "Caso práctico",
@@ -280,6 +288,7 @@
         }
       ],
       "razonamiento": "El UPN tiene forma de dirección de correo (usuario@dominio); DOMINIO\\usuario es el formato heredado (NetBIOS). La notación CN=…,OU=… es el nombre distinguido LDAP del objeto.",
+      "mnemotecnico": "🧠 UPN: como un correo.",
       "origen": "T14 §3",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -308,6 +317,7 @@
         }
       ],
       "razonamiento": "El perfil reúne el entorno personal del usuario: escritorio, documentos, configuración de aplicaciones y la parte del Registro específica del usuario, almacenada en el archivo NTUSER.DAT.",
+      "mnemotecnico": "🧠 Perfil: tu mochila en Windows.",
       "origen": "T14 §4",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -336,6 +346,7 @@
         }
       ],
       "razonamiento": "NTUSER.DAT almacena la configuración de Registro propia del usuario dentro de su perfil. SAM es la base de cuentas locales del equipo y NTDS.DIT, la base de datos del Directorio Activo en un controlador de dominio.",
+      "mnemotecnico": "🧠 NTUSER.DAT: tu trozo de Registro.",
       "origen": "T14 §4",
       "dificultad": "Difícil",
       "tipo": "Precisión",
@@ -364,6 +375,7 @@
         }
       ],
       "razonamiento": "El perfil móvil viaja con el usuario copiándose en cada inicio y cierre de sesión, lo que puede ralentizarlos si el perfil es voluminoso. El perfil de solo lectura cuyos cambios no se guardan es el obligatorio (mandatory).",
+      "mnemotecnico": "🧠 Roaming: el perfil viaja contigo.",
       "origen": "T14 §4",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -392,6 +404,7 @@
         }
       ],
       "razonamiento": "El perfil obligatorio descarta por diseño los cambios del perfil al cerrar sesión. Es la opción típica en aulas de formación y puestos de acceso público. No hay que confundirlo con el perfil temporal, que Windows carga cuando falla el perfil habitual: es una incidencia.",
+      "mnemotecnico": "🧠 Obligatorio: cada día amanece igual.",
       "origen": "T14 §4",
       "dificultad": "Media",
       "tipo": "Caso práctico",
@@ -420,6 +433,7 @@
         }
       ],
       "razonamiento": "La redirección de carpetas (configurada por GPO) evita el trasiego completo del perfil: solo Documentos o Escritorio, por ejemplo, apuntan a la red y se accede a ellos directamente, agilizando el inicio de sesión.",
+      "mnemotecnico": "🧠 Redirigir: la carpeta está en red, no viaja.",
       "origen": "T14 §4",
       "dificultad": "Difícil",
       "tipo": "Diferenciación",
@@ -448,6 +462,7 @@
         }
       ],
       "razonamiento": "Al eliminar una cuenta se pierde su SID y, con él, los permisos y grupos asociados (salvo que se restaure desde la Papelera de reciclaje de AD); deshabilitarla impide el acceso conservando el SID. Compartir credenciales destruiría la trazabilidad.",
+      "mnemotecnico": "🧠 Se va y vuelve: deshabilitar, no borrar.",
       "origen": "T14 §5",
       "dificultad": "Media",
       "tipo": "Caso práctico",
@@ -476,6 +491,7 @@
         }
       ],
       "razonamiento": "Sin cuentas individuales, el registro de sucesos (Tema 15) no permite atribuir acciones a personas concretas, lo que choca frontalmente con los requisitos de trazabilidad del ENS (Tema 21).",
+      "mnemotecnico": "🧠 Cuenta de todos, culpa de nadie.",
       "origen": "T14 §5",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -504,6 +520,7 @@
         }
       ],
       "razonamiento": "Asignar permisos por grupo simplifica el mantenimiento: al cambiar de funciones una persona basta con cambiarla de grupo. Conceder control total por defecto vulneraría el principio de mínimo privilegio, y las OU sirven para organizar y aplicar GPO, no para recibir permisos.",
+      "mnemotecnico": "🧠 Permisos al grupo, no a la persona.",
       "origen": "T14 §5",
       "dificultad": "Fácil",
       "tipo": "Aplicación",
@@ -532,6 +549,7 @@
         }
       ],
       "razonamiento": "El logon script automatiza la preparación del entorno de trabajo al iniciar sesión: unidades de red, impresoras, variables de entorno. Tradicionalmente en .bat/.cmd y hoy cada vez más en PowerShell.",
+      "mnemotecnico": "🧠 Logon script: prepara la mesa al entrar.",
       "origen": "T14 §6",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -560,6 +578,7 @@
         }
       ],
       "razonamiento": "NETLOGON es el recurso compartido de la carpeta de scripts dentro de SYSVOL, que se replica entre todos los controladores de dominio: así el script está disponible sea cual sea el DC que autentique al usuario. ADMIN$ y C$ son recursos administrativos ocultos.",
+      "mnemotecnico": "🧠 NETLOGON: logon en la red.",
       "origen": "T14 §6",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -588,6 +607,7 @@
         }
       ],
       "razonamiento": "La asignación por GPO es más flexible y escalable: se vincula a un dominio, sitio u OU y afecta a todos sus usuarios, permitiendo además gestionar el orden cuando hay varios scripts.",
+      "mnemotecnico": "🧠 GPO: toda la OU de una vez.",
       "origen": "T14 §6",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -596,7 +616,7 @@
     },
     {
       "id": "OPE_CAU_T14_022",
-      "pregunta": "¿Qué hace la orden `net use Z: \\\\servidor\\recurso` dentro de un logon script?",
+      "pregunta": "¿Qué hace la orden net use Z: \\\\servidor\\recurso dentro de un logon script?",
       "opciones": [
         {
           "texto": "Conecta una impresora de red en el puerto Z: del equipo del usuario.",
@@ -615,7 +635,8 @@
           "correcta": true
         }
       ],
-      "razonamiento": "`net use` asigna una letra de unidad a un recurso compartido (o conecta una impresora si se usa con un puerto tipo LPT1). No copia datos ni modifica permisos: solo establece la conexión.",
+      "razonamiento": "net use asigna una letra de unidad a un recurso compartido (o conecta una impresora si se usa con un puerto tipo LPT1). No copia datos ni modifica permisos: solo establece la conexión.",
+      "mnemotecnico": "🧠 net use: una letra para una carpeta de red.",
       "origen": "T14 §6",
       "dificultad": "Media",
       "tipo": "Aplicación",
@@ -644,6 +665,7 @@
         }
       ],
       "razonamiento": "Si la unidad la crea un logon script (o una preferencia de directiva), el diagnóstico recorre esa cadena: origen y ejecución del mapeo, conectividad, pertenencia al grupo y permisos. Recrearla a mano solo sirve de prueba: ocultaría el problema real y volvería a fallar.",
+      "mnemotecnico": "🧠 Sin Z: script, red y permisos.",
       "origen": "T14 §6",
       "dificultad": "Difícil",
       "tipo": "Caso práctico",
@@ -672,6 +694,7 @@
         }
       ],
       "razonamiento": "La capacidad de trabajar con objetos y su integración con la administración moderna (módulos como ActiveDirectory, ejecución remota) hacen a PowerShell mucho más potente. Los .bat siguen funcionando, pero han quedado como opción heredada.",
+      "mnemotecnico": "🧠 PowerShell maneja objetos, no solo texto.",
       "origen": "T14 §6",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -700,6 +723,7 @@
         }
       ],
       "razonamiento": "La movilidad del usuario es una ventaja del dominio frente a las cuentas locales, pero está sujeta a directivas (horarios, equipos permitidos) y a los permisos configurados.",
+      "mnemotecnico": "🧠 Vale en el dominio, si las políticas quieren.",
       "dificultad": "Media",
       "tipo": "Precisión",
       "concepto": "Cuentas de dominio y restricciones",
@@ -727,6 +751,7 @@
         }
       ],
       "razonamiento": "Matiz que conviene retener: PowerShell aporta mucha más capacidad, pero los scripts por lotes siguen siendo funcionales y frecuentes en entornos heredados.",
+      "mnemotecnico": "🧠 Lo viejo y lo nuevo conviven.",
       "dificultad": "Media",
       "tipo": "Detección de errores",
       "concepto": "Logon scripts: .bat y PowerShell",
@@ -754,6 +779,7 @@
         }
       ],
       "razonamiento": "Delimitación entre temas: aquí se estudian cuentas, grupos, perfiles y scripts de inicio de sesión. Colar contenido ajeno es una técnica habitual en los enunciados largos.",
+      "mnemotecnico": "🧠 USB al 8 y NTFS al 15: aquí, usuarios y grupos.",
       "dificultad": "Media",
       "tipo": "Relación",
       "concepto": "Delimitación del tema",

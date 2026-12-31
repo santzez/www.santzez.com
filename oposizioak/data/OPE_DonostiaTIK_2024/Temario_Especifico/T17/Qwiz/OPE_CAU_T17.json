@@ -56,6 +56,7 @@
         }
       ],
       "razonamiento": "El MTA (Mail Transfer Agent) es el servidor que transporta el mensaje entre dominios usando SMTP; un mensaje puede atravesar varios MTA antes de llegar a destino, y cada uno deja rastro en la cabecera Received.",
+      "mnemotecnico": "🧠 MTA: T de Transporte, el cartero.",
       "origen": "T17 §1",
       "dificultad": "Fácil",
       "tipo": "Conocimiento directo",
@@ -84,6 +85,7 @@
         }
       ],
       "razonamiento": "El registro MX identifica el servidor o servidores de correo del dominio, con un orden de prioridad si hay varios. A y AAAA asocian nombres a direcciones IPv4/IPv6 y CNAME define alias.",
+      "mnemotecnico": "🧠 MX: Mail eXchanger, el buzón del dominio.",
       "origen": "T17 §1",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -112,6 +114,7 @@
         }
       ],
       "razonamiento": "MIME (Multipurpose Internet Mail Extensions) resolvió la limitación de SMTP a texto plano sin cambiar el protocolo de transporte, codificando el contenido binario (por ejemplo, en Base64) como texto transportable.",
+      "mnemotecnico": "🧠 MIME: M de Multipropósito, mete fotos en la carta.",
       "origen": "T17 §2",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -140,6 +143,7 @@
         }
       ],
       "razonamiento": "Cada servidor que procesa el mensaje añade una línea Received, formando un rastro muy útil para diagnosticar problemas de entrega. Message-ID es el identificador único del mensaje.",
+      "mnemotecnico": "🧠 Received: un matasellos por cada servidor.",
       "origen": "T17 §2",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -168,6 +172,7 @@
         }
       ],
       "razonamiento": "Cc (con copia) es visible para todos los destinatarios; Cco/Bcc (con copia oculta) no revela esas direcciones al resto. Es la vía correcta para enviar comunicaciones masivas sin exponer las direcciones de terceros.",
+      "mnemotecnico": "🧠 Cco: la o de oculta.",
       "origen": "T17 §2",
       "dificultad": "Fácil",
       "tipo": "Diferenciación",
@@ -196,6 +201,7 @@
         }
       ],
       "razonamiento": "SMTP solo sirve para enviar y encaminar: nunca se usa para que un cliente descargue o consulte el correo recibido, función que corresponde a POP3 o IMAP. Es un punto clásico de examen.",
+      "mnemotecnico": "🧠 SMTP: S de Sale (truco).",
       "origen": "T17 §3",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -224,6 +230,7 @@
         }
       ],
       "razonamiento": "El 587 es el puerto de submission con STARTTLS; el 465 es el de submission con TLS implícito, que el RFC 8314 prefiere, aunque pide admitir ambos. El 25 queda para el transporte entre servidores (MTA a MTA). 110 y 993 son de recepción.",
+      "mnemotecnico": "🧠 587: el cliente entrega su correo con STARTTLS.",
       "origen": "T17 §3",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -252,6 +259,7 @@
         }
       ],
       "razonamiento": "El puerto 25 es el clásico del transporte entre servidores. Su uso por parte de clientes finales está hoy en desuso, precisamente para dificultar el envío masivo de spam desde equipos comprometidos.",
+      "mnemotecnico": "🧠 25: de servidor a servidor.",
       "origen": "T17 §3",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -280,6 +288,7 @@
         }
       ],
       "razonamiento": "POP3 responde a un modelo de un solo dispositivo; IMAP mantiene todo en el servidor y sincroniza estado, carpetas y mensajes entre todos los dispositivos. Ninguno de los dos sirve para enviar: eso es SMTP.",
+      "mnemotecnico": "🧠 POP se lo lleva; IMAP lo deja y sincroniza.",
       "origen": "T17 §4",
       "dificultad": "Fácil",
       "tipo": "Diferenciación",
@@ -308,6 +317,7 @@
         }
       ],
       "razonamiento": "Solo IMAP sincroniza el mismo buzón entre varios dispositivos: mensajes leídos, carpetas, movimientos y eliminaciones. Con POP3 cada dispositivo descargaría los mensajes por su cuenta, sin sincronización.",
+      "mnemotecnico": "🧠 Móvil y ordenador iguales: IMAP.",
       "origen": "T17 §4",
       "dificultad": "Fácil",
       "tipo": "Caso práctico",
@@ -365,6 +375,7 @@
         }
       ],
       "razonamiento": "POP3 escucha en el 110 y su variante cifrada en el 995. Los puertos 80 y 443 son de HTTP/HTTPS, propios del acceso webmail por navegador.",
+      "mnemotecnico": "🧠 POP3: 110 y, con TLS, 995.",
       "origen": "T17 §4",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -393,6 +404,7 @@
         }
       ],
       "razonamiento": "SMTP se diseñó sin verificación de identidad, lo que facilita la suplantación (spoofing), el spam y el phishing. Para mitigarlo se añadieron SPF, DKIM y DMARC, publicados como registros DNS del dominio.",
+      "mnemotecnico": "🧠 SMTP se cree el remite: cualquiera lo escribe.",
       "origen": "T17 §5",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -450,6 +462,7 @@
         }
       ],
       "razonamiento": "DKIM firma con la clave privada del dominio emisor y se verifica con la clave pública publicada en su DNS: acredita qué dominio avaló el mensaje y la integridad de lo firmado, pero no la identidad personal del remitente ni la confidencialidad (no cifra).",
+      "mnemotecnico": "🧠 DKIM: el sello de lacre del dominio.",
       "origen": "T17 §5",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -478,6 +491,7 @@
         }
       ],
       "razonamiento": "DMARC permite al dueño del dominio fijar una política (none, quarantine o reject) y recibir informes. El mensaje la supera si SPF o DKIM dan resultado válido y alineado con el dominio del From visible: basta uno de los dos.",
+      "mnemotecnico": "🧠 DMARC: ¿qué hago si falla? Y me informas.",
       "origen": "T17 §5",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -506,6 +520,7 @@
         }
       ],
       "razonamiento": "El webmail (por ejemplo, Outlook Web Access o Gmail) se usa desde el navegador (Tema 20) sin instalación previa, lo que lo hace ideal para accesos puntuales desde equipos ajenos.",
+      "mnemotecnico": "🧠 Webmail: el correo en el navegador.",
       "origen": "T17 §6",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -534,6 +549,7 @@
         }
       ],
       "razonamiento": "MAPI no es otro nombre de SMTP/IMAP: es un mecanismo distinto, propio del entorno Exchange, que va más allá de los protocolos estándar. El detalle de Exchange no es objeto de este tema.",
+      "mnemotecnico": "🧠 MAPI: el idioma privado de Exchange.",
       "origen": "T17 §6",
       "dificultad": "Difícil",
       "tipo": "Conocimiento directo",
@@ -562,6 +578,7 @@
         }
       ],
       "razonamiento": "Si recibe correo, la parte de recepción funciona; el envío depende exclusivamente de SMTP, así que hay que revisar servidor de salida, puerto (587/465), cifrado y si exige autenticación. Separar envío y recepción es clave para diagnosticar rápido.",
+      "mnemotecnico": "🧠 Recibe y no envía: mira la salida, SMTP.",
       "origen": "T17 §3-4",
       "dificultad": "Media",
       "tipo": "Caso práctico",
@@ -590,6 +607,7 @@
         }
       ],
       "razonamiento": "IMAP es un protocolo exclusivamente de acceso y sincronización del buzón: el envío corresponde siempre a SMTP. Las otras tres afirmaciones son correctas.",
+      "mnemotecnico": "🧠 IMAP mira el buzón; enviar es de SMTP.",
       "origen": "T17 §1-5",
       "dificultad": "Media",
       "tipo": "Detección de errores",
@@ -702,6 +720,7 @@
         }
       ],
       "razonamiento": "La diferencia real es de modelo: POP3 descarga (y tradicionalmente borra) los mensajes, sin mantener el estado en el servidor; IMAP los mantiene en el servidor y sincroniza carpetas y marcas de leído entre dispositivos.",
+      "mnemotecnico": "🧠 POP3 en varios equipos: se puede, pero no se sincroniza.",
       "dificultad": "Difícil",
       "tipo": "Precisión",
       "concepto": "POP3 frente a IMAP",
@@ -729,6 +748,7 @@
         }
       ],
       "razonamiento": "Trampa frecuente: SPF no valida la cabecera visible. Por eso los tres mecanismos son complementarios: SPF autoriza orígenes, DKIM firma e integra, y DMARC define la política y el alineamiento.",
+      "mnemotecnico": "🧠 SPF: la lista de quién puede enviar por mí.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "SPF",

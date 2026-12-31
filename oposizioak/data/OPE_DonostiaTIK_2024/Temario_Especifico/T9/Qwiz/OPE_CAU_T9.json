@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "Como gestor de recursos, el SO reparte CPU, memoria y dispositivos entre los programas que compiten por ellos; como máquina virtual extendida, oculta la complejidad del hardware ofreciendo una interfaz uniforme («guardar un fichero» en lugar de manejar el controlador del disco).",
+      "mnemotecnico": "🧠 El SO reparte recursos y disfraza la máquina.",
       "origen": "T9 §1",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -55,6 +56,7 @@
         }
       ],
       "razonamiento": "Compilar es tarea de un compilador, herramienta de desarrollo, no del SO. Las funciones del SO son gestión de procesos, memoria, E/S, sistema de archivos, seguridad y usuarios, e interfaz de usuario.",
+      "mnemotecnico": "🧠 Compilar es cosa del compilador.",
       "origen": "T9 §1",
       "dificultad": "Media",
       "tipo": "Detección de errores",
@@ -83,6 +85,7 @@
         }
       ],
       "razonamiento": "El tiempo compartido (time-sharing) es el modelo de cualquier SO de escritorio o servidor actual. En tiempo real lo decisivo no es repartir, sino cumplir plazos: es el modelo de los RTOS de control industrial.",
+      "mnemotecnico": "🧠 Compartido, por turnos; real, a su hora.",
       "origen": "T9 §2",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -111,6 +114,7 @@
         }
       ],
       "razonamiento": "En tiempo real duro, incumplir el plazo es un fallo (airbag, control industrial crítico); en tiempo real blando, degrada la calidad sin invalidar el sistema (streaming de vídeo). No es cuestión de una cifra concreta de tiempo.",
+      "mnemotecnico": "🧠 Tiempo real duro: el airbag no puede llegar tarde.",
       "origen": "T9 §2",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -139,6 +143,7 @@
         }
       ],
       "razonamiento": "El núcleo se ejecuta en modo privilegiado (acceso total al hardware); las aplicaciones, en modo usuario restringido, sin acceso directo al hardware ni a la memoria de otros procesos, lo que protege la estabilidad y la seguridad del sistema.",
+      "mnemotecnico": "🧠 Núcleo: llave maestra. Usuario: llave de su cuarto.",
       "origen": "T9 §3",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -167,6 +172,7 @@
         }
       ],
       "razonamiento": "La llamada al sistema es la vía formal por la que un programa pide un servicio al núcleo: cambia a modo núcleo, el SO atiende la petición y devuelve el control con el resultado. Un proceso en modo usuario nunca accede directamente al hardware.",
+      "mnemotecnico": "🧠 Para tocar el disco, llama al sistema.",
       "origen": "T9 §3",
       "dificultad": "Media",
       "tipo": "Aplicación",
@@ -195,6 +201,7 @@
         }
       ],
       "razonamiento": "El monolítico integra gestión de procesos, memoria, sistemas de archivos y drivers en modo núcleo: se comunican sin cambios de modo, lo que puede reducir la sobrecarga, a cambio de menor aislamiento ante fallos. No es una ley de rendimiento: depende de la implementación.",
+      "mnemotecnico": "🧠 Monolítico: todo en un bloque, dentro del núcleo.",
       "origen": "T9 §3",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -223,6 +230,7 @@
         }
       ],
       "razonamiento": "El microkernel gana en aislamiento ante fallos y modularidad, a costa de más comunicación entre procesos. Que el monolítico sea más rápido es una tendencia, no una regla absoluta.",
+      "mnemotecnico": "🧠 Microkernel: cae uno y los demás siguen.",
       "origen": "T9 §3",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -251,6 +259,7 @@
         }
       ],
       "razonamiento": "Es la confusión clásica: Linux es monolítico modular. Sus módulos corren en modo núcleo con acceso directo al sistema, a diferencia de los servicios de un microkernel real, que corren en modo usuario. Windows NT y macOS (XNU) sí se consideran híbridos.",
+      "mnemotecnico": "🧠 Linux: monolítico con módulos.",
       "origen": "T9 §3",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
@@ -279,6 +288,7 @@
         }
       ],
       "razonamiento": "La memoria virtual abstrae la memoria física: el SO traduce direcciones virtuales a físicas de forma transparente para el proceso, que ve un espacio continuo y propio aunque parte resida temporalmente en disco. No añade RAM ni exige swap: puede existir sin fichero de intercambio.",
+      "mnemotecnico": "🧠 Memoria virtual: cada proceso cree tener la casa entera.",
       "origen": "T9 §4",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -336,6 +346,7 @@
         }
       ],
       "razonamiento": "En la memoria lógica del proceso los bloques se llaman páginas; en la memoria física, marcos (frames). La tabla de páginas, mantenida por el SO, traduce cada página a su marco correspondiente.",
+      "mnemotecnico": "🧠 Página en el proceso, marco en la RAM: como un cuadro.",
       "origen": "T9 §4",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -364,6 +375,7 @@
         }
       ],
       "razonamiento": "La segmentación respeta la estructura lógica del programa con bloques de tamaño variable, lo que complica la gestión del espacio libre y produce fragmentación externa. La mayoría de SO actuales combinan ambas ideas (segmentación paginada).",
+      "mnemotecnico": "🧠 Segmentos, a medida; páginas, todas iguales.",
       "origen": "T9 §4",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -392,6 +404,7 @@
         }
       ],
       "razonamiento": "El swapping libera RAM llevando a disco lo que no se está usando. Funciona, pero penaliza el rendimiento porque el disco es mucho más lento que la RAM.",
+      "mnemotecnico": "🧠 Swap: de la RAM al disco y vuelta.",
       "origen": "T9 §4",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -420,6 +433,7 @@
         }
       ],
       "razonamiento": "En el thrashing el sistema pasa más tiempo moviendo páginas entre RAM y disco que ejecutando trabajo útil. Hay que confirmarlo con el uso de memoria y la paginación (un disco al 100 % puede tener otras causas); las vías habituales son reducir la carga o ampliar la memoria.",
+      "mnemotecnico": "🧠 Thrashing: todo el día moviendo páginas y sin trabajar.",
       "origen": "T9 §4",
       "dificultad": "Difícil",
       "tipo": "Caso práctico",
@@ -448,6 +462,7 @@
         }
       ],
       "razonamiento": "El proceso es el programa en ejecución (código + datos + recursos asignados). La unidad mínima de ejecución dentro de un proceso es el hilo; el bloque de control del proceso es el PCB.",
+      "mnemotecnico": "🧠 Programa en la estantería; proceso, en marcha.",
       "origen": "T9 §5",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -476,6 +491,7 @@
         }
       ],
       "razonamiento": "El PCB es la «ficha» de cada proceso: contiene toda la información que el SO necesita para gestionarlo y para restaurarlo tras un cambio de contexto.",
+      "mnemotecnico": "🧠 PCB: el DNI del proceso.",
       "origen": "T9 §5",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -504,6 +520,7 @@
         }
       ],
       "razonamiento": "Al esperar un evento externo (como una E/S), el proceso pasa de «en ejecución» a «bloqueado». Si simplemente se le retira la CPU por el planificador, pasaría a «listo», que es distinto: ahí sí podría ejecutarse, solo espera turno. Es el modelo clásico con E/S bloqueante; con E/S asíncrona el proceso puede seguir trabajando.",
+      "mnemotecnico": "🧠 Espera un dato: bloqueado.",
       "origen": "T9 §5",
       "dificultad": "Media",
       "tipo": "Procedimiento",
@@ -532,6 +549,7 @@
         }
       ],
       "razonamiento": "El proceso es la unidad de asignación de recursos (memoria propia, alto aislamiento); el hilo es la unidad de ejecución, más ligera, que comparte la memoria del proceso y por eso suele ser más barata de crear y cambiar de contexto, a costa de menor aislamiento.",
+      "mnemotecnico": "🧠 Procesos, casas distintas; hilos, compañeros de piso.",
       "origen": "T9 §5",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -560,6 +578,7 @@
         }
       ],
       "razonamiento": "Los hilos comparten memoria y recursos del proceso (archivos abiertos, tabla de páginas), pero cada uno mantiene su pila y su contador de programa, lo que le permite avanzar de forma independiente.",
+      "mnemotecnico": "🧠 Cada hilo, su pila y su contador.",
       "origen": "T9 §5",
       "dificultad": "Difícil",
       "tipo": "Precisión",
@@ -588,6 +607,7 @@
         }
       ],
       "razonamiento": "Es el interbloqueo clásico: espera circular en la que ningún proceso puede avanzar porque cada uno retiene lo que el otro necesita. El SO puede prevenirlo, evitarlo o detectarlo y resolverlo (por ejemplo, abortando uno de los procesos).",
+      "mnemotecnico": "🧠 Tú tienes lo mío y yo lo tuyo: deadlock.",
       "origen": "T9 §5",
       "dificultad": "Media",
       "tipo": "Identificación",
@@ -616,6 +636,7 @@
         }
       ],
       "razonamiento": "El interbloqueo es una espera circular sin salida; la inanición es un problema de planificación: el proceso es viable pero el planificador atiende siempre a otros de mayor prioridad. Distinguirlos es punto habitual de examen.",
+      "mnemotecnico": "🧠 Interbloqueo: nadie pasa. Inanición: a ti nunca te toca.",
       "origen": "T9 §5",
       "dificultad": "Difícil",
       "tipo": "Diferenciación",
@@ -644,6 +665,7 @@
         }
       ],
       "razonamiento": "El planificador reparte la CPU entre los procesos listos, alternándolos mediante cambios de contexto a gran velocidad. No debe confundirse con el programador de tareas (que ejecuta trabajos a una hora determinada) ni con el gestor de memoria.",
+      "mnemotecnico": "🧠 Scheduler: el que da la vez para la CPU.",
       "origen": "T9 §6",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -672,6 +694,7 @@
         }
       ],
       "razonamiento": "La expulsiva es el modelo de todos los SO modernos (Windows, Linux, macOS) y aporta estabilidad: un proceso mal programado no puede bloquear el sistema. La cooperativa, donde cada proceso cede voluntariamente la CPU, era propia de sistemas antiguos como Windows 3.x.",
+      "mnemotecnico": "🧠 Expulsiva: el SO te quita la silla.",
       "origen": "T9 §6",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -700,6 +723,7 @@
         }
       ],
       "razonamiento": "Round Robin reparte la CPU en turnos iguales (quantum), garantizando equidad. FCFS atiende por orden de llegada, SJF prioriza el trabajo más corto y la planificación por prioridades atiende primero al más prioritario.",
+      "mnemotecnico": "🧠 Round Robin: un turno igual para cada uno.",
       "origen": "T9 §6",
       "dificultad": "Fácil",
       "tipo": "Identificación",
@@ -728,6 +752,7 @@
         }
       ],
       "razonamiento": "Con un quantum muy largo, cada proceso monopoliza la CPU casi hasta terminar y el comportamiento se aproxima a FCFS. Con un quantum muy corto ocurre lo contrario: demasiados cambios de contexto y su sobrecoste asociado.",
+      "mnemotecnico": "🧠 Quantum muy largo: como la cola del súper, FCFS.",
       "origen": "T9 §6",
       "dificultad": "Difícil",
       "tipo": "Relación",
@@ -756,6 +781,7 @@
         }
       ],
       "razonamiento": "En FCFS se atiende por orden de llegada, así que un proceso largo hace esperar a todos los que van detrás (efecto convoy). Conocer la duración es el requisito de SJF; la inanición es riesgo de la planificación por prioridades; el quantum es de Round Robin.",
+      "mnemotecnico": "🧠 FCFS: el del carro lleno frena la cola.",
       "origen": "T9 §6",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -784,6 +810,7 @@
         }
       ],
       "razonamiento": "Si siempre llegan procesos más prioritarios, los de baja prioridad pueden quedar postergados indefinidamente: eso es la inanición. Suele mitigarse con técnicas de envejecimiento (aumentar la prioridad con el tiempo de espera).",
+      "mnemotecnico": "🧠 Prioridades: el último puede morirse de hambre.",
       "origen": "T9 §6",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -812,6 +839,7 @@
         }
       ],
       "razonamiento": "En DMA un controlador dedicado transfiere los datos directamente a memoria: la CPU configura la operación y atiende la interrupción final, interviniendo poco (no nada). El polling es el que más la ocupa y las interrupciones, intermedias.",
+      "mnemotecnico": "🧠 DMA: el dato va solo a la memoria.",
       "origen": "T9 §7",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -840,6 +868,7 @@
         }
       ],
       "razonamiento": "El polling consiste en sondear repetidamente el estado del dispositivo, gastando ciclos de CPU. El aviso del dispositivo es la E/S por interrupciones, y la delegación en un controlador es el DMA.",
+      "mnemotecnico": "🧠 Polling: ¿ya? ¿ya? ¿ya?",
       "origen": "T9 §7",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -868,6 +897,7 @@
         }
       ],
       "razonamiento": "El buffer es memoria intermedia que suaviza la enorme diferencia de velocidad entre la CPU y los periféricos. La traducción de órdenes corresponde al driver.",
+      "mnemotecnico": "🧠 Buffer: el colchón entre rápido y lento.",
       "origen": "T9 §7",
       "dificultad": "Fácil",
       "tipo": "Definición",
@@ -896,6 +926,7 @@
         }
       ],
       "razonamiento": "El Tema 4 aborda la organización lógica de la información dentro del fichero (registros, claves, métodos de acceso); este tema, cómo el SO organiza, nombra, localiza y protege ficheros y directorios (estructura en árbol, metadatos, permisos). El detalle de NTFS, ext4 o APFS corresponde a los temas de cada SO concreto.",
+      "mnemotecnico": "🧠 Tema 4, dentro del fichero; aquí, el armario entero.",
       "origen": "T9 §8",
       "dificultad": "Difícil",
       "tipo": "Relación",
@@ -924,6 +955,7 @@
         }
       ],
       "razonamiento": "Formulación absoluta que debe evitarse. El monolítico integra los servicios en el espacio del núcleo; el microkernel deja fuera la mayor parte, ganando aislamiento y modularidad a costa de más comunicación entre componentes. El resultado depende del diseño concreto.",
+      "mnemotecnico": "🧠 Ni siempre rápido ni siempre lento: es un compromiso.",
       "dificultad": "Difícil",
       "tipo": "Detección de errores",
       "concepto": "Monolítico frente a microkernel",

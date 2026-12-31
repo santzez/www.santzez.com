@@ -27,6 +27,7 @@
         }
       ],
       "razonamiento": "eventvwr.msc abre el Visor de eventos. services.msc gestiona servicios, regedit edita el Registro y fsmgmt.msc administra las carpetas compartidas.",
+      "mnemotecnico": "🧠 eventvwr: event viewer.",
       "origen": "T15 §1",
       "dificultad": "Fácil",
       "tipo": "Conocimiento directo",
@@ -55,6 +56,7 @@
         }
       ],
       "razonamiento": "Los registros se almacenan en archivos .evtx. Cada suceso incluye, entre otros datos, el Event ID, el origen, la fecha y hora y una descripción.",
+      "mnemotecnico": "🧠 .evtx: evt de evento.",
       "origen": "T15 §1",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -83,6 +85,7 @@
         }
       ],
       "razonamiento": "El registro de Seguridad recoge inicios y cierres de sesión, cambios de permisos y accesos a objetos auditados. Aplicación recoge los eventos de los programas y Sistema, los de componentes del SO (controladores, servicios, arranque).",
+      "mnemotecnico": "🧠 ¿Quién entró? Mira en Seguridad.",
       "origen": "T15 §1",
       "dificultad": "Fácil",
       "tipo": "Clasificación",
@@ -111,6 +114,7 @@
         }
       ],
       "razonamiento": "La auditoría de accesos no está activa por defecto: debe habilitarse (habitualmente por Directiva de grupo) indicando qué objetos y qué tipo de acceso se auditan. Sin esa configuración, esos sucesos no se registran.",
+      "mnemotecnico": "🧠 Sin auditoría activada no hay chivatazo.",
       "origen": "T15 §1",
       "dificultad": "Media",
       "tipo": "Relación",
@@ -139,6 +143,7 @@
         }
       ],
       "razonamiento": "«Auditoría correcta» y «Auditoría con error» indican si la acción auditada (por ejemplo, un inicio de sesión) tuvo éxito o falló. No son niveles de gravedad: esos son Información, Advertencia, Error y Crítico.",
+      "mnemotecnico": "🧠 Auditoría: correcta o con error.",
       "origen": "T15 §2",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -167,6 +172,7 @@
         }
       ],
       "razonamiento": "Advertencia es el nivel de aviso preventivo. Error indica un fallo que ya ha afectado a una funcionalidad, y Crítico, un fallo grave con pérdida de datos o caída de un componente principal.",
+      "mnemotecnico": "🧠 Amarillo: advertencia, aún no ha pasado.",
       "origen": "T15 §2",
       "dificultad": "Fácil",
       "tipo": "Identificación",
@@ -195,6 +201,7 @@
         }
       ],
       "razonamiento": "Las vistas personalizadas son filtros guardados (por ejemplo, solo errores y críticos de las últimas 24 horas). El reenvío a otro equipo es WEF, que es otra funcionalidad distinta.",
+      "mnemotecnico": "🧠 Vista personalizada: un filtro que se guarda.",
       "origen": "T15 §3",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -223,6 +230,7 @@
         }
       ],
       "razonamiento": "WEF (Windows Event Forwarding) y sus suscripciones permiten supervisar muchos equipos desde un único punto, sin conectarse a cada uno. Es habitualmente el primer paso hacia soluciones SIEM de correlación de eventos.",
+      "mnemotecnico": "🧠 WEF: F de Forwarding, todos a un recolector.",
       "origen": "T15 §3",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -251,6 +259,7 @@
         }
       ],
       "razonamiento": "Adjuntar una tarea permite reaccionar automáticamente ante un evento concreto sin supervisión manual continua, apoyándose en el Programador de tareas de Windows.",
+      "mnemotecnico": "🧠 Pasa el evento y salta la tarea.",
       "origen": "T15 §3",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -279,6 +288,7 @@
         }
       ],
       "razonamiento": "La ruta UNC (Universal Naming Convention) tiene la forma \\\\servidor\\recurso y utiliza el protocolo SMB/CIFS. La notación con letra de unidad es local, y smb:// es la sintaxis propia de otros sistemas.",
+      "mnemotecnico": "🧠 Dos barras, servidor, una barra y recurso.",
       "origen": "T15 §4",
       "dificultad": "Fácil",
       "tipo": "Precisión",
@@ -307,6 +317,7 @@
         }
       ],
       "razonamiento": "Windows crea automáticamente estos recursos ocultos para la administración remota. El símbolo $ los oculta de la exploración, pero no es un mecanismo de seguridad: el control real lo dan los permisos.",
+      "mnemotecnico": "🧠 El $ esconde, no cierra.",
       "origen": "T15 §4",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -335,6 +346,7 @@
         }
       ],
       "razonamiento": "fsmgmt.msc («Carpetas compartidas», dentro de Administración de equipos) permite ver y gestionar los recursos compartidos, las sesiones y los archivos abiertos. También puede hacerse con PowerShell (New-SmbShare).",
+      "mnemotecnico": "🧠 fsmgmt: fs de «file share» (truco).",
       "origen": "T15 §4",
       "dificultad": "Media",
       "tipo": "Conocimiento directo",
@@ -363,6 +375,7 @@
         }
       ],
       "razonamiento": "Los permisos de recurso compartido son tres: Lectura (ver y abrir), Cambiar (además escribir, modificar y eliminar) y Control total (además modificar los propios permisos del recurso).",
+      "mnemotecnico": "🧠 LCC: Lectura, Cambiar, Control total.",
       "origen": "T15 §5",
       "dificultad": "Media",
       "tipo": "Precisión",
@@ -391,6 +404,7 @@
         }
       ],
       "razonamiento": "Los permisos de share solo intervienen en el acceso por red; el acceso local a la carpeta se rige exclusivamente por los permisos NTFS. Esta diferencia de ámbito es clave para resolver los supuestos prácticos.",
+      "mnemotecnico": "🧠 El share solo manda si vienes por la red.",
       "origen": "T15 §5",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -419,6 +433,7 @@
         }
       ],
       "razonamiento": "Los permisos NTFS se definen sobre el sistema de archivos, se aplican siempre y permiten un control fino (permisos básicos y especiales) sobre cada archivo o carpeta.",
+      "mnemotecnico": "🧠 NTFS manda siempre.",
       "origen": "T15 §6",
       "dificultad": "Media",
       "tipo": "Diferenciación",
@@ -447,6 +462,7 @@
         }
       ],
       "razonamiento": "Cada archivo o carpeta tiene una ACL (Access Control List) compuesta por ACE (Access Control Entry): cada ACE concede o deniega un permiso concreto a un usuario o grupo determinado.",
+      "mnemotecnico": "🧠 ACL es la lista; ACE, cada línea.",
       "origen": "T15 §6",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -504,6 +520,7 @@
         }
       ],
       "razonamiento": "La herencia propaga los permisos hacia abajo en el árbol de carpetas; puede romperse en un punto concreto para definir permisos explícitos distintos, algo habitual en subcarpetas con acceso restringido.",
+      "mnemotecnico": "🧠 Herencia: de padres a hijos.",
       "origen": "T15 §6",
       "dificultad": "Media",
       "tipo": "Definición",
@@ -532,6 +549,7 @@
         }
       ],
       "razonamiento": "Por red se combinan las dos capas y vale lo que permiten ambas a la vez: el más restrictivo de los dos. Por eso la práctica habitual es dejar el share amplio para el grupo y gestionar el control fino por NTFS. Dentro de NTFS es otra cuenta: los «Permitir» de varios grupos se suman.",
+      "mnemotecnico": "🧠 Por red gana el más estricto.",
       "origen": "T15 §7",
       "dificultad": "Media",
       "tipo": "Procedimiento",
@@ -560,6 +578,7 @@
         }
       ],
       "razonamiento": "Se aplica el más restrictivo de los dos: Lectura (share) frente a Modificar (NTFS) da como resultado Lectura. Si además existiera una denegación explícita en algún grupo, ni siquiera podría abrir la carpeta.",
+      "mnemotecnico": "🧠 Modificar con Lectura: solo lees.",
       "origen": "T15 §7",
       "dificultad": "Difícil",
       "tipo": "Caso práctico",
@@ -588,6 +607,7 @@
         }
       ],
       "razonamiento": "Gestionar dos capas restrictivas en paralelo genera inconsistencias difíciles de diagnosticar. Con el share en Control total y el control real en NTFS solo hay un conjunto de permisos que mantener.",
+      "mnemotecnico": "🧠 Share abierto y NTFS afinado.",
       "origen": "T15 §7",
       "dificultad": "Media",
       "tipo": "Aplicación",
@@ -616,6 +636,7 @@
         }
       ],
       "razonamiento": "Los permisos de recurso compartido solo actúan sobre el acceso a través de la red. En local rigen exclusivamente los NTFS, que se aplican siempre.",
+      "mnemotecnico": "🧠 Sentado delante, solo NTFS.",
       "origen": "T15 §7",
       "dificultad": "Media",
       "tipo": "Aplicación",
@@ -644,6 +665,7 @@
         }
       ],
       "razonamiento": "SMB/CIFS es el protocolo de compartición de ficheros de Windows, ya citado en el Tema 7 al hablar de NAS. NFS es su equivalente en Unix/Linux, iSCSI es de bloque (SAN) y LDAP consulta el directorio.",
+      "mnemotecnico": "🧠 SMB: las carpetas de Windows.",
       "origen": "T15 §4",
       "dificultad": "Fácil",
       "tipo": "Conocimiento directo",
@@ -672,6 +694,7 @@
         }
       ],
       "razonamiento": "Imprecisión muy extendida. Aunque la documentación de algunos productos siga usando «CIFS», la referencia técnica actual es SMB en sus versiones modernas.",
+      "mnemotecnico": "🧠 CIFS es el nombre antiguo; di SMB.",
       "dificultad": "Difícil",
       "tipo": "Precisión",
       "concepto": "CIFS y SMB",
@@ -755,6 +778,7 @@
         }
       ],
       "razonamiento": "Los niveles expresan gravedad, no consecuencias verificadas. Interpretar «Crítico» como pérdida de datos es una inferencia indebida muy penalizada.",
+      "mnemotecnico": "🧠 Crítico es grave, no «datos perdidos».",
       "dificultad": "Media",
       "tipo": "Detección de errores",
       "concepto": "Nivel Crítico",
@@ -782,6 +806,7 @@
         }
       ],
       "razonamiento": "Formulación absoluta que debe evitarse. La herencia es un mecanismo de propagación desde la carpeta superior, y precisamente su gestión (romperla o mantenerla) es una tarea habitual de administración.",
+      "mnemotecnico": "🧠 La herencia se puede cortar.",
       "dificultad": "Media",
       "tipo": "Detección de errores",
       "concepto": "Herencia de permisos",
@@ -809,6 +834,7 @@
         }
       ],
       "razonamiento": "Delimitación: aquí se estudian los registros de eventos, los recursos compartidos y los permisos NTFS y de recurso compartido, no el soporte físico ni la arquitectura de la red.",
+      "mnemotecnico": "🧠 M.2 y redes son de otro tema.",
       "dificultad": "Media",
       "tipo": "Relación",
       "concepto": "Delimitación del tema",
